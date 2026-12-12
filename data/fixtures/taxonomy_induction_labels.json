@@ -1,0 +1,48 @@
+{
+  "description": "Ручная разметка текстовых свидетельств для синтетического каталога work/data c69ac23. Использованы description и how_to_play. Для проверенных тегов отсутствие в списке означает отсутствие достаточного свидетельства в тексте.",
+  "reviewed_tags": [
+    "mechanics.matching",
+    "mechanics.resources",
+    "mechanics.crafting",
+    "skills.logic",
+    "skills.timing",
+    "motivation.progression",
+    "motivation.collection",
+    "actions.exploration",
+    "actions.driving",
+    "actions.assembly",
+    "events.race",
+    "spaces.outer_space",
+    "spaces.city",
+    "paces.fast",
+    "sessions.short_round"
+  ],
+  "dev": {
+    "dev-001": ["mechanics.matching", "skills.logic"],
+    "dev-005": ["actions.driving", "events.race"],
+    "dev-009": ["mechanics.resources"],
+    "dev-013": [],
+    "dev-016": ["actions.driving", "spaces.city"],
+    "dev-018": ["actions.exploration", "motivation.progression"],
+    "dev-021": ["skills.timing", "sessions.short_round"],
+    "dev-023": [],
+    "dev-024": ["paces.fast"],
+    "dev-027": ["mechanics.crafting", "motivation.progression"],
+    "dev-029": ["mechanics.matching", "motivation.collection", "motivation.progression", "sessions.short_round"],
+    "dev-030": ["motivation.collection"]
+  },
+  "test": {
+    "dev-002": ["mechanics.matching", "skills.logic"],
+    "dev-004": ["actions.assembly", "skills.logic"],
+    "dev-006": ["actions.driving", "events.race"],
+    "dev-008": ["actions.driving", "events.race", "motivation.progression"],
+    "dev-010": ["mechanics.resources"],
+    "dev-012": ["mechanics.resources"],
+    "dev-014": ["mechanics.resources"],
+    "dev-017": ["skills.logic"],
+    "dev-019": ["actions.exploration"],
+    "dev-020": ["actions.exploration"],
+    "dev-025": ["motivation.progression"],
+    "dev-032": ["mechanics.matching", "motivation.collection", "sessions.short_round"]
+  }
+}
