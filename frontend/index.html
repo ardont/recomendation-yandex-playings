@@ -16,6 +16,7 @@
         Во что сыграть
       </a>
       <nav class="tabs" aria-label="Разделы">
+        <a id="storefront-link" href="#storefront">Витрина</a>
         <a id="pick-link" href="#pick" aria-current="page">Подбор</a>
         <a id="saved-link" href="#saved">Сохранённое <span id="saved-count" class="count">0</span></a>
         <a id="history-link" href="#history">История</a>
@@ -30,6 +31,13 @@
       <button id="retry" class="button button-outline" type="button">Повторить</button>
     </div>
     <p id="notice" class="notice notice-info" role="status"></p>
+
+    <section id="storefront-view" aria-labelledby="storefront-title" hidden>
+      <header class="page-heading"><h1 id="storefront-title">Ваша игровая витрина</h1><p>Подборки по интересам и игровым механикам.</p></header>
+      <div class="panel storefront-hero"><div><h2 id="storefront-welcome">Найдите следующую игру</h2><p id="storefront-hint">Начните подбор, чтобы рекомендации учитывали ваши ответы.</p></div><a class="button button-primary" href="#pick">К подбору →</a></div>
+      <p id="storefront-status" role="status"></p>
+      <div id="storefront-rows"></div>
+    </section>
 
     <section id="pick-view" aria-labelledby="pick-title">
       <header class="page-heading">

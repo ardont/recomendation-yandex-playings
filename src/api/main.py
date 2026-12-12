@@ -11,6 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from src.recommender.io import read_source_tags
+from src.recommender.carousels import CarouselRanker
 
 from .artifacts import load_artifacts
 from .catalog import ROOT, Catalog, Game, NonEmpty, default_catalog_path
@@ -72,6 +73,7 @@ class Product:
     catalog: Catalog
     store: Store
     modes: ModeRecommender
+    carousels: CarouselRanker
 
     def game(self, game_id: str) -> Game:
         game = self.catalog.games.get(game_id)
@@ -119,6 +121,18 @@ def get_next(product: ProductContext, profile_id: str) -> RecommendedGame | None
         **product.catalog.games[game_id].model_dump(),
         recommendation=explanation, unknown_characteristics=product.modes.unknown.get(game_id),
     )
+
+
+@router.get("/profiles/{profile_id}/carousels")
+def get_carousels(product: ProductContext, profile_id: str) -> list[dict]:
+    state = product.store.research_state(profile_id, product.catalog.games)
+    selection = state.selection
+    context = {**selection.filters, "time_minutes": selection.time_minutes}
+    rows = product.carousels.rank(state.profile, state.session, state.excluded, context=context, limit_rows=6, limit_items=5)
+    for row in rows:
+        for item in row["items"]:
+            item["game"] = product.catalog.games[item["game_id"]].model_dump()
+    return rows
 
 
 @router.get("/profiles/{profile_id}/mode", response_model_exclude_none=True)
@@ -193,9 +207,8 @@ def create_app(
         )
         source_tags = os.environ.get("RECO_SOURCE_TAGS_PATH")
         store = Store(database_path or Path(os.environ.get("RECO_DB_PATH") or DEFAULT_DB))
-        app.state.product = Product(
-            catalog, store, ModeRecommender(catalog, artifacts, read_source_tags(source_tags) if source_tags else None)
-        )
+        modes = ModeRecommender(catalog, artifacts, read_source_tags(source_tags) if source_tags else None)
+        app.state.product = Product(catalog, store, modes, CarouselRanker(modes.engine))
         yield
 
     app = FastAPI(title="Во что сыграть дальше?", lifespan=lifespan)

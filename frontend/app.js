@@ -13,9 +13,10 @@ const state = {
   mode: { kind: "general", filters: {} },
   busy: false,
   retry: null,
+  carousels: null,
 };
 
-const views = ["pick", "saved", "history"];
+const views = ["pick", "saved", "history", "storefront"];
 const currentView = () => views.find((view) => location.hash === "#" + view) ?? "pick";
 const profileApi = () => "/profiles/" + encodeURIComponent(state.profileId);
 const genreOptions = byId("genre-options");
@@ -247,6 +248,53 @@ function renderSaved() {
   byId("saved-empty").hidden = state.saved.length > 0;
 }
 
+function renderStorefront() {
+  const root = byId("storefront-rows");
+  root.replaceChildren();
+  byId("storefront-welcome").textContent = state.started ? "С возвращением!" : "Найдите следующую игру";
+  byId("storefront-hint").textContent = state.started ? "Продолжите подбор или откройте сохранённую игру." : "Начните подбор, чтобы рекомендации учитывали ваши ответы.";
+  const status = byId("storefront-status");
+  status.textContent = !state.started ? "После начала подбора здесь появятся тематические рекомендации." : state.carousels === null ? "Загружаем подборки…" : !state.carousels.length ? "Новых подборок пока нет. Можно открыть сохранённые игры." : "Порядок подборок и игр рассчитан рекомендательной моделью.";
+  function row(title, items, saved = false) {
+    if (!items.length) return;
+    const section = document.createElement("section");
+    section.className = "storefront-row";
+    const heading = document.createElement("h2");
+    heading.textContent = title;
+    const track = document.createElement("ul");
+    track.className = "storefront-track";
+    track.tabIndex = 0;
+    track.setAttribute("aria-label", title);
+    for (const item of items) {
+      const game = item.game ?? item;
+      const card = document.createElement("li");
+      card.className = "panel storefront-card";
+      const name = document.createElement("h3");
+      name.textContent = game.title;
+      const genres = document.createElement("ul");
+      genres.className = "tags";
+      renderTags(genres, game.genres);
+      const desc = document.createElement("p");
+      desc.textContent = game.description;
+      card.append(gameCover(game), name, genres, desc);
+      if (saved) {
+        const button = document.createElement("button");
+        button.className = "button button-outline";
+        button.type = "button";
+        button.textContent = game.synthetic && game.launch_url.startsWith("/demo?") ? "Демо-переход" : "Играть";
+        button.disabled = state.busy;
+        button.addEventListener("click", () => launch(game));
+        card.append(button);
+      }
+      track.append(card);
+    }
+    section.append(heading, track);
+    root.append(section);
+  }
+  row("Ваши сохранённые игры", state.saved.slice(0, 6), true);
+  for (const feed of state.carousels ?? []) row(feed.title, feed.items);
+}
+
 function renderHistory(events) {
   const list = byId("history-events");
   list.replaceChildren();
@@ -318,6 +366,7 @@ function render() {
     button.disabled = state.busy;
   }
   renderGenresButton();
+  if (view === "storefront") renderStorefront();
 }
 
 async function perform(action) {
@@ -344,13 +393,16 @@ async function perform(action) {
 
 function needsViewData() {
   const view = currentView();
-  return (view === "pick" && state.started && state.game === undefined)
+  return (view === "storefront" && state.started && state.carousels === null)
+    || (view === "pick" && state.started && state.game === undefined)
     || (view === "history" && state.profileId && state.history === null);
 }
 
 async function loadCurrentView() {
   if (!needsViewData()) return;
-  if (currentView() === "history") {
+  if (currentView() === "storefront") {
+    state.carousels = await request(profileApi() + "/carousels");
+  } else if (currentView() === "history") {
     state.history = await request(profileApi() + "/events");
     renderHistory(state.history);
   } else {
@@ -384,6 +436,7 @@ async function hydrate() {
   state.genres = profile?.genres || [];
   state.started = profile?.started || false;
   state.game = undefined;
+    state.carousels = null;
   state.history = null;
   renderGenreOptions();
   if (profile) {
@@ -403,6 +456,7 @@ function feedback(reaction) {
   perform(async () => {
     await request(profileApi() + "/feedback", "POST", data);
     state.game = undefined;
+    state.carousels = null;
     state.history = null;
     await loadSaved();
     await loadCurrentView();
@@ -441,6 +495,7 @@ byId("genre-form").addEventListener("submit", (event) => {
     state.genres = selection.genres;
     state.started = true;
     state.game = undefined;
+    state.carousels = null;
     renderGenreOptions();
     await loadCurrentView();
     if (wasStarted) byId("notice").textContent = "Жанры сохранены.";
@@ -500,6 +555,7 @@ function applyMode(selection) {
   perform(async () => {
     await request(profileApi() + "/mode", "PUT", selection);
     state.game = undefined;
+    state.carousels = null;
     await loadMode();
     await loadCurrentView();
     byId("notice").textContent = "Режим применён.";
@@ -550,6 +606,7 @@ resetDialog.addEventListener("close", () => {
     state.genres = [];
     state.saved = [];
     state.game = undefined;
+    state.carousels = null;
     state.started = false;
     state.history = [];
     state.mode = { kind: "general", filters: {} };

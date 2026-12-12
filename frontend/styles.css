@@ -341,3 +341,19 @@ dialog::backdrop { background: #100d18bf; }
 @media (prefers-reduced-motion: no-preference) {
   .player-page .button { transition: background-color 120ms ease, border-color 120ms ease; }
 }
+
+/* Storefront preview */
+.storefront-hero { padding: clamp(16px, 3vw, 28px); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; background:linear-gradient(125deg,#30233b,#231d30); }
+.storefront-hero p, #storefront-status { color:var(--subtle); }
+.storefront-hero p { margin:6px 0 0; }
+.storefront-row { margin-top:26px; min-width:0; }
+.storefront-row h2 { font-size:1.35rem; margin-bottom:12px; }
+.storefront-track { list-style:none; display:grid; grid-auto-flow:column; grid-auto-columns: minmax(190px, 24%); gap:12px; overflow-x:auto; padding:2px 2px 12px; margin:0; scroll-snap-type:x proximity; }
+.storefront-card { overflow:hidden; padding:12px; min-width:0; display:flex; flex-direction:column; gap:8px; scroll-snap-align:start; }
+.storefront-card .game-cover { border-radius:10px; overflow:hidden; }
+.storefront-card .cover-placeholder { min-height:72px; }
+.storefront-card h3 { font-size:1.05rem; margin:0; overflow-wrap:anywhere; }
+.storefront-card p { color:var(--subtle); font-size:.88rem; margin:0; overflow-wrap:anywhere; }
+.storefront-card .tags { margin:0; }
+.storefront-card button { margin-top:auto; }
+@media(max-width:740px) { .storefront-track { grid-auto-columns:minmax(180px, 72%); } .player-page .header-inner { flex-wrap:wrap; padding-block:8px; } .player-page .tabs { flex-wrap:wrap; } }
