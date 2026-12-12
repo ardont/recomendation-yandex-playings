@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="/assets/styles.css">
   <script type="module" src="/assets/app.js"></script>
 </head>
-<body>
+<body class="player-page">
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#pick">
@@ -34,7 +34,7 @@
     <section id="pick-view" aria-labelledby="pick-title">
       <header class="page-heading">
         <h1 id="pick-title">Во что сыграть дальше?</h1>
-        <p>Оценивайте игры, чтобы влиять на следующие рекомендации.</p>
+        <p>Выбирайте игру по настроению. Ваши оценки помогут подобрать следующую.</p>
       </header>
       <div id="layout" class="layout">
         <div class="deck">
@@ -44,7 +44,8 @@
           <div id="start-panel" class="panel panel-state" hidden>
             <span class="state-mark" aria-hidden="true">✦</span>
             <h2>Начните с одной игры</h2>
-            <p>Выберите любимые жанры или начните без предпочтений.</p>
+            <p>Выберите любимые жанры, если хотите. Можно сразу посмотреть первую игру.</p>
+            <button id="skip-genres" class="button button-outline" type="button">Начать без предпочтений</button>
           </div>
           <article id="game-card" class="panel game-card" aria-labelledby="game-title" hidden>
             <div id="game-cover"></div>
@@ -64,9 +65,10 @@
                 <p id="game-how-to-play"></p>
               </details>
               <div class="game-actions">
-                <button id="dislike" class="button button-outline" type="button">Неинтересно</button>
-                <button id="like" class="button button-primary" type="button">Интересно</button>
-                <button id="launch" class="button button-quiet" type="button">К игре <span aria-hidden="true">→</span></button>
+                <button id="launch" class="button button-primary" type="button"><span id="launch-label">Играть</span> <span aria-hidden="true">→</span></button>
+                <p class="reaction-hint">Хотите увидеть следующую игру? Оцените эту.</p>
+                <button id="dislike" class="button button-outline" type="button"><span aria-hidden="true">×</span> Неинтересно</button>
+                <button id="like" class="button button-outline" type="button"><span aria-hidden="true">♡</span> Интересно</button>
               </div>
               <details id="game-explanation" class="game-explanation" hidden>
                 <summary>Почему эта игра?</summary>
@@ -93,7 +95,7 @@
             <button id="apply-genres" class="button button-primary" type="submit">Начать подбор</button>
           </form>
           <div id="mode-controls" class="profile-controls" hidden>
-            <h3>Режим подбора</h3>
+            <h3>Что хочется сейчас?</h3>
             <p id="active-mode">Общие интересы</p>
             <p id="active-mode-filters" hidden></p>
             <p id="session-scope" hidden>Реакции учитываются в текущей сессии.</p>
@@ -105,7 +107,7 @@
           <div id="profile-controls" class="profile-controls" hidden>
             <p>Гостевой профиль сохраняется в этом браузере.</p>
             <button id="reset-profile" type="button" class="button button-quiet">Сбросить профиль</button>
-            <a class="button button-quiet" href="/research">Исследование ML</a>
+            <details class="developer-tools"><summary>Для разработчиков</summary><a class="button button-quiet" href="/research">Исследование ML</a></details>
           </div>
         </aside>
       </div>

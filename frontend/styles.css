@@ -317,3 +317,27 @@ dialog::backdrop { background: #100d18bf; }
   .history-item { grid-template-columns: 1fr auto; }
   .history-item strong { grid-column: 1 / -1; }
 }
+
+/* Player UX: scoped overrides; research screens keep their existing theme. */
+.player-page { --accent: #ffdf57; --accent-ink: #242012; }
+.player-page .main { padding-top: clamp(18px, 3vw, 36px); }
+.player-page .page-heading h1 { font-size: clamp(1.75rem, 3.8vw, 2.8rem); }
+.player-page .page-heading { margin-bottom: 18px; }
+.player-page .game-card { box-shadow: 0 12px 32px #0003; }
+.player-page .game-card .cover-placeholder { min-height: 64px; background: linear-gradient(120deg, #393043, #252131); }
+.player-page .game-card .game-body { padding: clamp(16px, 3vw, 28px); }
+.player-page .game-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.player-page .game-actions #launch { grid-column: 1 / -1; margin: 0; min-height: 52px; font-size: 1.08rem; }
+.player-page .reaction-hint { grid-column: 1 / -1; color: var(--subtle); font-size: .85rem; margin: 5px 0 0; }
+.player-page .game-actions button { min-width: 0; min-height: 46px; padding-inline: 8px; }
+.player-page .button-primary:hover:not(:disabled) { background: #ffeb94; }
+.player-page .developer-tools { margin-top: 12px; color: var(--subtle); font-size: .85rem; }
+.player-page #skip-genres { margin-top: 5px; }
+@media (max-width: 740px) {
+  .player-page .layout.before-start .preferences { grid-row: auto; }
+  .player-page .header-inner { min-height: 58px; }
+  .player-page .game-card .game-cover img { aspect-ratio: 16 / 9; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .player-page .button { transition: background-color 120ms ease, border-color 120ms ease; }
+}

@@ -191,6 +191,7 @@ function renderExplanation(recommendation) {
 
 function renderGame(game) {
   byId("game-title").textContent = game.title;
+  byId("launch-label").textContent = game.synthetic && game.launch_url.startsWith("/demo?") ? "Демо-переход" : "Играть";
   byId("game-description").textContent = game.description;
   byId("game-synthetic").hidden = !game.synthetic || state.catalog.synthetic;
   renderTags(byId("game-genres"), game.genres);
@@ -312,7 +313,7 @@ function render() {
 
   genreOptions.disabled = state.busy;
   for (const button of document.querySelectorAll(
-    ".game-actions button, .saved-item button, #reset-profile, #choose-mode, #leave-mode, #end-session",
+    ".game-actions button, .saved-item button, #reset-profile, #choose-mode, #leave-mode, #end-session, #skip-genres",
   )) {
     button.disabled = state.busy;
   }
@@ -422,6 +423,11 @@ function launch(game) {
 }
 
 genreOptions.addEventListener("change", renderGenresButton);
+byId("skip-genres").addEventListener("click", () => {
+  if (state.started || state.busy) return;
+  for (const input of genreOptions.querySelectorAll("input")) input.checked = false;
+  byId("genre-form").requestSubmit();
+});
 byId("genre-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const genres = selectedGenres();

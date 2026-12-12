@@ -52,7 +52,10 @@ def test_jury_profile(browser, url, journal, genre, first_title, width):
         expect(card_title).to_be_hidden()
         if genre:
             page.get_by_role("checkbox", name=genre).check()
-        page.get_by_role("button", name="Начать подбор").click()
+        if genre:
+            page.get_by_role("button", name="Начать подбор").click()
+        else:
+            page.get_by_role("button", name="Начать без предпочтений").click()
         expect(card_title).to_have_text(first_title)
         expect(page.locator("#game-cover").get_by_text("Без обложки")).to_be_visible()
         expect(page.locator("#game-cover img")).to_have_count(0)
@@ -67,7 +70,7 @@ def test_jury_profile(browser, url, journal, genre, first_title, width):
         expect(card_title).to_have_text(first_title)
         assert journal(profile_id) == [first_event]
 
-        page.get_by_role("button", name="К игре").click()
+        page.get_by_role("button", name="Демо-переход").click()
         expect(page).to_have_url(url + "/demo?game_id=" + first_id)
         expect(page.get_by_text("Синтетическая запись")).to_be_visible()
         page.get_by_role("link", name="Вернуться к подбору").click()
