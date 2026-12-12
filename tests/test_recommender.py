@@ -79,6 +79,7 @@ class AdaptiveRecommenderTests(unittest.TestCase):
             self.assertAlmostEqual(row["score"], sum(part["value"] for part in row["contributions"]))
         source = next(part for part in rows[0]["contributions"] if part["block"] == "source_tags")
         self.assertEqual(source["feature"]["title"], "тайминг")
+        self.assertTrue(any("«тайминг» +" in reason for reason in rows[0]["reasons"]))
         self.assertLess(rows[-1]["score"], 0)
 
     def test_reaction_count_changes_weight_without_counting_duplicates(self):
@@ -112,3 +113,14 @@ class AdaptiveRecommenderTests(unittest.TestCase):
         mood = SimpleNamespace(kind="context", filters={"mood": "dynamic"})
         self.assertEqual(adapter.rank(mood, self.profile, {"likes": ["bridge"]}, set()), [])
         self.assertEqual(self.engine.rank(self.profile, set()), general)
+
+    def test_explicit_mood_and_pace_are_profiled_in_the_same_space(self):
+        engine = RecommendationEngine(
+            [{"game_id": "calm"}, {"game_id": "fast"}],
+            [
+                {"game_id": "calm", "scores": {"mood.calm": .8}},
+                {"game_id": "fast", "scores": {"paces.fast": .7}},
+            ],
+        )
+        self.assertEqual(engine.blocks["pace_mood"].names, ("mood.calm", "paces.fast"))
+        self.assertEqual(engine.rank({}, set(), mode="context", filters={"mood": "calm"})[0]["game_id"], "calm")

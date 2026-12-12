@@ -20,9 +20,13 @@ class Match:
     text: str
     example: str
     exclusion_wins: bool
+    definition_cosine: float
+    example_cosine: float
+    exclusion_cosine: float
+    exclusion: str
 
 
-def score_catalog(catalog, tags, encoder):
+def score_catalog(catalog, tags, encoder, *, text_fields=TEXT_FIELDS, definition_weight=DEFINITION_WEIGHT):
     prototypes = encoder.encode([
         source
         for tag in tags
@@ -33,7 +37,7 @@ def score_catalog(catalog, tags, encoder):
         ]
     ])
     games = [
-        [(field, part) for field in TEXT_FIELDS
+        [(field, part) for field in text_fields
          for part in encoder.chunks(game.get(field) or "")]
         for game in catalog
     ]
@@ -55,19 +59,25 @@ def score_catalog(catalog, tags, encoder):
             end_of_exclusions = end_of_examples + len(tag["exclusions"])
             example_scores = similarity[:, position + 1:end_of_examples]
             scores = (
-                DEFINITION_WEIGHT * similarity[:, position]
-                + (1 - DEFINITION_WEIGHT) * example_scores.max(axis=1)
+                definition_weight * similarity[:, position]
+                + (1 - definition_weight) * example_scores.max(axis=1)
             )
             exclusion_scores = similarity[:, end_of_examples:end_of_exclusions].max(axis=1)
             eligible = exclusion_scores <= scores + EXCLUSION_MARGIN
             index = int(np.where(eligible, scores, -np.inf).argmax()) if eligible.any() else int(scores.argmax())
             field, fragment = spans[index]
+            example_index = int(example_scores[index].argmax())
+            exclusion_index = int(similarity[index, end_of_examples:end_of_exclusions].argmax())
             game_results[tag["id"]] = Match(
                 score=round(float(scores[index]), 6),
                 field=field,
                 text=fragment,
-                example=examples[int(example_scores[index].argmax())],
+                example=examples[example_index],
                 exclusion_wins=not bool(eligible[index]),
+                definition_cosine=round(float(similarity[index, position]), 6),
+                example_cosine=round(float(example_scores[index, example_index]), 6),
+                exclusion_cosine=round(float(exclusion_scores[index]), 6),
+                exclusion=tag["exclusions"][exclusion_index],
             )
             position = end_of_exclusions
     return results
@@ -131,7 +141,7 @@ def evaluate_split(rows, reviewed, matches, threshold):
     true_positives = 0
     false_positives, false_negatives = [], []
     for game_id, confirmed in rows.items():
-        confirmed = set(confirmed)
+        confirmed = reviewed.intersection(confirmed)
         predicted = {
             tag_id for tag_id, result in matches[game_id].items()
             if tag_id in reviewed and not result.exclusion_wins and result.score >= threshold

@@ -25,6 +25,7 @@ scripts/          # команды сбора, разметки, оценки
 - [Матрица жанр × категория и каталог](docs/01_data_collection.md)
 - [Таксономия и ML-разметка](docs/02_taxonomy_ml.md)
 - [Запуск Taxonomy Induction, ручная проверка и результаты](docs/taxonomy_induction.md)
+- [Адаптивное ранжирование и эксперименты M0–M6](docs/09_recommendation_experiments.md)
 - [Персональный подбор и сессии](docs/03_recommender.md)
 - [MVP и оценка](docs/04_evaluation.md)
 - [Открытые вопросы](docs/05_questions.md)

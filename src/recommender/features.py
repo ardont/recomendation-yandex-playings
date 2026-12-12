@@ -19,6 +19,7 @@ GROUP_SPACES = {
     "events": "events",
     "paces": "pace_mood",
     "mood": "pace_mood",
+    "pace_mood": "pace_mood",
     "sessions": "sessions",
     "actions": "actions",
 }

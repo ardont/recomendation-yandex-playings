@@ -186,8 +186,10 @@ class RecommendationEngine:
             if value == 0:
                 continue
             evidence = block.evidence(index, vector) if block is not None and key != "legacy_taxonomy" else None
-            display = f"{label} («{evidence['title']}»)" if evidence else label
-            reasons.append(f"{display} {value:+.3f}")
+            display = f"{label} {value:+.3f}"
+            if evidence:
+                display += f" («{evidence['title']}» {evidence['value']:+.3f})"
+            reasons.append(display)
             if details:
                 contributions.append({"block": key, "label": label, "value": value, "feature": evidence})
         result = {"game_id": self.game_ids[index], "score": float(score),

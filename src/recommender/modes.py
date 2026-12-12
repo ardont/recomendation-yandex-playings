@@ -55,9 +55,9 @@ TOPICS = {
         "collect": Topic("Собрать коллекцию", "коллекционирование", "motivation.collection"),
     },
     "mood": {
-        "calm": Topic("Спокойное", "наблюдение|сад", "paces.deliberate"),
-        "dynamic": Topic("Динамичное", "реакция|скорость|тайминг", "paces.fast"),
-        "curious": Topic("Любопытное", "исследование|поиск|паттерны", "actions.exploration"),
+        "calm": Topic("Спокойное", "наблюдение|сад", "paces.deliberate mood.calm"),
+        "dynamic": Topic("Динамичное", "реакция|скорость|тайминг", "paces.fast mood.dynamic"),
+        "curious": Topic("Любопытное", "исследование|поиск|паттерны", "actions.exploration mood.curious"),
     },
 }
 MODE_FIELDS = {
