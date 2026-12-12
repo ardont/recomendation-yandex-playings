@@ -20,6 +20,7 @@
         <a id="pick-link" href="#pick" aria-current="page">Подбор</a>
         <a id="saved-link" href="#saved">Мои игры <span id="saved-count" class="count">0</span></a>
         <a id="history-link" href="#history">История</a>
+        <a id="interests-link" href="#interests">Мой профиль</a>
       </nav>
       <form class="catalog-search" id="catalog-search" role="search"><label class="sr-only" for="catalog-query">Найти игру в подборках</label><input id="catalog-query" type="search" placeholder="Найти игру в подборках…" autocomplete="off"></form>
     </div>
@@ -38,6 +39,8 @@
       <header class="page-heading sr-only"><h1 id="storefront-title">Игры для вас</h1></header>
       <div id="storefront-saved"></div>
       <div class="panel storefront-hero"><div><h2 id="storefront-welcome">Найдите следующую игру</h2><p id="storefront-hint">Начните подбор, чтобы рекомендации учитывали ваши ответы.</p></div><a class="button button-primary" href="#pick">Подобрать игру →</a></div>
+      <div id="quick-context" class="quick-context" aria-label="Что хочется сегодня?"></div>
+      <p id="quick-context-note" class="context-note" role="status"></p>
       <div class="storefront-filters" id="storefront-filters" aria-label="Фильтр подборок"></div>
       <p id="storefront-status" role="status"></p>
       <div id="storefront-rows"></div>
@@ -123,6 +126,12 @@
           </div>
         </aside>
       </div>
+    </section>
+
+    <section id="interests-view" aria-labelledby="interests-title" hidden>
+      <header class="page-heading"><h1 id="interests-title">Мой игровой профиль</h1><p>Интересы, которые учитывает рекомендательная модель.</p></header>
+      <div id="interests-content" class="interest-content"></div>
+      <a class="button button-primary" href="#pick">Продолжить подбор</a>
     </section>
 
     <section id="history-view" aria-labelledby="history-title" hidden>

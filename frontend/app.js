@@ -14,11 +14,12 @@ const state = {
   busy: false,
   retry: null,
   carousels: null,
+  interests: null,
   query: "",
   storefrontGenre: "",
 };
 
-const views = ["pick", "saved", "history", "storefront"];
+const views = ["pick", "saved", "history", "storefront", "interests"];
 const currentView = () => views.find((view) => location.hash === "#" + view) ?? "storefront";
 const profileApi = () => "/profiles/" + encodeURIComponent(state.profileId);
 const genreOptions = byId("genre-options");
@@ -318,12 +319,91 @@ function renderCatalogFilters() {
   }
 }
 
+const quickChoices = [
+  ["general", "", "", "Все интересы", "✦"],
+  ["context", "goal", "solve", "Подумать", "🧩"],
+  ["context", "mood", "dynamic", "Адреналин", "⚡"],
+  ["context", "mood", "calm", "Расслабиться", "☘"],
+  ["context", "goal", "collect", "Собрать коллекцию", "◇"]
+];
+function renderQuickContext() {
+  const root = byId("quick-context");
+  root.replaceChildren();
+  for (const [kind, field, value, label, icon] of quickChoices) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "quick-choice";
+    button.textContent = icon + "  " + label;
+    const available = !field || !state.profileId || (modeOptions[field] || []).some(o => o.value === value);
+    button.disabled = state.busy || !state.catalog || !available;
+    const active = kind === state.mode.kind && (field ? state.mode.filters[field] === value : !inSession());
+    button.setAttribute("aria-pressed", String(active));
+    button.addEventListener("click", () => {
+      perform(async () => {
+        if (!state.profileId) {
+          const profile = await request("/profiles", "POST");
+          rememberProfile(profile.profile_id);
+        }
+        await loadMode();
+        if (field && !(modeOptions[field] || []).some(o => o.value === value)) {
+          byId("notice").textContent = "Для этой темы пока нет подходящих признаков в каталоге.";
+          return;
+        }
+        await request(profileApi() + "/mode", "PUT", {kind, filters: field ? {[field]: value} : {}, time_minutes: null});
+        state.started = true;
+        state.game = undefined;
+        state.carousels = null;
+    state.interests = null;
+        await loadMode();
+        // Start via the existing single-card path; it persists started and records the actual card.
+        location.hash = "pick";
+        await loadCurrentView();
+      });
+    });
+    root.append(button);
+  }
+  byId("quick-context-note").textContent = inSession() ? "Активна временная тема. Реакции в ней не меняют долгосрочные предпочтения." : "Выберите настроение — это временный запрос, а не изменение ваших интересов.";
+}
+function renderInterests() {
+  const root = byId("interests-content");
+  root.replaceChildren();
+  const report = state.interests;
+  const panel = document.createElement("div");
+  panel.className = "panel interest-panel";
+  const heading = document.createElement("h2");
+  heading.textContent = "Долгосрочные интересы";
+  panel.append(heading);
+  const summary = document.createElement("p");
+  summary.textContent = !state.profileId ? "Начните подбор, чтобы сформировать профиль." : !report ? "Загружаем профиль…" : "Лайков: " + report.likes + " · Дизлайков: " + report.dislikes;
+  panel.append(summary);
+  const signals = report?.signals || [];
+  if (report) {
+    const note = document.createElement("p");
+    note.className = "context-note";
+    note.textContent = signals.length ? "Положительные и отрицательные сигналы модели, не оценки ваших навыков." : "Пока недостаточно именованных сигналов. Оцените несколько игр.";
+    panel.append(note);
+    for (const signal of signals) {
+      const row = document.createElement("div"); row.className = "interest-signal";
+      const title = document.createElement("strong"); title.textContent = signal.label;
+      const tags = document.createElement("div"); tags.className = "interest-tags";
+      for (const feature of signal.features) {
+        const tag = document.createElement("span"); tag.className = feature.value > 0 ? "positive-interest" : "negative-interest";
+        tag.textContent = (feature.value > 0 ? "+ " : "− ") + feature.title;
+        tags.append(tag);
+      }
+      row.append(title, tags); panel.append(row);
+    }
+    const session = document.createElement("p"); session.textContent = report.session_active ? "Временная сессия: " + report.session_likes + " положительных и " + report.session_dislikes + " отрицательных реакций. Они показаны отдельно." : "Временная сессия не активна."; panel.append(session);
+  }
+  root.append(panel);
+}
 function renderStorefront() {
   const root = byId("storefront-rows");
   root.replaceChildren();
   const savedRoot = byId("storefront-saved");
   savedRoot.replaceChildren();
   renderCatalogFilters();
+  renderQuickContext();
   byId("storefront-welcome").textContent = "Во что сыграть сегодня?";
   byId("storefront-hint").textContent = state.started ? "Продолжите персональный подбор." : "Оцените игры, чтобы настроить рекомендации.";
   const status = byId("storefront-status");
@@ -450,6 +530,7 @@ function render() {
     button.disabled = state.busy;
   }
   renderGenresButton();
+  if (view === "interests") renderInterests();
   if (view === "storefront") renderStorefront();
   else renderCatalogFilters();
 }
@@ -478,14 +559,17 @@ async function perform(action) {
 
 function needsViewData() {
   const view = currentView();
-  return (view === "storefront" && state.catalog && state.carousels === null)
+  return (view === "interests" && state.profileId && state.interests === null)
+    || (view === "storefront" && state.catalog && state.carousels === null)
     || (view === "pick" && state.started && state.game === undefined)
     || (view === "history" && state.profileId && state.history === null);
 }
 
 async function loadCurrentView() {
   if (!needsViewData()) return;
-  if (currentView() === "storefront") {
+  if (currentView() === "interests") {
+    state.interests = await request(profileApi() + "/interests");
+  } else if (currentView() === "storefront") {
     state.carousels = await request(state.started && state.profileId ? profileApi() + "/carousels" : "/carousels");
   } else if (currentView() === "history") {
     state.history = await request(profileApi() + "/events");
@@ -522,6 +606,7 @@ async function hydrate() {
   state.started = profile?.started || false;
   state.game = undefined;
     state.carousels = null;
+    state.interests = null;
   state.history = null;
   renderGenreOptions();
   if (profile) {
@@ -542,6 +627,7 @@ function feedback(reaction) {
     await request(profileApi() + "/feedback", "POST", data);
     state.game = undefined;
     state.carousels = null;
+    state.interests = null;
     state.history = null;
     await loadSaved();
     await loadCurrentView();
@@ -581,6 +667,7 @@ byId("genre-form").addEventListener("submit", (event) => {
     state.started = true;
     state.game = undefined;
     state.carousels = null;
+    state.interests = null;
     renderGenreOptions();
     await loadCurrentView();
     if (wasStarted) byId("notice").textContent = "Жанры сохранены.";
@@ -641,6 +728,7 @@ function applyMode(selection) {
     await request(profileApi() + "/mode", "PUT", selection);
     state.game = undefined;
     state.carousels = null;
+    state.interests = null;
     await loadMode();
     await loadCurrentView();
     byId("notice").textContent = "Режим применён.";
@@ -692,6 +780,7 @@ resetDialog.addEventListener("close", () => {
     state.saved = [];
     state.game = undefined;
     state.carousels = null;
+    state.interests = null;
     state.started = false;
     state.history = [];
     state.mode = { kind: "general", filters: {} };

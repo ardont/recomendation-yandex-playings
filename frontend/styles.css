@@ -487,3 +487,16 @@ dialog::backdrop { background: #100d18bf; }
 .info-top { grid-template-columns:104px minmax(0,1fr) auto; gap:16px; padding-bottom:16px; }
 .info-reasons li { margin-bottom:8px; }
 @media(max-width:480px) { .game-info-dialog { width:calc(100vw - 24px); padding:14px; } .info-top { grid-template-columns:72px minmax(0,1fr) auto; gap:8px; } }
+
+.quick-context { display:flex; flex-wrap:wrap; gap:8px; padding-top:12px; }
+.quick-choice { border:1px solid #49494c; border-radius:20px; background:#3a3b3e; color:#f1f1f1; padding:8px 13px; font-size:.88rem; min-height:38px; }
+.quick-choice[aria-pressed="true"] { background:#4a3f70; border-color:#7661da; color:#eee8ff; }
+.quick-choice:disabled { opacity:.48; }
+.context-note { color:var(--subtle); font-size:.8rem; margin:7px 0 12px; }
+.interest-panel { padding:clamp(16px,3vw,26px); margin-bottom:16px; max-width:860px; }
+.interest-signal { border-top:1px solid var(--line); padding:12px 0; display:grid; gap:8px; }
+.interest-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.interest-tags span { border-radius:16px; padding:5px 10px; font-size:.85rem; }
+.positive-interest { background:#443962; color:#e4d9ff; }
+.negative-interest { background:#4d373c; color:#ffd2d9; }
+@media(max-width:850px) { .quick-context { flex-wrap:nowrap; overflow-x:auto; padding-bottom:5px; } .quick-choice { flex:none; } }

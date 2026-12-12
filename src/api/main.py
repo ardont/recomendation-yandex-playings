@@ -150,6 +150,22 @@ def get_mode(product: ProductContext, profile_id: str) -> ModeState:
     return product.store.mode(profile_id, product.modes)
 
 
+@router.get("/profiles/{profile_id}/interests")
+def get_interests(product: ProductContext, profile_id: str) -> dict:
+    state = product.store.research_state(profile_id, product.catalog.games)
+    named_blocks = {"genres", "source_tags", "mechanics", "skills", "motivation", "spaces", "events", "pace_mood", "sessions", "actions"}
+    signals = []
+    for entry in product.modes.engine.interest_details(state.profile, mode="general"):
+        if entry["block"] not in named_blocks:
+            continue
+        features = [feature for feature in entry["features"] if feature["value"] != 0]
+        if features:
+            signals.append({"label": entry["label"], "features": features})
+    return {"likes": len(state.profile["likes"]), "dislikes": len(state.profile["dislikes"]),
+            "session_active": state.selection.temporary, "session_likes": len(state.session["likes"]),
+            "session_dislikes": len(state.session["dislikes"]), "signals": signals}
+
+
 @router.get("/profiles/{profile_id}/research")
 def get_research(product: ProductContext, profile_id: str) -> ResearchReport:
     state = product.store.research_state(profile_id, product.catalog.games)
