@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191522">
+  <title>Во что сыграть дальше?</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#pick">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        Во что сыграть
+      </a>
+      <nav class="tabs" aria-label="Разделы">
+        <a id="pick-link" href="#pick" aria-current="page">Подбор</a>
+        <a id="saved-link" href="#saved">Сохранённое <span id="saved-count" class="count">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell main">
+    <p id="catalog-label" class="catalog-label" hidden><span></span>Синтетический каталог</p>
+    <div id="error-panel" class="notice notice-error" hidden>
+      <p id="error-message" role="alert"></p>
+      <button id="retry" class="button button-outline" type="button">Повторить</button>
+    </div>
+    <p id="notice" class="notice notice-info" role="status"></p>
+
+    <section id="pick-view" aria-labelledby="pick-title">
+      <header class="page-heading">
+        <h1 id="pick-title">Во что сыграть дальше?</h1>
+        <p>Оценивайте игры, чтобы влиять на следующие рекомендации.</p>
+      </header>
+      <div id="layout" class="layout">
+        <div class="deck">
+          <div id="loading" class="panel panel-state">
+            <p>Загружаем подбор…</p>
+          </div>
+          <div id="start-panel" class="panel panel-state" hidden>
+            <span class="state-mark" aria-hidden="true">✦</span>
+            <h2>Начните с одной игры</h2>
+            <p>Выберите любимые жанры или начните без предпочтений.</p>
+          </div>
+          <article id="game-card" class="panel game-card" aria-labelledby="game-title" hidden>
+            <img id="game-image" class="game-image" alt="" referrerpolicy="no-referrer" hidden>
+            <div class="game-body">
+              <p id="game-synthetic" class="record-label" hidden>Синтетическая запись</p>
+              <ul id="game-genres" class="tags" aria-label="Жанры игры"></ul>
+              <h2 id="game-title" tabindex="-1"></h2>
+              <p id="game-description"></p>
+              <details id="game-instructions" hidden>
+                <summary>Как играть</summary>
+                <p id="game-how-to-play"></p>
+              </details>
+              <div class="game-actions">
+                <button id="dislike" class="button button-outline" type="button">Неинтересно</button>
+                <button id="like" class="button button-primary" type="button">Интересно</button>
+                <button id="launch" class="button button-quiet" type="button">К игре <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+          <div id="exhausted" class="panel panel-state" hidden>
+            <span class="state-mark" aria-hidden="true">✓</span>
+            <h2>Каталог просмотрен</h2>
+            <p>Откройте сохранённую игру или сбросьте профиль, чтобы начать заново.</p>
+            <a class="button button-outline" href="#saved">К сохранённым играм</a>
+          </div>
+        </div>
+
+        <aside id="preferences" class="panel preferences" aria-labelledby="genre-title" hidden>
+          <h2 id="genre-title">Жанры</h2>
+          <form id="genre-form">
+            <fieldset id="genre-options" aria-labelledby="genre-title"></fieldset>
+            <button id="apply-genres" class="button button-primary" type="submit">Начать подбор</button>
+          </form>
+          <div id="profile-controls" class="profile-controls" hidden>
+            <p>Гостевой профиль сохраняется в этом браузере.</p>
+            <button id="reset-profile" type="button" class="button button-quiet">Сбросить профиль</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="saved-view" aria-labelledby="saved-title" hidden>
+      <header class="page-heading">
+        <h1 id="saved-title">Сохранённые игры</h1>
+        <p>Игры с отметкой «Интересно».</p>
+      </header>
+      <ul id="saved-games" class="saved-list"></ul>
+      <div id="saved-empty" class="panel panel-state">
+        <h2>Здесь пока пусто</h2>
+        <a class="button button-outline" href="#pick">К подбору</a>
+      </div>
+    </section>
+
+    <noscript><p>Для интерактивного подбора включите JavaScript в браузере.</p></noscript>
+  </main>
+
+  <dialog id="reset-dialog" class="panel" aria-labelledby="reset-title">
+    <form method="dialog">
+      <h2 id="reset-title">Сбросить профиль?</h2>
+      <p>Жанры, реакции, сохранённые игры и история показов и переходов будут удалены.</p>
+      <div class="dialog-actions">
+        <button class="button button-outline" value="cancel" autofocus>Отмена</button>
+        <button class="button button-primary" value="reset">Сбросить</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

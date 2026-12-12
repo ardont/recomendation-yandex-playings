@@ -1,0 +1,525 @@
+[
+  {
+    "game_id": "sky-post",
+    "title": "Почта туманных островов",
+    "description": "Развозите письма на маленьком гидроплане, ловите попутный ветер и открывайте острова, спрятанные в облаках.",
+    "genres": [
+      "adventure",
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/sky-post",
+    "image_url": null,
+    "how_to_play": "Наметьте маршрут, поднимите гидроплан и доставьте письма на все острова.",
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/sky-post",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "lamplight",
+    "title": "Фонарный квартал",
+    "description": "Поворачивайте зеркала и прокладывайте путь свету от фонаря к фонарю, чтобы оживить улицы уснувшего города.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/lamplight",
+    "image_url": null,
+    "how_to_play": "Нажимайте на зеркала, чтобы поворачивать луч. Зажгите все фонари на площади.",
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/lamplight",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "neon-turn",
+    "title": "Неоновый вираж",
+    "description": "Поймайте ритм ночной трассы и пройдите горные шпильки быстрее своего лучшего заезда.",
+    "genres": [
+      "race",
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/neon-turn",
+    "image_url": null,
+    "how_to_play": "Рулите стрелками и тормозите перед поворотом, чтобы удержаться на трассе.",
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/neon-turn",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "greenhouse",
+    "title": "Сад под стеклом",
+    "description": "Ведите маленькую оранжерею. Распределяйте воду и время, чтобы растения цвели в разные сезоны.",
+    "genres": [
+      "simulator",
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/greenhouse",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/greenhouse",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "fog-beacons",
+    "title": "Маяки в тумане",
+    "description": "Исследуйте реку на лодке и расставляйте маяки так, чтобы их огни складывались в непрерывный маршрут.",
+    "genres": [
+      "puzzles",
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/fog-beacons",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/fog-beacons",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "salt-flats",
+    "title": "Соляная прямая",
+    "description": "Подберите передачу и момент старта для коротких заездов по высохшему озеру.",
+    "genres": [
+      "race"
+    ],
+    "launch_url": "https://play.example.invalid/salt-flats",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/salt-flats",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "star-workshop",
+    "title": "Мастерская созвездий",
+    "description": "Из выданных деталей соберите приборы, которые направят свет на нужные звёзды.",
+    "genres": [
+      "puzzles",
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/star-workshop",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/star-workshop",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "kite-course",
+    "title": "Маршрут для змея",
+    "description": "Ведите воздушного змея сквозь кольца между крышами и держитесь подальше от антенн.",
+    "genres": [
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/kite-course",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/kite-course",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ginger-port",
+    "title": "Имбирный порт",
+    "description": "Распределяйте места у причалов, чтобы успеть разгрузить суда до вечернего прилива.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/ginger-port",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/ginger-port",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ember-path",
+    "title": "Тропа светлячков",
+    "description": "Следуйте за светом в лесу и находите укрытия, пока ночные птицы меняют маршрут.",
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/ember-path",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/ember-path",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "tram-switches",
+    "title": "Трамвайные стрелки",
+    "description": "Перекладывайте стрелки, чтобы отправить каждый трамвай к своему депо без столкновений.",
+    "genres": [
+      "puzzles",
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/tram-switches",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/tram-switches",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ice-slalom",
+    "title": "Ледяной слалом",
+    "description": "Удерживайте сани на скользком спуске и улучшайте время на коротких трассах.",
+    "genres": [
+      "race",
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/ice-slalom",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/ice-slalom",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "coffee-cart",
+    "title": "Кофе на колёсах",
+    "description": "Разворачивайте тележку на разных площадях и успевайте готовить заказы к началу дождя.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/coffee-cart",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/coffee-cart",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "paper-tower",
+    "title": "Башня из писем",
+    "description": "Сложите из конвертов устойчивую башню. Размеры и форма опор меняются на каждом уровне.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/paper-tower",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/paper-tower",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "water-gardens",
+    "title": "Водяные сады",
+    "description": "Стройте каналы и делите ограниченный поток воды между садами соседних деревень.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/water-gardens",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/water-gardens",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "museum-moth",
+    "title": "Мотылёк в музее",
+    "description": "Пробирайтесь по музейным залам и совмещайте тени предметов, чтобы найти скрытые проходы.",
+    "genres": [
+      "adventure",
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/museum-moth",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/museum-moth",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ridge-relay",
+    "title": "Эстафета на гребне",
+    "description": "Соревнуйтесь на велосипедах и выбирайте момент для рывка на каждом подъёме.",
+    "genres": [
+      "race"
+    ],
+    "launch_url": "https://play.example.invalid/ridge-relay",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/ridge-relay",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "bubble-parade",
+    "title": "Парад пузырей",
+    "description": "Ловите парные пузыри до того, как ветер вынесет их за пределы площади.",
+    "genres": [
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/bubble-parade",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/bubble-parade",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "moon-orchard",
+    "title": "Лунный сад",
+    "description": "Ухаживайте за плодовыми деревьями в куполе и меняйте освещение по циклу лунных суток.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/moon-orchard",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/moon-orchard",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "city-mosaic",
+    "title": "Городская мозаика",
+    "description": "Восстанавливайте узоры на фасадах, подбирая плитки по симметрии и цвету.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/city-mosaic",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/city-mosaic",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "island-ferries",
+    "title": "Паромы архипелага",
+    "description": "Составляйте расписание паромов, следите за загрузкой и откладывайте рейсы при шторме.",
+    "genres": [
+      "strategy",
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/island-ferries",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/island-ferries",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "desert-waypoints",
+    "title": "Камни песчаной тропы",
+    "description": "Ищите оставленные геодезистами знаки и наносите на карту незнакомые ущелья.",
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/desert-waypoints",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/desert-waypoints",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "drift-buoys",
+    "title": "Вираж у буйка",
+    "description": "Гоняйте на катере по коротким кругам. Обходите буйки по внутренней траектории и берегите скорость.",
+    "genres": [
+      "race"
+    ],
+    "launch_url": "https://play.example.invalid/drift-buoys",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/drift-buoys",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "clockwork-cats",
+    "title": "Заводные коты",
+    "description": "Расставляйте переключатели и запускайте игрушечных котов к выходу, пока хватает завода.",
+    "genres": [
+      "puzzles",
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/clockwork-cats",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/clockwork-cats",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "gallery-sound",
+    "title": "Галерея эха",
+    "description": "Воспроизводите последовательности звуков, чтобы расшифровать подсказки в пустых залах.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/gallery-sound",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/gallery-sound",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "canyon-carts",
+    "title": "Вагонетки каньона",
+    "description": "На старых рельсах соревнуйтесь со временем и ищите короткие пути между мостами.",
+    "genres": [
+      "race",
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/canyon-carts",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/canyon-carts",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "snow-shelter",
+    "title": "Снежное укрытие",
+    "description": "Распределяйте топливо на горной станции и подготавливайте запасы до следующей метели.",
+    "genres": [
+      "simulator",
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/snow-shelter",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/snow-shelter",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "constellation-hop",
+    "title": "Прыжки по орбитам",
+    "description": "Выбирайте момент прыжка между маленькими планетами и собирайте фрагменты карты.",
+    "genres": [
+      "arcade",
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/constellation-hop",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/constellation-hop",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "tea-routes",
+    "title": "Чайные маршруты",
+    "description": "Прокладывайте маршруты для караванов и торгуйте чаем между поселениями.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/tea-routes",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/tea-routes",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "marble-aqueduct",
+    "title": "Шарики в акведуке",
+    "description": "Поворачивайте участки жёлоба, чтобы каждый шарик скатился в чашу своего цвета.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/marble-aqueduct",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "synthetic"
+    ],
+    "source_url": "https://catalog.example.invalid/games/marble-aqueduct",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true
+  }
+]

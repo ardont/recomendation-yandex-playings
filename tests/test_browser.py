@@ -1,0 +1,136 @@
+import re
+import socket
+from threading import Thread
+from time import monotonic, sleep
+
+import pytest
+import uvicorn
+from playwright.sync_api import expect, sync_playwright
+
+
+@pytest.fixture(scope="module")
+def browser():
+    with sync_playwright() as playwright, playwright.chromium.launch() as browser:
+        yield browser
+
+
+@pytest.fixture
+def url(app):
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        server = uvicorn.Server(uvicorn.Config(app, log_level="error", access_log=False))
+        thread = Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
+        address = f"http://127.0.0.1:{listener.getsockname()[1]}"
+        thread.start()
+        try:
+            deadline = monotonic() + 10
+            while not server.started and thread.is_alive() and monotonic() < deadline:
+                sleep(0.02)
+            assert server.started, "Uvicorn did not start"
+            yield address
+        finally:
+            server.should_exit = True
+            thread.join(timeout=10)
+
+
+@pytest.mark.parametrize(
+    ("genre", "first_title", "width"),
+    [
+        ("", "Почта туманных островов", 1280),
+        ("Головоломки", "Фонарный квартал", 1280),
+        ("Гонки", "Неоновый вираж", 390),
+    ],
+    ids=["cold-start", "puzzles", "racing-mobile"],
+)
+def test_jury_profile(browser, url, journal, genre, first_title, width):
+    with browser.new_context(viewport={"width": width, "height": 844}) as context:
+        page = context.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(error))
+        page.goto(url)
+        expect(page.get_by_text("Синтетический каталог")).to_be_visible()
+        card_title = page.locator("#game-title")
+        expect(card_title).to_be_hidden()
+        if genre:
+            page.get_by_role("checkbox", name=genre).check()
+        page.get_by_role("button", name="Начать подбор").click()
+        expect(card_title).to_have_text(first_title)
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+
+        profile_id = page.evaluate("localStorage.getItem('reco.product.profile')")
+        assert profile_id
+        first_event, = journal(profile_id)
+        assert first_event[0] == "impression"
+        first_id = first_event[1]
+        page.reload()
+        expect(card_title).to_have_text(first_title)
+        assert journal(profile_id) == [first_event]
+
+        page.get_by_role("button", name="К игре").click()
+        expect(page).to_have_url(url + "/demo?game_id=" + first_id)
+        expect(page.get_by_text("Синтетическая запись")).to_be_visible()
+        page.get_by_role("link", name="Вернуться к подбору").click()
+        expect(card_title).to_have_text(first_title)
+        assert journal(profile_id) == [first_event, ("launch", first_id, None)]
+
+        page.get_by_role("button", name="Интересно", exact=True).click()
+        expect(page.get_by_text("Добавлено в сохранённое.")).to_be_visible()
+        expect(card_title).not_to_have_text(first_title)
+        if not genre:
+            expect(card_title).to_have_text("Сад под стеклом")
+        saved = page.get_by_role("link", name=re.compile("Сохранённое"))
+        saved.click()
+        expect(page.get_by_role("heading", name=first_title)).to_be_visible()
+        page.reload()
+        expect(page.get_by_role("heading", name=first_title)).to_be_visible()
+        page.get_by_role("button", name=f"К игре «{first_title}»").click()
+        expect(page).to_have_url(url + "/demo?game_id=" + first_id)
+        page.go_back()
+        expect(page.get_by_role("heading", name="Сохранённые игры")).to_be_visible()
+        expect(page.get_by_role("heading", name=first_title)).to_be_visible()
+        assert [row[0] for row in journal(profile_id)] == [
+            "impression", "launch", "feedback", "impression", "launch"
+        ]
+
+        page.get_by_role("link", name="Подбор", exact=True).click()
+        expect(card_title).to_be_visible()
+        previous_title = card_title.text_content()
+        updated_genre = "Головоломки" if genre == "Гонки" else "Гонки"
+        if genre:
+            page.get_by_role("checkbox", name=genre).uncheck()
+        page.get_by_role("checkbox", name=updated_genre).check()
+        page.get_by_role("button", name="Сохранить жанры").click()
+        expect(page.get_by_text("Жанры сохранены.")).to_be_visible()
+        expect(card_title).not_to_have_text(previous_title)
+        card_genres = page.get_by_role("list", name="Жанры игры")
+        expect(card_genres.get_by_text(updated_genre, exact=True)).to_be_visible()
+        updated_title = card_title.text_content()
+        page.reload()
+        expect(page.get_by_role("checkbox", name=updated_genre)).to_be_checked()
+        expect(card_title).to_have_text(updated_title)
+
+        rounds = 28 if not genre else 1
+        for index in range(rounds):
+            current_title = card_title.text_content()
+            page.get_by_role("button", name="Неинтересно").click()
+            expect(page.get_by_text("Реакция учтена.")).to_be_visible()
+            if genre or index < rounds - 1:
+                expect(card_title).to_be_visible()
+                expect(card_title).not_to_have_text(current_title)
+        if not genre:
+            expect(page.get_by_role("heading", name="Каталог просмотрен")).to_be_visible()
+            ids = [row[1] for row in journal(profile_id) if row[0] == "impression"]
+            assert len(ids) == len(set(ids)) == 30
+
+        page.get_by_role("button", name="Сбросить профиль").click()
+        page.get_by_role("button", name="Сбросить", exact=True).click()
+        expect(page.get_by_text("Профиль сброшен.")).to_be_visible()
+        assert journal(profile_id) == []
+        expect(page.get_by_role("checkbox", name=updated_genre)).not_to_be_checked()
+        expect(card_title).to_be_hidden()
+        saved.click()
+        expect(page.get_by_role("heading", name="Здесь пока пусто")).to_be_visible()
+        page.get_by_role("link", name="К подбору").click()
+        page.get_by_role("button", name="Начать подбор").click()
+        expect(card_title).to_have_text("Почта туманных островов")
+        assert not errors

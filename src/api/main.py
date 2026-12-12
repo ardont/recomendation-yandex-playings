@@ -1,0 +1,174 @@
+import os
+from contextlib import asynccontextmanager
+from dataclasses import dataclass
+from html import escape
+from pathlib import Path
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Response
+from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from .catalog import PROCESSED, ROOT, Catalog, Game, NonEmpty, default_catalog_path
+from .ranking import Ranker, build_ranker
+from .storage import Store
+
+FRONTEND = ROOT / "frontend"
+DEFAULT_DB = ROOT / "data" / "local" / "product.sqlite3"
+
+
+class Genres(BaseModel):
+    genres: list[NonEmpty]
+
+
+class ProfileCreated(BaseModel):
+    profile_id: str
+
+
+class ProfileState(ProfileCreated, Genres):
+    started: bool
+
+
+class CatalogInfo(Genres):
+    synthetic: bool
+
+
+class GameAction(BaseModel):
+    game_id: NonEmpty
+    event_id: NonEmpty | None = None
+
+
+class Feedback(GameAction):
+    reaction: Literal["like", "dislike"]
+
+
+class LaunchResult(BaseModel):
+    launch_url: str
+
+
+@dataclass
+class Product:
+    catalog: Catalog
+    store: Store
+    ranker: Ranker
+
+    def game(self, game_id: str) -> Game:
+        game = self.catalog.games.get(game_id)
+        if game is None:
+            raise HTTPException(404, "Игра не найдена в каталоге.")
+        return game
+
+
+def get_product(request: Request, response: Response) -> Product:
+    response.headers["Cache-Control"] = "no-store"
+    return request.app.state.product
+
+
+ProductContext = Annotated[Product, Depends(get_product)]
+router = APIRouter(prefix="/api")
+
+
+@router.get("/catalog")
+def get_catalog(product: ProductContext) -> CatalogInfo:
+    return CatalogInfo(genres=product.catalog.genres, synthetic=product.catalog.synthetic)
+
+
+@router.post("/profiles", status_code=201)
+def create_profile(product: ProductContext) -> ProfileCreated:
+    return ProfileCreated(profile_id=product.store.create_profile())
+
+
+@router.get("/profiles/{profile_id}", response_model=ProfileState)
+def get_profile(product: ProductContext, profile_id: str) -> dict:
+    return product.store.get_profile(profile_id)
+
+
+@router.put("/profiles/{profile_id}/genres")
+def set_genres(product: ProductContext, profile_id: str, selection: Genres) -> Genres:
+    return Genres(genres=product.store.set_genres(profile_id, selection.genres))
+
+
+@router.get("/profiles/{profile_id}/next")
+def get_next(product: ProductContext, profile_id: str) -> Game | None:
+    game_id = product.store.next_game(profile_id, product.catalog.games.keys(), product.ranker)
+    return product.catalog.games.get(game_id) if game_id is not None else None
+
+
+@router.post("/profiles/{profile_id}/feedback", status_code=204)
+def submit_feedback(product: ProductContext, profile_id: str, feedback: Feedback) -> None:
+    product.game(feedback.game_id)
+    product.store.feedback(profile_id, feedback.game_id, feedback.reaction, feedback.event_id)
+
+
+@router.get("/profiles/{profile_id}/saved")
+def get_saved(product: ProductContext, profile_id: str) -> list[Game]:
+    games = product.catalog.games
+    return [games[game_id] for game_id in product.store.saved(profile_id) if game_id in games]
+
+
+@router.post("/profiles/{profile_id}/launch")
+def launch_game(product: ProductContext, profile_id: str, action: GameAction) -> LaunchResult:
+    game = product.game(action.game_id)
+    product.store.launch(profile_id, action.game_id, action.event_id)
+    return LaunchResult(launch_url=game.launch_url)
+
+
+@router.post("/profiles/{profile_id}/reset", status_code=204)
+def reset_profile(product: ProductContext, profile_id: str) -> None:
+    product.store.reset(profile_id)
+
+
+def create_app(
+    *, database_path: Path | None = None, catalog_path: Path | None = None
+) -> FastAPI:
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        selected_catalog = catalog_path or Path(
+            os.environ.get("RECO_CATALOG_PATH") or default_catalog_path()
+        )
+        catalog = Catalog(selected_catalog)
+        features_path = Path(
+            os.environ.get("RECO_FEATURES_PATH") or PROCESSED / "game_features.jsonl"
+        )
+        ranker = build_ranker(os.environ.get("RECO_ENGINE", "stub"), catalog.rows, features_path)
+        store = Store(database_path or Path(os.environ.get("RECO_DB_PATH") or DEFAULT_DB))
+        app.state.product = Product(catalog, store, ranker)
+        yield
+
+    app = FastAPI(title="Во что сыграть дальше?", lifespan=lifespan)
+    app.include_router(router)
+    app.mount("/assets", StaticFiles(directory=FRONTEND), name="assets")
+
+    @app.get("/", include_in_schema=False)
+    def home():
+        return FileResponse(FRONTEND / "index.html")
+
+    @app.get("/demo", response_class=HTMLResponse, include_in_schema=False)
+    def demo(game_id: str, product: ProductContext) -> str:
+        game = product.game(game_id)
+        if not game.synthetic:
+            raise HTTPException(404)
+        title = escape(game.title)
+        return f"""<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} — демонстрационный переход</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body class="demo-page">
+  <main class="panel demo-panel">
+    <p class="catalog-label"><span></span>Синтетическая запись</p>
+    <h1>{title}</h1>
+    <p>Демонстрационная страница перехода к игре.</p>
+    <a class="button button-primary" href="/">Вернуться к подбору</a>
+  </main>
+</body>
+</html>"""
+
+    return app
+
+
+app = create_app()
