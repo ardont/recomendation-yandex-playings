@@ -1,0 +1,17 @@
+[
+  {
+    "game_id": "enrich-beacon-archive",
+    "title": "Архив дрейфующих маяков",
+    "description": "Разложите карточки по ячейкам, сопоставляя объекты по цвету или форме. Собранные пары открывают новые листы морского атласа.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://stage6-demo.invalid/play/beacon-archive",
+    "image_url": null,
+    "how_to_play": "Определите последовательность вспышек из условий о порядке и соседстве. Исключайте положения маяков, которые противоречат заданным условиям задачи.",
+    "source_tags": [],
+    "source_url": "https://stage6-demo.invalid/catalog/beacon-archive",
+    "collected_at": "2026-12-12T10:15:00Z",
+    "synthetic": true
+  }
+]
