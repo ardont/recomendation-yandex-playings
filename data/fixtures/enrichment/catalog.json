@@ -1,0 +1,17 @@
+[
+  {
+    "game_id": "enrich-beacon-archive",
+    "title": "Архив дрейфующих маяков",
+    "description": "В архиве дрейфующих маяков разложите карточки по парам с одинаковыми символами. Собранные пары открывают новые листы морского атласа.",
+    "genres": [
+      "Головоломки"
+    ],
+    "launch_url": "https://stage6-demo.invalid/play/beacon-archive",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [],
+    "source_url": "https://stage6-demo.invalid/catalog/beacon-archive",
+    "collected_at": "2026-12-12T10:00:00Z",
+    "synthetic": true
+  }
+]
