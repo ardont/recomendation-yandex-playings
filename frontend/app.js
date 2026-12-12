@@ -250,6 +250,39 @@ function renderSaved() {
   byId("saved-empty").hidden = state.saved.length > 0;
 }
 
+const infoDialog = byId("game-info-dialog");
+let infoGame = null;
+const categoryIcons = {"":"▦", adventure:"♧", adventures:"♧", arcade:"★", casual:"☘", puzzles:"▧", race:"⚑", role:"♜", rpg:"♜", simulator:"◉", strategy:"♟"};
+function openGameInfo(game, item, feed, saved) {
+  infoGame = saved ? game : null;
+  byId("info-cover").replaceChildren(gameCover(game));
+  byId("info-title").textContent = game.title;
+  renderTags(byId("info-genres"), game.genres);
+  byId("info-description").textContent = game.description;
+  byId("info-instructions").textContent = game.how_to_play || "";
+  byId("info-instructions-block").hidden = !game.how_to_play;
+  renderTags(byId("info-tags"), (game.source_tags || []).filter(t => t.toLowerCase() !== "synthetic"));
+  byId("info-feed").textContent = feed ? "Подборка «" + feed.title + "»" : "Вы сохранили эту игру.";
+  const reasons = byId("info-reasons");
+  reasons.replaceChildren();
+  for (const part of (item.contributions || []).filter(p => p.value > 0).sort((a,b) => b.value-a.value).slice(0,3)) {
+    const li = document.createElement("li");
+    li.textContent = part.label + (part.feature?.title ? ": " + part.feature.title : "");
+    reasons.append(li);
+  }
+  if (!saved && !reasons.children.length) {
+    const li = document.createElement("li"); li.textContent = "Игра входит в число подходящих кандидатов этой подборки."; reasons.append(li);
+  }
+  byId("info-launch").hidden = !saved;
+  byId("info-launch").textContent = game.synthetic && game.launch_url.startsWith("/demo?") ? "Демо-переход" : "Играть";
+  byId("info-limit").textContent = saved ? "" : "Пока новые карточки открываются через основной подбор. Прямой запуск из полки будет подключён после интеграции событий.";
+  if (!infoDialog.open) infoDialog.showModal();
+}
+byId("info-close").addEventListener("click", () => infoDialog.close());
+byId("info-pick").addEventListener("click", () => infoDialog.close());
+byId("info-launch").addEventListener("click", () => { if (infoGame) { infoDialog.close(); launch(infoGame); } });
+infoDialog.addEventListener("click", event => { if (event.target === infoDialog) { const b=infoDialog.getBoundingClientRect(); if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom) infoDialog.close(); } });
+
 function renderCatalogFilters() {
   const root = byId("catalog-categories");
   const chips = byId("storefront-filters");
@@ -260,6 +293,7 @@ function renderCatalogFilters() {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = label;
+      if (target === root) { const symbol = document.createElement("span"); symbol.className = "category-icon"; symbol.textContent = categoryIcons[value] || "◆"; symbol.setAttribute("aria-hidden", "true"); button.prepend(symbol); button.title = label; }
       button.setAttribute("aria-pressed", String(state.storefrontGenre === value));
       button.addEventListener("click", () => {
         state.storefrontGenre = value;
@@ -274,16 +308,18 @@ function renderCatalogFilters() {
 function renderStorefront() {
   const root = byId("storefront-rows");
   root.replaceChildren();
+  const savedRoot = byId("storefront-saved");
+  savedRoot.replaceChildren();
   renderCatalogFilters();
   byId("storefront-welcome").textContent = state.started ? "С возвращением!" : "Найдите следующую игру";
   byId("storefront-hint").textContent = state.started ? "Продолжите подбор или откройте сохранённую игру." : "Начните подбор, чтобы рекомендации учитывали ваши ответы.";
   const status = byId("storefront-status");
   status.textContent = state.carousels === null ? "Загружаем подборки…" : !state.carousels.length ? "Новых подборок пока нет. Можно открыть сохранённые игры." : state.started ? "Подборки с учётом ваших интересов." : "Подборки без истории: оцените несколько игр для персонализации.";
-  function row(title, items, saved = false) {
+  function row(title, items, saved = false, feed = null, featured = false) {
     items = items.filter(item => { const game = item.game ?? item; return (!state.storefrontGenre || game.genres.includes(state.storefrontGenre)) && (!state.query || (game.title + " " + game.description).toLocaleLowerCase("ru").includes(state.query)); });
     if (!items.length) return;
     const section = document.createElement("section");
-    section.className = "storefront-row";
+    section.className = "storefront-row" + (saved ? " compact-shelf" : featured ? " featured-shelf" : "");
     const heading = document.createElement("h2");
     heading.textContent = title;
     const track = document.createElement("ul");
@@ -301,16 +337,12 @@ function renderStorefront() {
       renderTags(genres, game.genres);
       const desc = document.createElement("p");
       desc.textContent = game.description;
-      card.append(gameCover(game), name, genres, desc);
-      if (saved) {
-        const button = document.createElement("button");
-        button.className = "button button-outline";
-        button.type = "button";
-        button.textContent = game.synthetic && game.launch_url.startsWith("/demo?") ? "Демо-переход" : "Играть";
-        button.disabled = state.busy;
-        button.addEventListener("click", () => launch(game));
-        card.append(button);
-      }
+      const coverButton = document.createElement("button");
+      coverButton.type = "button"; coverButton.className = "cover-button";
+      coverButton.setAttribute("aria-label", "Об игре «" + game.title + "»");
+      coverButton.append(gameCover(game));
+      coverButton.addEventListener("click", () => openGameInfo(game, item, feed, saved));
+      card.append(coverButton, name, genres);
       track.append(card);
     }
     const header = document.createElement("div");
@@ -325,10 +357,13 @@ function renderStorefront() {
     }
     header.append(heading, controls);
     section.append(header, track);
-    root.append(section);
+    (saved ? savedRoot : root).append(section);
+    const updateArrows = () => { const end = track.scrollWidth - track.clientWidth; controls.hidden = end <= 2; controls.children[0].disabled = track.scrollLeft <= 2; controls.children[1].disabled = track.scrollLeft >= end - 2; };
+    track.addEventListener("scroll", updateArrows, {passive:true});
+    requestAnimationFrame(updateArrows);
   }
-  row("Ваши сохранённые игры", state.saved.slice(0, 6), true);
-  for (const feed of state.carousels ?? []) row(feed.title, feed.items);
+  row("Мои игры", state.saved.slice(0, 12), true);
+  for (const [index, feed] of (state.carousels ?? []).entries()) row(feed.title, feed.items, false, feed, index === 0);
   if (state.carousels !== null && !root.children.length && (state.query || state.storefrontGenre)) status.textContent = "В текущих подборках ничего не найдено. Измените фильтр.";
 }
 

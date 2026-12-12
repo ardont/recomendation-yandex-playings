@@ -35,7 +35,8 @@
     <p id="notice" class="notice notice-info" role="status"></p>
 
     <section id="storefront-view" aria-labelledby="storefront-title" hidden>
-      <header class="page-heading"><h1 id="storefront-title">Игры для вас</h1></header>
+      <header class="page-heading sr-only"><h1 id="storefront-title">Игры для вас</h1></header>
+      <div id="storefront-saved"></div>
       <div class="panel storefront-hero"><div><h2 id="storefront-welcome">Найдите следующую игру</h2><p id="storefront-hint">Начните подбор, чтобы рекомендации учитывали ваши ответы.</p></div><a class="button button-primary" href="#pick">Подобрать игру →</a></div>
       <div class="storefront-filters" id="storefront-filters" aria-label="Фильтр подборок"></div>
       <p id="storefront-status" role="status"></p>
@@ -150,6 +151,11 @@
 
     <noscript><p>Для интерактивного подбора включите JavaScript в браузере.</p></noscript>
   </main>
+
+  <dialog id="game-info-dialog" class="panel game-info-dialog" aria-labelledby="info-title">
+    <div class="info-top"><div id="info-cover"></div><div class="info-heading"><h2 id="info-title"></h2><ul id="info-genres" class="tags"></ul><button id="info-launch" type="button" class="button button-primary">Играть</button></div><button id="info-close" type="button" class="button button-quiet" aria-label="Закрыть">×</button></div>
+    <div class="info-columns"><div><h3>Об игре</h3><p id="info-description"></p><section id="info-instructions-block"><h3>Как играть</h3><p id="info-instructions"></p></section><ul id="info-tags" class="tags"></ul></div><aside class="info-reasons"><h3>Почему эта игра?</h3><p id="info-feed"></p><ul id="info-reasons"></ul><p id="info-limit"></p><a id="info-pick" class="button button-outline" href="#pick">К персональному подбору</a></aside></div>
+  </dialog>
 
   <dialog id="mode-dialog" class="panel" aria-labelledby="mode-title">
     <form id="mode-form">

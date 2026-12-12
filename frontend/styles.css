@@ -401,3 +401,64 @@ dialog::backdrop { background: #100d18bf; }
 @media(max-width:1100px) { .catalog-sidebar { width:180px; } .player-page .main { margin-left:180px; padding-inline:20px; } .storefront-track { grid-auto-columns:minmax(155px,calc((100% - 24px)/3)); } .player-page .header-inner { gap:12px; } }
 @media(max-width:850px) { .catalog-sidebar { display:none; } .player-page .main { margin-left:0; padding-inline:16px; } .player-page .header-inner { flex-wrap:wrap; padding:10px 16px; gap:8px; } .catalog-search { width:100%; margin:0; order:3; } .player-page .tabs { margin-left:auto; flex-wrap:wrap; } }
 @media(max-width:480px) { .player-page .brand { font-size:1.2rem; } .player-page .tabs { margin-left:0; width:100%; } .player-page .tabs a { padding:8px 9px; font-size:.85rem; } .storefront-track { grid-auto-columns:minmax(142px,46%); } .shelf-header h2 { font-size:1.2rem; } .prototype-mark { display:inline; } }
+
+/* Reference-driven catalog: charcoal, violet, slim category rail. */
+.player-page { background:#303133; color:#f4f4f5; --surface:#2b2b2d; --line:#424346; --subtle:#bfc0c4; --accent:#7057fa; --accent-ink:#fff; --radius:8px; }
+.player-page .site-header { background:#303133; border-color:#454649; }
+.player-page .header-inner { min-height:62px; padding-inline:16px; }
+.player-page .brand-mark { background:#ffdf49; color:#222; }
+.player-page .tabs a[aria-current="page"] { color:#bfb0ff; background:#39314f; border-radius:24px; }
+.player-page .button-primary:hover:not(:disabled) { background:#8571ff; }
+.player-page .catalog-search input { background:#3c3d3f; border:0; border-radius:24px; }
+.catalog-sidebar { top:63px; width:48px; padding:12px 5px; background:#303133; border:0; }
+.catalog-sidebar .side-heading,.catalog-sidebar .sidebar-note { display:none; }
+#catalog-categories button { height:36px; width:38px; font-size:0; padding:0; display:grid; place-items:center; }
+.category-icon { font-size:19px; line-height:1; color:#d5d5d9; }
+#catalog-categories button[aria-pressed="true"] { background:#41375c; }
+#catalog-categories button[aria-pressed="true"] .category-icon { color:#c2b3ff; }
+.player-page .main { margin-left:48px; padding:14px 18px 48px; max-width:none; }
+.player-page .panel { background:#2b2b2d; border-color:#424346; }
+.player-page .storefront-hero { background:#383440; border-color:#4b435b; min-height:0; padding:14px 18px; border-radius:10px; }
+.storefront-hero h2 { font-size:1.25rem; }
+.storefront-hero p { font-size:.88rem; }
+.storefront-filters { padding:10px 0 0; }
+.storefront-filters button { background:#3d3e40; padding:7px 12px; }
+.storefront-filters button[aria-pressed="true"] { background:#4a3f70; color:#ddd4ff; }
+#storefront-status { font-size:.82rem; margin:9px 0; }
+.storefront-row { margin-top:22px; }
+.shelf-header h2 { font-weight:650; font-size:1.4rem; }
+.shelf-arrow { background:#e9e9eb; color:#282828; width:32px; height:32px; }
+.shelf-arrow:hover { background:white; }
+.shelf-arrow:disabled { opacity:.35; cursor:default; }
+.storefront-track { grid-auto-columns:minmax(150px,calc((100% - 36px)/4)); gap:12px; padding-bottom:5px; }
+.player-page .storefront-card { background:transparent; border:0; padding:0; gap:5px; }
+.cover-button { padding:0; border:0; background:transparent; color:inherit; width:100%; text-align:left; border-radius:8px; }
+.cover-button:hover { outline:2px solid #8e78ff; outline-offset:1px; }
+.cover-button .game-cover { border-radius:8px; overflow:hidden; }
+.storefront-card .game-cover img,.storefront-card .cover-placeholder { aspect-ratio:16/9; width:100%; }
+.storefront-card .cover-placeholder { background:#414244; }
+.storefront-card h3 { font-weight:550; font-size:.94rem; }
+.storefront-card .tags { margin:0; }
+.storefront-card .tags li { padding:2px 6px; background:transparent; color:#bfc0c4; }
+.featured-shelf .storefront-track { grid-auto-columns:minmax(145px,calc((100% - 48px)/5)); }
+.featured-shelf .storefront-card .game-cover img,.featured-shelf .storefront-card .cover-placeholder { aspect-ratio: 2/2.5; }
+.compact-shelf { margin:0 0 16px; }
+.compact-shelf .storefront-track { grid-auto-columns:84px; gap:12px; }
+.compact-shelf .storefront-card .game-cover img,.compact-shelf .storefront-card .cover-placeholder { aspect-ratio:1; font-size:.68rem; }
+.compact-shelf .storefront-card h3 { font-size:.78rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.compact-shelf .storefront-card .tags { display:none; }
+.compact-shelf .shelf-header h2 { font-size:1rem; }
+.game-info-dialog { width:min(1040px,calc(100vw - 32px)); max-width:none; max-height:90vh; border-radius:24px; padding:26px; overflow:auto; }
+.game-info-dialog::backdrop { background:#141414c9; backdrop-filter:blur(8px); }
+.info-top { display:grid; grid-template-columns:125px minmax(0,1fr) auto; gap:20px; align-items:start; padding-bottom:20px; border-bottom:1px solid #454545; }
+#info-cover .game-cover { border-radius:12px; overflow:hidden; }
+#info-cover .game-cover img,#info-cover .cover-placeholder { aspect-ratio:1; min-height:0; }
+.info-heading h2 { font-size:1.7rem; margin-bottom:12px; }
+#info-close { font-size:1.5rem; min-width:40px; }
+.info-columns { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:28px; margin-top:20px; }
+.info-columns h3 { font-size:1.3rem; margin:0 0 10px; }
+.info-columns p,.info-reasons li { line-height:1.55; overflow-wrap:anywhere; }
+.info-reasons { background:#363638; padding:16px; border-radius:12px; align-self:start; }
+#info-limit { font-size:.85rem; color:var(--subtle); }
+@media(max-width:850px) { .catalog-sidebar { display:none; } .player-page .main { margin-left:0; padding-inline:14px; } .storefront-track { grid-auto-columns:minmax(140px,48%); } .featured-shelf .storefront-track { grid-auto-columns:minmax(130px,42%); } .info-columns { grid-template-columns:1fr; gap:16px; } }
+@media(max-width:480px) { .game-info-dialog { padding:16px; } .info-top { grid-template-columns:76px minmax(0,1fr) auto; gap:10px; } .info-heading h2 { font-size:1.2rem; } .compact-shelf .storefront-track { grid-auto-columns:72px; } }
