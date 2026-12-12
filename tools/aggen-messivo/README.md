@@ -37,3 +37,14 @@ For desktop GUI, arrange these env vars in its local launch environment or a use
 5. Reconcile documentation and live UI; avoid repeated context, run existing Graphify offline if useful. No recursive delegation, no full repo indexing by external model.
 
 This is a newly written staging implementation; live key/route, actual MCP handshake and worker access must be checked on the laptop. No credentials in this folder.
+
+## Optional local config installer
+Requires Python 3.11+ and Node 22+. Uses Node --env-file to support desktop launches without inherited environment. The installer does not read or print the API key. It defaults to dry-run, refuses existing incompatible aggen_bridge entries, creates a private blank env template outside Git, backs up config with mode 0600 on POSIX, and appends only the MCP stanza.
+
+```bash
+python3 codex-bridge/install_config.py
+python3 codex-bridge/install_config.py --apply
+# Open ~/.config/aggen-messivo/bridge.env locally; fill newly rotated key and secure URL.
+# Restart Codex, then codex mcp list.
+```
+On Windows configure owner-only ACLs for the secret file and backup; POSIX mode alone does not enforce Windows ACLs. If your Node does not support --env-file, use manual env_vars method above. Do not have a model print or read the secret file.
