@@ -106,6 +106,7 @@ class FeedEvidence:
                 raise ValueError(f"{game_id}: два снимка evidence в одном поколении")
             sidecar[game_id] = row
         self.traits, self.topics, self.labels, self.timing, self.versions = {}, {}, {}, {}, {}
+        self.aspect_titles = engine.blocks["legacy_taxonomy"].titles or {}
         for index, game_id in enumerate(engine.game_ids):
             row = sidecar.get(game_id, {})
             acts = dict.fromkeys(block_keys(engine.blocks["legacy_taxonomy"], index), 1.0)
@@ -148,4 +149,7 @@ class FeedEvidence:
         return max(self.traits[index].get(f"tag:{key}", 0.0), self.traits[index].get(f"aspect:{key}", 0.0))
 
     def label(self, index, key):
-        return self.labels[index].get(key, (key, key.removeprefix("tag:").removeprefix("aspect:")))
+        if key.startswith("aspect:"):
+            tag = key.removeprefix("aspect:")
+            return key, self.aspect_titles.get(tag, tag)
+        return self.labels[index].get(key, (key, key.removeprefix("tag:")))

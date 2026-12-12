@@ -1,6 +1,6 @@
 # 17. Независимое ранжирование каруселей
 
-`CarouselRanker` готов к подключению в Product. Он использует признаки текущего `RecommendationEngine` и возвращает карусели из каталога v0. Первый уровень отбирает кандидатов и считает баллы отдельно для каждой ленты. Второй выбирает порядок лент и распределяет повторяющиеся игры. [Общий контракт #20](https://github.com/ardont/recomendation-yandex-playings/issues/20) · [Приёмка #22](https://github.com/ardont/recomendation-yandex-playings/issues/22)
+`CarouselRanker` готов к подключению в Product. Он использует признаки текущего `RecommendationEngine` и возвращает карусели из каталога v0. Первый уровень отбирает кандидатов и считает баллы отдельно для каждой ленты. Второй выбирает порядок лент и распределяет повторяющиеся игры. [Общий контракт #20](https://github.com/ardont/recomendation-yandex-playings/issues/20) · [Приёмка #22](https://github.com/ardont/recomendation-yandex-playings/issues/22) · [PR #29](https://github.com/ardont/recomendation-yandex-playings/pull/29)
 
 ## Подключение
 
@@ -29,8 +29,8 @@ one_row = ranker.rank_feed("today", profile, session, excluded_ids, context=cont
 - `definitions=None` читает [версионированный JSON](../src/recommender/carousel_definitions.json). Можно передать путь, список словарей или объектов `FeedDefinition`. Версия — строка. Одновременно загружается одна версия каждого ID.
 - `game_evidence` принимает строки sidecar, словарь по `game_id` или путь к JSONL. [Синтетический пример](../data/fixtures/carousel_demo/game_evidence.jsonl)
 - `context` принимает необязательные `goal`, `mood`, `theme`, `time_minutes`. Канонические темы — `think`, `reaction`, `relax`, `collection`, `explore`, `create`, `plan`. Поддерживаются псевдонимы режима продукта, включая `solve`, `react`, `calm`, `collect`. В `theme` также можно передать `aspect:<tag_id>` или `tag:<название>`. Для «Сегодня» все указанные ограничения должны выполняться.
-- `stats` принимает словарь с ключами `(feed_id, version)` или `feed_id:version`, либо список строк с этими полями. Реальные записи содержат целые `impressions`, `selections`, `synthetic: false`, `simulated: false`. `selections` — атрибутированные выборы по уникальным видимым показам по одному правилу агрегации. Неподтверждённая или отсутствующая запись даёт нейтральный вклад. Учитывается только совпадающая версия. Вклад ограничен формулой `0.12 × selections / (impressions + 50)`.
-- Выход строки содержит `feed_id`, `version`, `title`, `scope`, `objective`, `score`, `reasons`, `items` и `diagnostics`. В элементе есть `game_id`, `score`, `reasons`, `contributions`. Вклад имеет `block`, `label`, `value` и опциональный именованный `feature`. Сумма вкладов даёт балл. Числа описывают расчёт ранга.
+- `stats` принимает словарь с ключами `(feed_id, version)` или `feed_id:version`, либо список строк с этими полями. Реальные записи содержат целые `impressions`, `selections` и `synthetic: false`. Если передано поле `simulated`, оно должно быть `false`. `selections` — атрибутированные выборы по уникальным видимым показам по одному правилу агрегации. При неизвестных данных вклад нейтрален. Учитывается только совпадающая версия. Вклад ограничен формулой `0.12 × selections / (impressions + 50)`.
+- Выход строки содержит `feed_id`, `version`, `title`, `scope`, `objective`, `score`, `reasons`, `items` и `diagnostics`. В элементе есть `game_id`, `score`, `reasons`, `contributions`. Вклад имеет `block`, `label`, `value` и опциональный именованный `feature`. Сумма вкладов даёт балл. `diagnostics.theme_evidence` перечисляет совпадения по всем обязательным условиям ленты. Числа описывают расчёт ранга.
 - `rank_feed` возвращает одну полку или `None` для недоступного ID, версии или пустого набора. Её удобно вызывать из режима одиночной карточки с привязанным контекстом. Чтение `rank` и `rank_feed` не создаёт событий.
 
 Долгосрочные реакции используются в `personal` и в настройках общей темы у `global`. Содержимое `session` ранжируется по реакциям текущей сессии. Показанные, оценённые и пропущенные ID исключаются глобально через `excluded_ids`. Пропуск передаётся только в исключения и не меняет предпочтения. Появление в результате чтения ещё не означает видимость.
@@ -59,4 +59,12 @@ one_row = ranker.rank_feed("today", profile, session, excluded_ids, context=cont
 .venv/bin/python scripts/smoke_carousels.py
 ```
 
-На синтетическом демо показаны профили без жанра, `puzzles` и `race`. При одинаковом исключении `dev-005` лайк «Ветряной трассы» поднял «На реакцию» с шестого места на первое. Численный вклад реакций на тему составил +0,237. В «Для вас» `dev-008` поднялась со второго места на первое. Unit-тест даёт одной и той же паре обратный порядок в лентах «Подумать» и «На реакцию». [Smoke-тест](../scripts/smoke_carousels.py)
+На синтетическом демо проверяются профили без жанра, `puzzles` и `race`. В «На реакцию» «Смена световых ворот» (`dev-024`) идёт перед «Табелем дождевого трамвая» (`dev-016`) с тематическими баллами 0,980 и 0,740. В «Знакомых механиках» оценки связи с опытом дают преимущество трамваю, 0,965 против 0,452. [Smoke-тест](../scripts/smoke_carousels.py)
+
+При одинаковом исключении `dev-005` лайк «Ветряной трассы» поднял «На реакцию» с шестого места на первое. Вклад реакций на тему составил +0,237. В «Для вас» `dev-008` поднялась со второго места на первое. Обе игры получили одинаковый вклад жанра (+0,395). Теги дали `dev-008` +0,029 против +0,015 у `dev-006`, семантика +0,076 против +0,072.
+
+В двух поколениях sidecar Agent A сила темы «Подумать» для `enrich-beacon-archive` выросла с 0,443 по `mechanics.matching` до 0,575 по `skills.logic`. Обновление меняет объяснение и версию признаков. Время сессии в обоих поколениях неизвестно. [Снимки Agent A](https://github.com/ardont/recomendation-yandex-playings/tree/398ea6686fe57a4d87e9eb38c76f2a4d97c7cc48/data/fixtures/enrichment/handoff)
+
+## Исследовательские ленты
+
+Product может читать пример [реестра Discovery](../data/experiments/stage6/discovery.json) как отдельный демонстрационный артефакт. Стандартные определения используют стратегию `relevance`. Для офлайн-эксперимента можно отдельно создать `ExplorationCarouselRanker(engine, exploration_definitions("adaptive"))`. Меняются исследовательские строки «Знакомые механики» и «Удиви меня», их версии получают суффикс стратегии. [Протокол Discovery и exploration](18_carousel_experiments.md)
