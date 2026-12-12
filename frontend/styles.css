@@ -500,3 +500,48 @@ dialog::backdrop { background: #100d18bf; }
 .positive-interest { background:#443962; color:#e4d9ff; }
 .negative-interest { background:#4d373c; color:#ffd2d9; }
 @media(max-width:850px) { .quick-context { flex-wrap:nowrap; overflow-x:auto; padding-bottom:5px; } .quick-choice { flex:none; } }
+
+/* Each recommendation shelf is an independent, discoverable carousel. */
+.storefront-row { margin-top:24px; }
+.shelf-header { align-items:center; }
+.shelf-title { min-width:0; }
+.shelf-title h2 { margin:0; }
+.shelf-subtitle { margin:4px 0 0; color:#bfc0c4; font-size:.82rem; }
+.shelf-controls { display:flex; align-items:center; gap:7px; flex:none; }
+.shelf-hint { color:#bfc0c4; font-size:.75rem; white-space:nowrap; }
+.storefront-track {
+  grid-auto-columns:minmax(170px,22.5%);
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#77777d #3b3b3e;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.storefront-track::-webkit-scrollbar { height:7px; }
+.storefront-track::-webkit-scrollbar-track { background:#3b3b3e; border-radius:8px; }
+.storefront-track::-webkit-scrollbar-thumb { background:#77777d; border-radius:8px; }
+.storefront-track.is-dragging { cursor:grabbing; scroll-snap-type:none; scroll-behavior:auto; }
+.storefront-track.is-dragging * { pointer-events:none; }
+.storefront-card { scroll-snap-align:start; }
+.storefront-card .cover-button { -webkit-user-drag:none; }
+.featured-shelf .storefront-track { grid-auto-columns:minmax(170px,22.5%); }
+.compact-shelf .storefront-track { grid-auto-columns:76px; }
+.shelf-arrow { flex:none; }
+.shelf-arrow:disabled { opacity:.28; cursor:default; }
+@media(max-width:850px) {
+  .storefront-track,.featured-shelf .storefront-track { grid-auto-columns:minmax(155px,44%); }
+  .shelf-subtitle { font-size:.76rem; }
+  .shelf-hint { display:none; }
+}
+@media(max-width:480px) {
+  .storefront-row { margin-top:20px; }
+  .storefront-track,.featured-shelf .storefront-track { grid-auto-columns:minmax(142px,46%); }
+  .shelf-header h2 { font-size:1.16rem; }
+  .shelf-arrow { width:29px; height:29px; }
+  .compact-shelf .storefront-track { grid-auto-columns:68px; }
+}

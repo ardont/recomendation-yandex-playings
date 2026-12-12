@@ -415,10 +415,30 @@ function renderStorefront() {
     section.className = "storefront-row" + (saved ? " compact-shelf" : featured ? " featured-shelf" : "");
     const heading = document.createElement("h2");
     heading.textContent = title;
+    const titleWrap = document.createElement("div");
+    titleWrap.className = "shelf-title";
+    titleWrap.append(heading);
+    const subtitleText = {
+      "Для вас": "Игры, подобранные по вашим интересам",
+      "Знакомые механики — новые жанры": "Откройте новые жанры через знакомый игровой опыт",
+      "Подумать": "Задачи, логика и поиск решений",
+      "На реакцию": "Динамика, скорость и точность",
+      "Расслабиться": "Спокойные игровые сессии",
+      "Собрать коллекцию": "Собирайте, открывайте и развивайте",
+      "Сегодня": "Подборка с учётом текущего настроения",
+      "Удиви меня": "Неожиданные игры за пределами привычных жанров",
+    }[title];
+    if (subtitleText) {
+      const subtitle = document.createElement("p");
+      subtitle.className = "shelf-subtitle";
+      subtitle.textContent = subtitleText;
+      titleWrap.append(subtitle);
+    }
     const track = document.createElement("ul");
     track.className = "storefront-track";
     track.tabIndex = 0;
     track.setAttribute("aria-label", title);
+    track.setAttribute("aria-roledescription", "горизонтальная лента игр");
     for (const item of items) {
       const game = item.game ?? item;
       const card = document.createElement("li");
@@ -439,17 +459,78 @@ function renderStorefront() {
     const header = document.createElement("div");
     header.className = "shelf-header";
     const controls = document.createElement("div");
+    controls.className = "shelf-controls";
+    const hint = document.createElement("span");
+    hint.className = "shelf-hint";
+    hint.textContent = "Листайте";
+    controls.append(hint);
     for (const [direction, label, glyph] of [[-1, "Назад", "‹"], [1, "Вперёд", "›"]]) {
       const button = document.createElement("button");
       button.type = "button"; button.className = "shelf-arrow"; button.textContent = glyph;
+      button.dataset.direction = String(direction);
       button.setAttribute("aria-label", label + ": " + title);
-      button.addEventListener("click", () => track.scrollBy({left: direction * track.clientWidth * .8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}));
       controls.append(button);
     }
-    header.append(heading, controls);
+    header.append(titleWrap, controls);
     section.append(header, track);
     (saved ? savedRoot : root).append(section);
-    const updateArrows = () => { const end = track.scrollWidth - track.clientWidth; controls.hidden = end <= 2; controls.children[0].disabled = track.scrollLeft <= 2; controls.children[1].disabled = track.scrollLeft >= end - 2; };
+    const updateArrows = () => {
+      const end = track.scrollWidth - track.clientWidth;
+      const canScroll = end > 2;
+      controls.hidden = !canScroll;
+      hint.hidden = !canScroll;
+      controls.querySelector('[data-direction="-1"]').disabled = track.scrollLeft <= 2;
+      controls.querySelector('[data-direction="1"]').disabled = track.scrollLeft >= end - 2;
+    };
+    for (const [direction, button] of [
+      [-1, controls.querySelector('[data-direction="-1"]')],
+      [1, controls.querySelector('[data-direction="1"]')],
+    ]) {
+      button.addEventListener("click", () => track.scrollBy({
+        left: direction * track.clientWidth * .82,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      }));
+    }
+    let drag = null;
+    track.addEventListener("pointerdown", event => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      drag = {x: event.clientX, y: event.clientY, left: track.scrollLeft, moved: false};
+      track.setPointerCapture(event.pointerId);
+    });
+    track.addEventListener("pointermove", event => {
+      if (!drag) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!drag.moved && Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) {
+        drag = null;
+        return;
+      }
+      if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) drag.moved = true;
+      if (drag.moved) {
+        track.classList.add("is-dragging");
+        track.scrollLeft = drag.left - dx;
+        event.preventDefault();
+      }
+    });
+    const finishDrag = () => {
+      if (drag && drag.moved) track.dataset.dragged = "true";
+      drag = null;
+      track.classList.remove("is-dragging");
+    };
+    track.addEventListener("pointerup", finishDrag);
+    track.addEventListener("pointercancel", finishDrag);
+    track.addEventListener("click", event => {
+      if (track.dataset.dragged === "true") {
+        delete track.dataset.dragged;
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }, true);
+    track.addEventListener("keydown", event => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      track.scrollBy({left: (event.key === "ArrowRight" ? 1 : -1) * track.clientWidth * .65, behavior:"smooth"});
+    });
     track.addEventListener("scroll", updateArrows, {passive:true});
     requestAnimationFrame(updateArrows);
     if (typeof ResizeObserver !== "undefined") { const observer = new ResizeObserver(() => { if (!track.isConnected) { observer.disconnect(); return; } updateArrows(); }); observer.observe(track); }

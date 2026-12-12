@@ -13,6 +13,14 @@ def new_profile(client):
     return profile_id, f"/api/profiles/{profile_id}"
 
 
+def test_storefront_returns_multiple_independent_feeds(client):
+    rows = client.get("/carousels").json()
+    assert len(rows) >= 2
+    assert len({row["feed_id"] for row in rows}) == len(rows)
+    assert all(row["items"] for row in rows)
+    assert all(item["game"]["game_id"] == item["game_id"] for row in rows for item in row["items"])
+
+
 def test_three_profiles_and_restart(app, journal):
     with TestClient(app) as client:
         no_genres, puzzle, racing = (new_profile(client) for _ in range(3))
