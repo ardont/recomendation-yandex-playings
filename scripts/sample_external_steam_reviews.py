@@ -52,7 +52,7 @@ def main():
                     seen=set()
                     for i,row in enumerate(rd):
                         if i>=a.max_rows_per_file: break
-                        lang=(row.get(a.language_column,"") if a.language_column else "").casefold()
+                        lang=((row.get(a.language_column) or "") if a.language_column else "").casefold()
                         if a.languages and lang not in a.languages: continue
                         text=clean(row.get(a.review_column) or "")
                         if len(text)<20: continue
