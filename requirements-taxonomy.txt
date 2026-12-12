@@ -1,0 +1,6 @@
+-r requirements-ml.txt
+filelock>=3.13,<5
+huggingface-hub>=0.28,<2
+onnxruntime>=1.20,<2
+pymorphy3>=2,<3
+tokenizers>=0.21,<1
