@@ -316,3 +316,19 @@ def test_pilot_conditions_can_see_and_react_to_the_same_game(client):
     assert fetch(client, path, "/carousel-research", shelf)["session_profile"]["dislikes"] == [selected["game"]]
     assert not fetch(client, path, "/carousel-research", normal)["profile"]["likes"]
     assert fingerprint(fetch(client, path, "/carousels", normal)) == fingerprint(ordinary)
+
+
+def test_snapshot_switch_uses_one_published_generation(monkeypatch, database_path):
+    from src.api.catalog import FIXTURES
+
+    snapshot = FIXTURES / "enrichment" / "handoff" / "final"
+    monkeypatch.setenv("RECO_SNAPSHOT_PATH", str(snapshot))
+    with TestClient(create_app(database_path=database_path)) as configured:
+        path = create(configured)
+        current = session(configured, path)
+        data = fetch(configured, path, "/carousels", current)
+        assert data["synthetic"]
+        assert {item["game_id"] for row in data["carousels"] for item in row["items"]} == {"enrich-beacon-archive"}
+        report = fetch(configured, path, "/carousel-research", current)
+        assert report["evidence"][0]["game_id"] == "enrich-beacon-archive"
+        assert any(row["tag_id"] == "skills.logic" for row in report["evidence"][0]["aspects"])

@@ -386,3 +386,35 @@ def test_carousel_visibility_focus_and_session_mobile(browser, url):
         page.get_by_role("button", name="Подтвердить полный сброс").click()
         expect(page.get_by_role("status").first).to_have_text("Профиль очищен.")
         assert not errors
+
+
+def test_integrated_carousel_research_and_analytics_in_browser(browser, url):
+    with browser.new_context(viewport={"width": 1280, "height": 900}) as context:
+        page = context.new_page()
+        page.goto(url)
+        page.get_by_role("checkbox", name="Гонки").check()
+        page.get_by_role("button", name="Сохранить жанры").click()
+        first = page.locator(".shelf").first
+        expect(first.get_by_role("heading", name="Для вас", exact=True)).to_be_visible()
+        game = first.locator(".tile").first
+        expect(game.get_by_role("heading", name="Ветряная трасса")).to_be_visible()
+        game.get_by_role("button", name="Нравится").click()
+        expect(first.get_by_role("heading", name="На реакцию", exact=True)).to_be_visible()
+
+        page.get_by_role("link", name="Игровой профиль").click()
+        expect(page.get_by_text("Ранжирование · carousel-ranker-v1")).to_be_visible()
+        expect(page.locator("#reaction-caption")).to_contain_text("Ветряная трасса")
+        change = page.get_by_role("row").filter(has_text="На реакцию").first
+        expect(change.get_by_role("cell", name="6", exact=True)).to_be_visible()
+        expect(change.get_by_role("cell", name="1", exact=True)).to_be_visible()
+        summary = page.get_by_text("Описание, инструкция и синтетические отзывы", exact=True)
+        revised = page.locator("#evidence > details").filter(has=summary)
+        summary.click()
+        expect(revised.get_by_role("heading", name="Архив дрейфующих маяков")).to_be_visible()
+        expect(revised.get_by_role("cell", name="0,587", exact=True).first).to_be_visible()
+
+        page.get_by_role("link", name="Аналитика витрины").click()
+        expect(page.get_by_role("heading", name="Аналитика подбора")).to_be_visible()
+        expect(page.get_by_role("cell", name="Переход", exact=True)).to_be_visible()
+        page.get_by_label("Источник").select_option("simulated")
+        expect(page.get_by_text("В выбранном источнике пока нет событий.")).to_be_visible()
