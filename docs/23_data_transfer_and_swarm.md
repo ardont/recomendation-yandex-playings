@@ -8,7 +8,7 @@ Agent D starts from work/stage6-integration and selectively takes the files of w
 
 Run in repo root:
 ```bash
-python3 -m unittest tests.test_public_yandex_collector
+python3 -m unittest discover -s tests -p test_public_yandex_collector.py
 python3 -m scripts.collect_public_yandex --permission-ref 'LOCAL_REFERENCE_TO_ORGANIZER_PERMISSION' --limit 30 --max-pages 100
 python3 -m src.ingestion --package data/raw/live_yandex/package.json --validate-real --prepare-ml --output-dir data/raw/authorized
 python3 -m src.enrichment --package data/raw/live_yandex/package.json --output-dir data/raw/enrichment-real
