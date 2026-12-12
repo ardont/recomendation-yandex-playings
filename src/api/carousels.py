@@ -385,8 +385,8 @@ class Carousels:
                 before_local = comparison
             else:
                 before_profile = comparison
-        after = self.rows(profile, local, excluded, context, session, wide=True)
-        before = self.rows(before_profile, before_local, excluded, context, session, wide=True) if feedback else []
+        after = self.rows(profile, local, excluded, context, session)
+        before = self.rows(before_profile, before_local, excluded, context, session) if feedback else []
         return {
             "algorithm_version": self.algorithm_version, "session": self.session_summary(session),
             "feedback": {key: feedback[key] for key in ("game_id", "reaction", "scope")} if feedback else None,
