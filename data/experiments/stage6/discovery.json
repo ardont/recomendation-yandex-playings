@@ -1,0 +1,72 @@
+[
+  {
+    "definition": {
+      "feed_id": "discovery-b3c83e08a938b180",
+      "version": "1",
+      "title": "Исследование локаций × Навигация",
+      "scope": "personal",
+      "objective": "frequent_characteristics",
+      "filters": {
+        "all_features": [
+          "aspect:actions.exploration",
+          "aspect:actions.navigation"
+        ]
+      },
+      "weights": {
+        "theme": 0.6,
+        "source_tags": 0.16,
+        "semantic": 0.14,
+        "mechanics": 0.1
+      },
+      "lifecycle": "candidate",
+      "strategy": "relevance"
+    },
+    "unique_games": 4,
+    "genre_count": 3,
+    "positive_profiles": 0,
+    "source": "synthetic_catalog_demo",
+    "development_target": "exploration",
+    "relevance": {
+      "development": {
+        "matched_games": 4,
+        "by_profile": {
+          "deduction": 0.0,
+          "logistics": 0.25,
+          "steering": 0.5,
+          "collection": 0.0,
+          "craft": 0.0,
+          "rhythm": 0.0,
+          "exploration": 1.0,
+          "cooperation": 0.25
+        }
+      },
+      "holdout": {
+        "matched_games": 8,
+        "by_profile": {
+          "deduction": 0.125,
+          "logistics": 0.125,
+          "steering": 0.125,
+          "collection": 0.0,
+          "craft": 0.125,
+          "rhythm": 0.0,
+          "exploration": 0.875,
+          "cooperation": 0.125
+        }
+      }
+    },
+    "demo_review_status": "experimental",
+    "promotion_check_without_telemetry": {
+      "eligible": false,
+      "failed_checks": [
+        "catalog_and_distinct_profile_support",
+        "real_metrics_for_version",
+        "position_control",
+        "diversity",
+        "sample_size",
+        "attributed_outcomes"
+      ],
+      "selection_95ci": null,
+      "negative_95ci": null
+    }
+  }
+]

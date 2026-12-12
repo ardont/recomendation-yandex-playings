@@ -25,6 +25,14 @@ def main():
     before = ranker.rank(profiles[-1], {}, exclusions, limit_rows=6)
     after = ranker.rank({**profiles[-1], "likes": ["dev-005"]}, {}, exclusions, limit_rows=6)
     assert before[0]["feed_id"] != after[0]["feed_id"]
+    pair = {"dev-016", "dev-024"}
+    pair_scores = {}
+    for feed in ("reaction", "familiar-mechanics"):
+        row = ranker.rank_feed(feed, profiles[-1], {}, exclusions, limit_items=len(catalog))
+        pair_scores[feed] = {item["game_id"]: item["score"] for item in row["items"] if item["game_id"] in pair}
+    reaction, familiar = pair_scores.values()
+    assert reaction["dev-024"] > reaction["dev-016"]
+    assert familiar["dev-016"] > familiar["dev-024"]
     item_orders, elapsed = [], []
     for profile in (profiles[-1], {**profiles[-1], "likes": ["dev-005"]}):
         rank = ranker.rank_feed("for-you", profile, {}, exclusions, limit_items=5)
@@ -47,6 +55,7 @@ def main():
         "after": [row["feed_id"] for row in after],
         "personal_items_before": item_orders[0],
         "personal_items_after": item_orders[1],
+        "same_pair_in_two_carousels": pair_scores,
         "promoted_carousel": after[0]["diagnostics"]["contributions"],
     }, ensure_ascii=False, indent=2))
 

@@ -195,13 +195,13 @@ class CarouselRanker:
         strengths = [self.evidence.match(index, key) for key in topics]
         if any(value <= 0 for value in strengths):
             return None
-        evidence = None
-        if strengths:
-            key = max(zip(strengths, topics, strict=True), key=lambda row: row[0])[1]
-            evidence = self.evidence.label(index, key)
+        evidence = []
+        for key, strength in zip(topics, strengths, strict=True):
+            feature, title = self.evidence.label(index, key)
+            evidence.append({"id": feature, "title": title, "strength": strength})
         return (mean(strengths) if strengths else None), duration, evidence
 
-    def _item(self, feed, request, index, topic, duration, topic_label, independent):
+    def _item(self, feed, request, index, topic, duration, topic_evidence, independent):
         local = {
             "theme": topic,
             "bridge": request.bridge[index] if feed.filters.get("cross_genre") else None,
@@ -217,8 +217,10 @@ class CarouselRanker:
                     continue
                 if name in local:
                     value, evidence = local[name], None
-                    if name == "theme" and topic_label:
-                        evidence = {"id": topic_label[0], "title": topic_label[1], "value": topic}
+                    if name == "theme" and topic_evidence:
+                        strongest = max(topic_evidence, key=lambda match: match["strength"])
+                        evidence = {"id": strongest["id"], "title": strongest["title"],
+                                    "value": strongest["strength"] / len(topic_evidence)}
                 elif name in signals and signals[name].block.known[index]:
                     signal = signals[name]
                     value = float(signal.values[index])
@@ -242,7 +244,7 @@ class CarouselRanker:
             "contributions": parts,
             "diagnostics": {
                 "known_session_minutes": duration, "feature_version": self.evidence.versions[index],
-                "active_weight": active_weight,
+                "active_weight": active_weight, "theme_evidence": topic_evidence,
             },
             "_index": index, "_profile": profile_gain / active_weight if active_weight else 0.0,
         }
@@ -271,8 +273,9 @@ class CarouselRanker:
             return None
         if independent:
             items.sort(key=lambda item: (-item["score"], item["_index"]))
-        items = self._apply_strategy(feed, request, items)
         top = items[:min(3, limit_items)]
+        if independent:
+            items = self._apply_strategy(feed, request, items)
         measured = _row_stats(stats, feed)
         topic = feed.filters.get("topic")
         context_fit = (
@@ -296,9 +299,10 @@ class CarouselRanker:
         # Experimental policies use a subclass. Default item rankings stay stable.
         return items
 
-    def _allocate(self, feed, repeats, limit):
+    def _allocate(self, feed, repeats, limit, *, preserve_catalog_order=False):
         candidates = [row for row in feed.items if repeats[row["game_id"]] < 2]
-        candidates.sort(key=lambda row: -(row["score"] - .10 * repeats[row["game_id"]]))
+        if not preserve_catalog_order:
+            candidates.sort(key=lambda row: -(row["score"] - .10 * repeats[row["game_id"]]))
         visible = []
         for row in candidates[:limit]:
             item = {key: value for key, value in row.items() if not key.startswith("_")}
@@ -333,7 +337,7 @@ class CarouselRanker:
         while rows and len(results) < limit_rows:
             options = []
             for position, row in enumerate(rows):
-                items = self._allocate(row, repeats, limit_items)
+                items = self._allocate(row, repeats, limit_items, preserve_catalog_order=not independent)
                 if items:
                     ids = {item["game_id"] for item in items}
                     similarity = max((len(ids & past) / len(ids | past) for past in previous), default=0.0)
