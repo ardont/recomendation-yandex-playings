@@ -97,7 +97,7 @@ export function workerCommand(c,job,expectedSha) {
   const guarded=['tests','smoke'].includes(job);
   if(guarded&&!/^[0-9a-f]{40}$/.test(expectedSha||''))throw Error('Full expected git SHA required for execution');
   const pre='cd '+c.workerRepo+' && ';
-  return pre+(guarded?'test "$(git rev-parse HEAD)" = '+expectedSha+' && ':'')+JOBS[job];
+  return pre+(guarded?'test "$(git rev-parse HEAD)" = '+expectedSha+' && test -z "$(git status --porcelain --untracked-files=normal)" && ':'')+JOBS[job];
 }
 export async function workerRun(c,{job,expected_sha,approved=false}) {
   if(!approved)throw Error('Explicit local worker job approval required');
