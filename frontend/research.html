@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Исследование ML — Во что сыграть</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/research.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="button button-outline" href="/#pick">← К подбору</a>
+      <nav class="benchmark-nav" aria-label="Исследование">
+        <a class="button button-outline" href="/research/benchmarks">Эксперименты</a>
+        <button id="refresh-research" type="button" class="button button-quiet">Обновить</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell main research">
+    <header class="page-heading">
+      <p class="catalog-label" id="research-synthetic" hidden><span></span>Синтетический каталог</p>
+      <h1>Исследование ML</h1>
+      <p id="research-status" role="status">Загружаем состояние профиля…</p>
+    </header>
+    <div id="research-content" hidden>
+      <section class="panel research-panel" aria-labelledby="profile-comparison">
+        <h2 id="profile-comparison">Предпочтения гостя</h2>
+        <p id="research-coverage" class="research-note"></p>
+        <details id="research-version" hidden>
+          <summary>Версии признаков</summary>
+          <p id="research-versions" class="research-note"></p>
+        </details>
+        <div class="research-profiles">
+          <div id="research-profile"></div>
+          <div id="research-session"></div>
+        </div>
+        <p id="research-feedback" class="research-note"></p>
+      </section>
+
+      <section class="panel research-panel" aria-labelledby="interest-title">
+        <h2 id="interest-title">Сигналы по пространствам признаков</h2>
+        <p class="research-note">Величины вычислены из векторов профиля с весами активного режима. Знак признака задаёт направление вклада.</p>
+        <div class="research-scroll" role="region" aria-label="Сигналы профиля" tabindex="0">
+          <table>
+            <thead>
+              <tr><th scope="col">Пространство</th><th scope="col">До реакции</th><th scope="col">Сейчас</th><th scope="col">Ведущие признаки до и после</th></tr>
+            </thead>
+            <tbody id="research-interests"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel research-panel" aria-labelledby="comparison-title">
+        <h2 id="comparison-title">Позиции и вклад признаков</h2>
+        <p class="research-note">Для сравнения используются одни и те же непоказанные игры и фильтры. Раскройте карточку, чтобы увидеть расчёт её балла.</p>
+        <p id="research-empty" hidden>Подходящие непоказанные игры закончились.</p>
+        <div id="rank-comparison" class="research-scroll" role="region" aria-label="Сравнение позиций" tabindex="0">
+          <table>
+            <thead><tr>
+              <th scope="col">Игра</th><th scope="col">До реакции</th><th scope="col">Полная выдача</th>
+              <th scope="col">Без вклада таксономии</th><th scope="col">Балл модели</th>
+            </tr></thead>
+            <tbody id="research-ranked"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel research-panel" aria-labelledby="cross-genre-title">
+        <h2 id="cross-genre-title">Межжанровые рекомендации</h2>
+        <p class="research-note">Режим исследования среди жанров, ещё не встречавшихся в подборе.</p>
+        <p id="research-no-cross" hidden>Игры из новых жанров закончились.</p>
+        <ul class="research-cross" id="research-cross"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

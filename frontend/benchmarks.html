@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Эксперименты рекомендаций</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/benchmarks.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="shell header-inner benchmark-header" aria-label="Исследование">
+      <a class="button button-outline" href="/research">← Исследование профиля</a>
+      <a class="button button-quiet" href="/#pick">К подбору</a>
+    </nav>
+  </header>
+  <main class="shell main research">
+    <header class="page-heading">
+      <p class="catalog-label"><span></span>Синтетические каталоги · реакции симулированы</p>
+      <h1>Эксперименты рекомендаций</h1>
+      <p>Замеры ранжирования и выбора карточек на фиксированных проверочных выборках.</p>
+    </header>
+    <p id="benchmark-status" role="status">Загружаем опубликованные результаты…</p>
+    <div id="benchmark-content" hidden>
+      <section class="panel research-panel" aria-labelledby="stage3-title">
+        <h2 id="stage3-title">Stage 3 · Модели M0–M6</h2>
+        <p id="stage3-sample" class="research-note"></p>
+        <div class="research-scroll" role="region" aria-label="Модели Stage 3" tabindex="0">
+          <table>
+            <thead>
+              <tr><th scope="col">Модель</th><th scope="col">P@5</th><th scope="col">Межжанровых</th><th scope="col">p50, мс</th></tr>
+            </thead>
+            <tbody id="stage3-models"></tbody>
+          </table>
+        </div>
+        <div class="benchmark-transition">
+          <h3>Межжанровый переход</h3>
+          <p id="transition-games"></p>
+          <p id="transition-positions"></p>
+          <ul id="transition-contributions"></ul>
+        </div>
+        <p id="stage3-sources" class="benchmark-sources"></p>
+      </section>
+
+      <section class="panel research-panel" aria-labelledby="stage4-title">
+        <h2 id="stage4-title">Stage 4 · Active Learning</h2>
+        <div class="benchmark-controls">
+          <div class="benchmark-field">
+            <label for="benchmark-dataset">Выборка</label>
+            <select id="benchmark-dataset"></select>
+          </div>
+          <div class="benchmark-field">
+            <label for="benchmark-checkpoint">Симулированных реакций</label>
+            <select id="benchmark-checkpoint"></select>
+          </div>
+        </div>
+        <p id="stage4-sample" class="research-note"></p>
+        <div class="research-scroll" role="region" aria-label="Стратегии Active Learning" tabindex="0">
+          <table>
+            <thead>
+              <tr><th scope="col">Стратегия</th><th scope="col">NDCG@5</th><th scope="col">P@5</th><th scope="col">Средний NDCG@5 за 1–10</th><th scope="col">Выбор p50, мс (шаги 2–10)</th></tr>
+            </thead>
+            <tbody id="stage4-policies"></tbody>
+          </table>
+        </div>
+        <details class="benchmark-detail">
+          <summary>Сравнить M0–M6 при фиксированных реакциях</summary>
+          <div class="research-scroll" role="region" aria-label="Модели Stage 4" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Модель</th><th scope="col">P@5</th><th scope="col">Recall@5</th><th scope="col">NDCG@5</th><th scope="col">p50, мс</th></tr>
+              </thead>
+              <tbody id="stage4-models"></tbody>
+            </table>
+          </div>
+        </details>
+        <details class="benchmark-detail" id="benchmark-replay">
+          <summary>Воспроизвести Diversity или Uncertainty</summary>
+          <p id="replay-note" class="research-note"></p>
+          <div class="benchmark-controls">
+            <div class="benchmark-field">
+              <label for="replay-policy">Стратегия</label>
+              <select id="replay-policy">
+                <option value="diversity">Diversity</option>
+                <option value="uncertainty">Uncertainty</option>
+              </select>
+            </div>
+            <div class="benchmark-field">
+              <label for="replay-profile">Профиль</label>
+              <select id="replay-profile"></select>
+            </div>
+            <div class="benchmark-field">
+              <label for="replay-step">Шаг</label>
+              <select id="replay-step"></select>
+            </div>
+          </div>
+          <div id="replay-card" class="replay-card" aria-live="polite">
+            <h3 id="replay-game"></h3>
+            <p id="replay-feedback"></p>
+            <p id="replay-metrics"></p>
+            <ul id="replay-selection"></ul>
+            <p id="replay-top"></p>
+          </div>
+        </details>
+        <p id="stage4-sources" class="benchmark-sources"></p>
+      </section>
+
+      <section class="panel research-panel" aria-labelledby="taxonomy-title">
+        <h2 id="taxonomy-title">Stage 4 · Классификация</h2>
+        <details class="benchmark-detail">
+          <summary>Порог, индивидуальные пороги и гибрид</summary>
+          <p class="research-note">Micro-метрики двух синтетических проверочных выборок.</p>
+          <div class="research-scroll" role="region" aria-label="Классификация Stage 4" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Выборка</th><th scope="col">Метод</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th></tr>
+              </thead>
+              <tbody id="stage4-taxonomy"></tbody>
+            </table>
+          </div>
+        </details>
+        <p id="taxonomy-sources" class="benchmark-sources"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

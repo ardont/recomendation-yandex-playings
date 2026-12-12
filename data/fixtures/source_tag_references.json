@@ -1,0 +1,48 @@
+{
+  "scope": "research_references",
+  "observed_on": "2026-12-12",
+  "source_url": "https://yandex.ru/games/tags",
+  "observed_unique_links": 570,
+  "tags": [
+    {
+      "tag_id": "na_poisk_predmetov_795",
+      "title": "на поиск предметов",
+      "source_url": "https://yandex.ru/games/tag/na_poisk_predmetov_795"
+    },
+    {
+      "tag_id": "idle_546",
+      "title": "idle",
+      "source_url": "https://yandex.ru/games/tag/idle_546"
+    },
+    {
+      "tag_id": "futbol_294",
+      "title": "футбол",
+      "source_url": "https://yandex.ru/games/tag/futbol_294"
+    },
+    {
+      "tag_id": "drift_104",
+      "title": "дрифт",
+      "source_url": "https://yandex.ru/games/tag/drift_104"
+    },
+    {
+      "tag_id": "rybalka_246",
+      "title": "рыбалка",
+      "source_url": "https://yandex.ru/games/tag/rybalka_246"
+    },
+    {
+      "tag_id": "avtomobili_47",
+      "title": "автомобили",
+      "source_url": "https://yandex.ru/games/tag/avtomobili_47"
+    },
+    {
+      "tag_id": "detektivnye_579",
+      "title": "детективные",
+      "source_url": "https://yandex.ru/games/tag/detektivnye_579"
+    },
+    {
+      "tag_id": "top_igry_856",
+      "title": "Топ-игры",
+      "source_url": "https://yandex.ru/games/tag/top_igry_856"
+    }
+  ]
+}
