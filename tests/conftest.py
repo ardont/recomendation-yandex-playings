@@ -10,7 +10,11 @@ from src.api.main import create_app
 
 @pytest.fixture(autouse=True)
 def clean_config(monkeypatch):
-    for name in ("RECO_CATALOG_PATH", "RECO_FEATURES_PATH", "RECO_TAXONOMY_PATH", "RECO_SOURCE_TAGS_PATH"):
+    for name in (
+        "RECO_CATALOG_PATH", "RECO_FEATURES_PATH", "RECO_TAXONOMY_PATH", "RECO_SOURCE_TAGS_PATH",
+        "RECO_EVIDENCE_PATH", "RECO_SNAPSHOT_PATH", "RECO_ENRICHMENT_DEMO_PATH",
+        "RECO_ANALYTICS_SIMULATION_PATH",
+    ):
         monkeypatch.delenv(name, raising=False)
 
 

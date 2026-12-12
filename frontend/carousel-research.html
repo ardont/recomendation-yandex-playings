@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Игротека — исследование витрины</title>
+  <link rel="stylesheet" href="/assets/shelves.css">
+  <link rel="stylesheet" href="/assets/carousel-research.css">
+  <script type="module" src="/assets/carousel-research.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <div class="view-heading">
+      <a class="quiet-link" href="/">← К подборкам</a>
+      <h1>Игровой профиль</h1>
+    </div>
+    <p id="research-status" class="notice" role="status"></p>
+    <section class="study-panel" id="signals" hidden>
+      <h2>Интересы</h2>
+      <p id="selected-genres"></p>
+      <div id="interests" class="interest-grid"></div>
+    </section>
+    <section class="study-panel" id="positions" hidden>
+      <h2>Что изменилось после реакции</h2>
+      <p id="reaction-caption"></p>
+      <div id="deltas"></div>
+    </section>
+    <section class="study-panel">
+      <h2>Характеристики новой игры</h2>
+      <p>Синтетическая игра и опубликованные ревизии её признаков. Позиции пересчитаны на одном демонстрационном каталоге.</p>
+      <div id="evidence"></div>
+    </section>
+    <footer class="footer">
+      <a href="/research/analytics">Аналитика витрины</a>
+      <a href="/research">Исследование одиночного подбора</a>
+    </footer>
+  </main>
+</body>
+</html>

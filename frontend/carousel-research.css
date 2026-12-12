@@ -1,0 +1,16 @@
+.study-panel { border: 1px solid var(--line); background: var(--alt); border-radius: var(--radius); padding: clamp(13px, 2.4vw, 24px); margin-block: 16px; }
+.study-panel h2 { margin-block-end: 8px; }
+.study-panel h3 { margin-block: 10px 6px; }
+.study-panel p { margin-block: 6px 11px; color: var(--muted); }
+.table-scroll { max-width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .88rem; }
+caption { text-align: left; margin-bottom: 5px; }
+td, th { padding: 8px 10px; border-block-end: 1px solid var(--line); vertical-align: top; }
+th { color: var(--ink); }
+td { color: var(--muted); }
+.interest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; }
+.signal { padding: 10px; border-radius: 9px; background: var(--surface); }
+.signal strong { display: block; }
+.signal meter { width: 100%; accent-color: var(--accent); }
+.signal ul { padding-inline-start: 18px; margin-block: 4px; color: var(--muted); font-size: .84rem; }
+.study-panel details { margin-block: 9px; }

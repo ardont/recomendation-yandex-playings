@@ -19,7 +19,7 @@ const views = ["pick", "saved", "history"];
 const currentView = () => views.find((view) => location.hash === "#" + view) ?? "pick";
 const profileApi = () => "/profiles/" + encodeURIComponent(state.profileId);
 const genreOptions = byId("genre-options");
-const eventLabels = { impression: "Показ", launch: "Переход к игре" };
+const eventLabels = { skip: "Пропуск", undo: "Отмена реакции", save: "Сохранено", impression: "Показ", launch: "Переход к игре" };
 const eventTime = new Intl.DateTimeFormat("ru", { dateStyle: "short", timeStyle: "short" });
 const modeDialog = byId("mode-dialog");
 const modeForm = byId("mode-form");

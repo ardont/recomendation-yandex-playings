@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Игротека — найдите игру по настроению</title>
+  <link rel="stylesheet" href="/assets/shelves.css">
+  <script type="module" src="/assets/shelves.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="/" id="home-link"><span aria-hidden="true">▰</span> Игротека</a>
+      <nav class="navigation" aria-label="Разделы">
+        <a href="#shelves" aria-current="page" id="shelves-link">Подборки</a>
+        <a href="#saved" id="saved-link">Избранное</a>
+        <a href="#history" id="history-link">История</a>
+      </nav>
+      <a class="legacy-link" href="/pick">По одной игре ↗</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <p id="app-error" class="notice error" role="alert" hidden></p>
+    <p id="app-status" class="live" role="status"></p>
+
+    <section id="shelves-view" aria-labelledby="main-title" hidden>
+      <div class="hero">
+        <div class="hero-copy">
+          <p id="catalog-label" class="provenance"></p>
+          <h1 id="main-title">Во что сыграем?</h1>
+          <p>Выберите игру из подборки или задайте, чего хочется сейчас.</p>
+          <div class="actions">
+            <button type="button" class="button primary" id="surprise">Удиви меня <span aria-hidden="true">✦</span></button>
+            <a class="quiet-link" href="/research/carousels" id="profile-link">Игровой профиль →</a>
+          </div>
+        </div>
+        <form class="context" id="context-form">
+          <h2>Сегодня хочется</h2>
+          <div class="context-fields">
+            <label>Цель <select id="goal">
+              <option value="">Любая</option>
+              <option value="solve">Решить задачу</option>
+              <option value="explore">Исследовать мир</option>
+              <option value="create">Собрать и настроить</option>
+              <option value="collect">Собрать коллекцию</option>
+            </select></label>
+            <label>Настроение <select id="mood">
+              <option value="">Любое</option>
+              <option value="calm">Спокойное</option>
+              <option value="dynamic">Динамичное</option>
+              <option value="curious">Любопытное</option>
+            </select></label>
+            <label>Время <select id="time">
+              <option value="">Без ограничений</option>
+              <option value="5">5 минут</option>
+              <option value="15">15 минут</option>
+              <option value="30">30 минут</option>
+            </select></label>
+            <label>Исследовать жанр <select id="theme"></select></label>
+          </div>
+          <div class="actions">
+            <button class="button secondary" type="submit">Подобрать на сейчас</button>
+            <button class="plain" type="button" id="end-context" hidden>Завершить сессию</button>
+          </div>
+          <p id="context-status" class="small" hidden>Реакции в этой сессии учитываются до её завершения.</p>
+        </form>
+      </div>
+
+      <details class="onboarding" id="onboarding">
+        <summary>Мои жанры <span class="muted" id="genre-summary"></span></summary>
+        <form id="genres-form">
+          <div class="chips" id="genre-options"></div>
+          <div class="actions">
+            <button class="button secondary" type="submit">Сохранить жанры</button>
+            <button class="plain" type="button" id="skip-onboarding">Пропустить настройку</button>
+          </div>
+        </form>
+      </details>
+
+      <div class="shelf-toolbar">
+        <p id="experiment-label" class="small muted" hidden></p>
+        <button class="plain" type="button" id="undo" hidden>↶ Отменить последнюю реакцию</button>
+      </div>
+      <div id="rows"></div>
+      <p class="notice" id="empty-shelves" hidden>Доступные подборки закончились. Можно сменить намерение или очистить профиль в истории.</p>
+    </section>
+
+    <section id="focus-view" aria-labelledby="focus-title" hidden>
+      <div class="view-heading">
+        <a href="#shelves" class="quiet-link">← К подборкам</a>
+        <h1 id="focus-title">Карточка игры</h1>
+        <button class="plain" type="button" id="undo-focus" hidden>↶ Отменить последнюю реакцию</button>
+      </div>
+      <div id="focus-content"></div>
+    </section>
+
+    <section id="saved-view" aria-labelledby="saved-title" hidden>
+      <div class="view-heading"><h1 id="saved-title">Избранное</h1></div>
+      <div id="saved-games" class="saved-grid"></div>
+    </section>
+
+    <section id="history-view" aria-labelledby="history-title" hidden>
+      <div class="view-heading"><h1 id="history-title">История</h1></div>
+      <ol id="history-events" class="history"></ol>
+      <p id="history-empty" class="notice" hidden>Здесь появятся показы и действия.</p>
+      <details id="reset-details">
+        <summary>Сбросить профиль</summary>
+        <p>Жанры, сохранённые игры, реакции и история будут удалены.</p>
+        <button type="button" id="reset" class="button secondary">Подтвердить полный сброс</button>
+      </details>
+    </section>
+
+    <aside class="question" id="question" hidden aria-labelledby="question-title">
+      <div><h2 id="question-title">Нашли то, что искали?</h2>
+      <p class="small">Ответ поможет оценить подбор.</p></div>
+      <div class="actions">
+        <button type="button" data-answer="yes" class="button primary">Да</button>
+        <button type="button" data-answer="no" class="button secondary">Нет</button>
+        <button type="button" data-answer="skip" class="plain">Пропустить вопрос</button>
+      </div>
+    </aside>
+    <form class="question" id="pilot-form" hidden>
+      <div><h2>Оценка пилотного сценария</h2><p class="small">Цель задания — найти игру с логической задачей.</p></div>
+      <div class="actions">
+        <label>Легко ли было найти игру?
+          <select id="pilot-ease" required>
+            <option value="">Выберите</option><option value="1">1 · трудно</option><option value="2">2</option>
+            <option value="3">3</option><option value="4">4</option><option value="5">5 · легко</option>
+          </select>
+        </label>
+        <label>Что мешало?
+          <select id="pilot-obstacle">
+            <option value="none">Ничего</option><option value="intent">Игры не подошли</option>
+            <option value="navigation">Навигация</option><option value="information">Не хватило сведений</option>
+            <option value="other">Другое</option>
+          </select>
+        </label>
+        <button type="submit" class="button secondary">Отправить отзыв</button>
+      </div>
+    </form>
+    <footer class="footer">
+      <button type="button" class="plain" id="ask">Нашли то, что искали?</button>
+      <a href="/research/analytics">Аналитика подбора</a>
+    </footer>
+  </main>
+</body>
+</html>
