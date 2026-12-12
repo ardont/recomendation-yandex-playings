@@ -123,6 +123,16 @@ def get_next(product: ProductContext, profile_id: str) -> RecommendedGame | None
     )
 
 
+@router.get("/carousels")
+def cold_carousels(product: ProductContext) -> list[dict]:
+    empty = {"genres": [], "likes": [], "dislikes": []}
+    rows = product.carousels.rank(empty, empty, set(), limit_rows=6, limit_items=5)
+    for row in rows:
+        for item in row["items"]:
+            item["game"] = product.catalog.games[item["game_id"]].model_dump()
+    return rows
+
+
 @router.get("/profiles/{profile_id}/carousels")
 def get_carousels(product: ProductContext, profile_id: str) -> list[dict]:
     state = product.store.research_state(profile_id, product.catalog.games)

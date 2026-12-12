@@ -14,10 +14,12 @@ const state = {
   busy: false,
   retry: null,
   carousels: null,
+  query: "",
+  storefrontGenre: "",
 };
 
 const views = ["pick", "saved", "history", "storefront"];
-const currentView = () => views.find((view) => location.hash === "#" + view) ?? "pick";
+const currentView = () => views.find((view) => location.hash === "#" + view) ?? "storefront";
 const profileApi = () => "/profiles/" + encodeURIComponent(state.profileId);
 const genreOptions = byId("genre-options");
 const eventLabels = { impression: "Показ", launch: "Переход к игре" };
@@ -248,14 +250,37 @@ function renderSaved() {
   byId("saved-empty").hidden = state.saved.length > 0;
 }
 
+function renderCatalogFilters() {
+  const root = byId("catalog-categories");
+  const chips = byId("storefront-filters");
+  root.replaceChildren();
+  chips.replaceChildren();
+  for (const [value, label] of [["", "Все игры"], ...(state.catalog?.genres ?? []).map(genre => [genre, genreLabel(genre)])]) {
+    for (const target of [root, chips]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.setAttribute("aria-pressed", String(state.storefrontGenre === value));
+      button.addEventListener("click", () => {
+        state.storefrontGenre = value;
+        if (currentView() !== "storefront") location.hash = "storefront";
+        renderStorefront();
+      });
+      target.append(button);
+    }
+  }
+}
+
 function renderStorefront() {
   const root = byId("storefront-rows");
   root.replaceChildren();
+  renderCatalogFilters();
   byId("storefront-welcome").textContent = state.started ? "С возвращением!" : "Найдите следующую игру";
   byId("storefront-hint").textContent = state.started ? "Продолжите подбор или откройте сохранённую игру." : "Начните подбор, чтобы рекомендации учитывали ваши ответы.";
   const status = byId("storefront-status");
-  status.textContent = !state.started ? "После начала подбора здесь появятся тематические рекомендации." : state.carousels === null ? "Загружаем подборки…" : !state.carousels.length ? "Новых подборок пока нет. Можно открыть сохранённые игры." : "Порядок подборок и игр рассчитан рекомендательной моделью.";
+  status.textContent = state.carousels === null ? "Загружаем подборки…" : !state.carousels.length ? "Новых подборок пока нет. Можно открыть сохранённые игры." : state.started ? "Подборки с учётом ваших интересов." : "Подборки без истории: оцените несколько игр для персонализации.";
   function row(title, items, saved = false) {
+    items = items.filter(item => { const game = item.game ?? item; return (!state.storefrontGenre || game.genres.includes(state.storefrontGenre)) && (!state.query || (game.title + " " + game.description).toLocaleLowerCase("ru").includes(state.query)); });
     if (!items.length) return;
     const section = document.createElement("section");
     section.className = "storefront-row";
@@ -288,11 +313,23 @@ function renderStorefront() {
       }
       track.append(card);
     }
-    section.append(heading, track);
+    const header = document.createElement("div");
+    header.className = "shelf-header";
+    const controls = document.createElement("div");
+    for (const [direction, label, glyph] of [[-1, "Назад", "‹"], [1, "Вперёд", "›"]]) {
+      const button = document.createElement("button");
+      button.type = "button"; button.className = "shelf-arrow"; button.textContent = glyph;
+      button.setAttribute("aria-label", label + ": " + title);
+      button.addEventListener("click", () => track.scrollBy({left: direction * track.clientWidth * .8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}));
+      controls.append(button);
+    }
+    header.append(heading, controls);
+    section.append(header, track);
     root.append(section);
   }
   row("Ваши сохранённые игры", state.saved.slice(0, 6), true);
   for (const feed of state.carousels ?? []) row(feed.title, feed.items);
+  if (state.carousels !== null && !root.children.length && (state.query || state.storefrontGenre)) status.textContent = "В текущих подборках ничего не найдено. Измените фильтр.";
 }
 
 function renderHistory(events) {
@@ -367,6 +404,7 @@ function render() {
   }
   renderGenresButton();
   if (view === "storefront") renderStorefront();
+  else renderCatalogFilters();
 }
 
 async function perform(action) {
@@ -393,7 +431,7 @@ async function perform(action) {
 
 function needsViewData() {
   const view = currentView();
-  return (view === "storefront" && state.started && state.carousels === null)
+  return (view === "storefront" && state.catalog && state.carousels === null)
     || (view === "pick" && state.started && state.game === undefined)
     || (view === "history" && state.profileId && state.history === null);
 }
@@ -401,7 +439,7 @@ function needsViewData() {
 async function loadCurrentView() {
   if (!needsViewData()) return;
   if (currentView() === "storefront") {
-    state.carousels = await request(profileApi() + "/carousels");
+    state.carousels = await request(state.started && state.profileId ? profileApi() + "/carousels" : "/carousels");
   } else if (currentView() === "history") {
     state.history = await request(profileApi() + "/events");
     renderHistory(state.history);
@@ -616,6 +654,12 @@ resetDialog.addEventListener("close", () => {
   });
 });
 
+byId("catalog-search").addEventListener("submit", event => event.preventDefault());
+byId("catalog-query").addEventListener("input", event => {
+  state.query = event.target.value.trim().toLocaleLowerCase("ru");
+  if (currentView() !== "storefront") location.hash = "storefront";
+  renderStorefront();
+});
 window.addEventListener("hashchange", () => {
   render();
   if (needsViewData()) perform(loadCurrentView);

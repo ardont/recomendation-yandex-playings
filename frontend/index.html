@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#191522">
+  <meta name="theme-color" content="#181818">
   <title>Во что сыграть дальше?</title>
   <link rel="stylesheet" href="/assets/styles.css">
   <script type="module" src="/assets/app.js"></script>
@@ -11,19 +11,21 @@
 <body class="player-page">
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="#pick">
+      <a class="brand" href="#storefront">
         <span class="brand-mark" aria-hidden="true">✦</span>
-        Во что сыграть
+        Игры <small class="prototype-mark">прототип</small>
       </a>
       <nav class="tabs" aria-label="Разделы">
-        <a id="storefront-link" href="#storefront">Витрина</a>
+        <a id="storefront-link" href="#storefront">Главная</a>
         <a id="pick-link" href="#pick" aria-current="page">Подбор</a>
-        <a id="saved-link" href="#saved">Сохранённое <span id="saved-count" class="count">0</span></a>
+        <a id="saved-link" href="#saved">Мои игры <span id="saved-count" class="count">0</span></a>
         <a id="history-link" href="#history">История</a>
       </nav>
+      <form class="catalog-search" id="catalog-search" role="search"><label class="sr-only" for="catalog-query">Найти игру в подборках</label><input id="catalog-query" type="search" placeholder="Найти игру в подборках…" autocomplete="off"></form>
     </div>
   </header>
 
+  <aside class="catalog-sidebar" aria-label="Категории каталога"><p class="side-heading">Категории</p><div id="catalog-categories"></div><p class="sidebar-note">Учебный прототип<br>Яндекс Игры × ШАД × ФКН</p></aside>
   <main class="shell main">
     <p id="catalog-label" class="catalog-label" hidden><span></span>Синтетический каталог</p>
     <div id="error-panel" class="notice notice-error" hidden>
@@ -33,13 +35,14 @@
     <p id="notice" class="notice notice-info" role="status"></p>
 
     <section id="storefront-view" aria-labelledby="storefront-title" hidden>
-      <header class="page-heading"><h1 id="storefront-title">Ваша игровая витрина</h1><p>Подборки по интересам и игровым механикам.</p></header>
-      <div class="panel storefront-hero"><div><h2 id="storefront-welcome">Найдите следующую игру</h2><p id="storefront-hint">Начните подбор, чтобы рекомендации учитывали ваши ответы.</p></div><a class="button button-primary" href="#pick">К подбору →</a></div>
+      <header class="page-heading"><h1 id="storefront-title">Игры для вас</h1></header>
+      <div class="panel storefront-hero"><div><h2 id="storefront-welcome">Найдите следующую игру</h2><p id="storefront-hint">Начните подбор, чтобы рекомендации учитывали ваши ответы.</p></div><a class="button button-primary" href="#pick">Подобрать игру →</a></div>
+      <div class="storefront-filters" id="storefront-filters" aria-label="Фильтр подборок"></div>
       <p id="storefront-status" role="status"></p>
       <div id="storefront-rows"></div>
     </section>
 
-    <section id="pick-view" aria-labelledby="pick-title">
+    <section id="pick-view" aria-labelledby="pick-title" hidden>
       <header class="page-heading">
         <h1 id="pick-title">Во что сыграть дальше?</h1>
         <p>Выбирайте игру по настроению. Ваши оценки помогут подобрать следующую.</p>

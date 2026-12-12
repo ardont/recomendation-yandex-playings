@@ -46,7 +46,7 @@ def test_jury_profile(browser, url, journal, genre, first_title, width):
         page = context.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(error))
-        page.goto(url)
+        page.goto(url + "/#pick")
         expect(page.get_by_text("Синтетический каталог")).to_be_visible()
         card_title = page.locator("#game-title")
         expect(card_title).to_be_hidden()
@@ -85,7 +85,7 @@ def test_jury_profile(browser, url, journal, genre, first_title, width):
         page.get_by_text("Почему эта игра?", exact=True).click()
         expect(page.locator("#recommendation-interests")).to_be_visible()
         expect(page.locator("#recommendation-change")).to_contain_text(first_title)
-        saved = page.get_by_role("link", name=re.compile("Сохранённое"))
+        saved = page.get_by_role("link", name=re.compile("Мои игры"))
         saved.click()
         expect(page.get_by_role("heading", name=first_title)).to_be_visible()
         page.reload()
@@ -169,7 +169,7 @@ def test_additional_modes_in_browser(browser, url, journal):
         page = context.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(error))
-        page.goto(url)
+        page.goto(url + "/#pick")
         page.get_by_role("checkbox", name="Ролевые").check()
         page.get_by_role("button", name="Начать подбор").click()
         title = page.locator("#game-title")
@@ -221,7 +221,7 @@ def test_additional_modes_in_browser(browser, url, journal):
         page.get_by_role("button", name="Завершить сессию").click()
         expect(page.locator("#active-mode")).to_have_text("Общие интересы")
         expect(page.get_by_role("checkbox", name="Ролевые")).to_be_checked()
-        page.get_by_role("link", name=re.compile("Сохранённое")).click()
+        page.get_by_role("link", name=re.compile("Мои игры")).click()
         expect(page.get_by_role("heading", name="Три полки для глины")).to_be_visible()
         profile_id = page.evaluate("localStorage.getItem('reco.product.profile')")
         shown = [game_id for kind, game_id, _ in journal(profile_id) if kind == "impression"]
@@ -234,7 +234,7 @@ def test_research_page_matches_live_profile_without_changing_history(browser, ur
         page = context.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(error))
-        page.goto(url)
+        page.goto(url + "/#pick")
         page.get_by_role("checkbox", name="Гонки").check()
         page.get_by_role("button", name="Начать подбор").click()
         title = page.locator("#game-title")
