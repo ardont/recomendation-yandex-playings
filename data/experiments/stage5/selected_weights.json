@@ -1,0 +1,16 @@
+{
+  "phase": "development_only",
+  "weights": [
+    0.25,
+    0.25,
+    0.5
+  ],
+  "objective": 0.7355799625897587,
+  "provenance": {
+    "catalog": "05756d248036aa97e46593c508b95584daf7b02f7f0826ed52132e51cb5eea71",
+    "features": "2483651c1239e1b94b8ecc0bedf77f5fe471f38f2aa09030e3f653356631fc5c",
+    "benchmark": "eb594ca802b523364355f7be11135fc1e210ed0607140a9b434a32979b09eec1",
+    "settings": "dc3fa73183c1159d57edfa56501d833bc88b9da467d92f0907eb01a55fb0eb7e",
+    "ranking_config": "c07f32a6598ce06d6e67ea64a13f33a85bc411838c9086095c2cc1271a10281e"
+  }
+}

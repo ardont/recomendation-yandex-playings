@@ -1,0 +1,18 @@
+{
+  "baseline_commit": "ddd35190a1a74ccf4cccde4410441a4896ed6fd9",
+  "data_commit": "dc66ede0d7cefe0c18fd9621ea4e8faed9367cbb",
+  "development_split_salt": "stage5-development-20261212",
+  "budget": 10,
+  "checkpoints": [1, 3, 5, 10],
+  "models": ["M4", "M6"],
+  "seeds": [11, 23, 37, 53, 71, 89, 107, 131],
+  "relevance_floor_ratio": 0.30,
+  "stage4_hybrid_relevance": 0.70,
+  "early_reactions": 3,
+  "shown_diversity_threshold": 0.50,
+  "uncertainty_threshold": 0.22,
+  "phase_boost": 0.40,
+  "grid_units": 4,
+  "extra_weights": [[0.70, 0.15, 0.15], [0.60, 0.30, 0.10], [0.60, 0.10, 0.30], [0.34, 0.33, 0.33]],
+  "development_objective": {"mean_ndcg": 0.75, "positive_query_yield": 0.25}
+}
