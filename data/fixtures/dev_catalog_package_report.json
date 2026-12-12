@@ -1,0 +1,62 @@
+{
+  "contract_version": "0",
+  "input_games": 32,
+  "catalog_games": 32,
+  "synthetic_games": 32,
+  "non_synthetic_games": 0,
+  "merged_duplicate_records": 0,
+  "duplicate_game_ids": {},
+  "scalar_conflicts": [],
+  "games_without_genres": 0,
+  "games_without_source_tags": 0,
+  "games_without_memberships": 1,
+  "missing_optional_fields": {
+    "image_url": 32,
+    "how_to_play": 3
+  },
+  "genre_counts": {
+    "puzzles": 6,
+    "race": 4,
+    "simulator": 5,
+    "strategy": 5,
+    "adventure": 4,
+    "arcade": 4,
+    "role": 4,
+    "casual": 4
+  },
+  "membership_observations": 38,
+  "membership_rows": 45,
+  "membership_rows_without_genre": 0,
+  "matrix": {
+    "genres": 8,
+    "categories": 4,
+    "cells": 32,
+    "confirmed_cells": 19,
+    "unobserved_cells": 13,
+    "top_20_verified": false
+  },
+  "source": {
+    "kind": "synthetic",
+    "source_url": "https://catalog.example.invalid/",
+    "collected_at": "2026-12-12T00:00:00Z"
+  },
+  "input_files": {
+    "catalog": "dev_catalog.json",
+    "source_tags": "dev_source_tags.csv"
+  },
+  "tag_dictionary": {
+    "provided": true,
+    "entries": 36,
+    "duplicate_rows": 0,
+    "referenced_ids": 36,
+    "resolved_ids": 36,
+    "unresolved_ids": [],
+    "games_with_unresolved_tags": 0
+  },
+  "sha256": {
+    "catalog.json": "024147fcc4c1b5eefe4be2be59220397cf92689a4968c18d8dd9dbb238e4f0ee",
+    "memberships.csv": "26189eb7ef34fb249dfbfc327aa85e5f50f1310969353af6bb3444742b0a392a",
+    "matrix.csv": "283ddd1455afd7dbab2b666b4a74fd521591c98f004666112d8630ed0afe3ba2",
+    "source_tags.json": "69090808246aad1566f46fc1d6e2acdd86dd3b61c4220aace0a6c75d96d9fa43"
+  }
+}

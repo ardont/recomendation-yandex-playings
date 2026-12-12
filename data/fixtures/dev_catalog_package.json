@@ -1,0 +1,9 @@
+{
+  "catalog": "dev_catalog.json",
+  "source_tags": "dev_source_tags.csv",
+  "source": {
+    "kind": "synthetic",
+    "source_url": "https://catalog.example.invalid/",
+    "collected_at": "2026-12-12T00:00:00Z"
+  }
+}
