@@ -1,0 +1,2 @@
+-r requirements-taxonomy.txt
+matplotlib>=3.8,<4
