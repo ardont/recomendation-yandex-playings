@@ -1,0 +1,73 @@
+{
+  "benchmark_id": "extended-synthetic-v1",
+  "source_commit": "dc66ede0d7cefe0c18fd9621ea4e8faed9367cbb",
+  "status": "pending_independent_review",
+  "editorial_questions": [
+    {
+      "game_id": "ext-056",
+      "profile_id": "exploration",
+      "split": "holdout",
+      "stage4_label": 1,
+      "evidence": {
+        "field": "how_to_play",
+        "quote": "Выбирайте тропы к свидетелям и осматривайте новые места."
+      },
+      "question": "Достаточно ли осмотра новых мест без явного открытия других направлений или записи на карту?"
+    },
+    {
+      "game_id": "ext-076",
+      "profile_id": "exploration",
+      "split": "development",
+      "stage4_label": 1,
+      "evidence": {
+        "field": "how_to_play",
+        "quote": "Выбирайте очередные участки и проверяйте там источники."
+      },
+      "question": "Дополняют ли наблюдения пространственную карту или помогают только реконструировать старый план по датам?"
+    },
+    {
+      "game_id": "ext-119",
+      "profile_id": "collection",
+      "split": "development",
+      "stage4_label": 1,
+      "evidence": {
+        "field": "how_to_play",
+        "quote": "добавляйте новые выпуски в постоянный альбом по годам."
+      },
+      "question": "Считать ли постоянный альбом достаточным указанием на сохранение коллекции между сессиями?"
+    },
+    {
+      "game_id": "ext-110",
+      "profile_id": "cooperation",
+      "split": "holdout",
+      "stage4_label": 1,
+      "evidence": {
+        "field": "description",
+        "quote": "Инженер ведёт расчёт сроков, снабженец видит остаток материалов."
+      },
+      "question": "Текст говорит о ролях и общей победе. Подтверждает ли он управление двумя активными игроками?"
+    },
+    {
+      "game_id": "ext-061",
+      "profile_id": "cooperation",
+      "split": "holdout",
+      "stage4_label": 1,
+      "evidence": {
+        "field": "how_to_play",
+        "quote": "За рецепт и крепость флакона отвечают обе роли."
+      },
+      "question": "Можно ли различить двух активных участников и одного участника с переключением ролей?"
+    },
+    {
+      "game_id": "ext-037",
+      "profile_id": "steering",
+      "split": "holdout",
+      "stage4_label": 0,
+      "evidence": {
+        "field": "how_to_play",
+        "quote": "Открывайте ворота и тормозите по сигналу напарника."
+      },
+      "question": "Есть ли свидетельство непрерывной коррекции траектории, если инструкция описывает только торможение по сигналу?"
+    }
+  ]
+}
