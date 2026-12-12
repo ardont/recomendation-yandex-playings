@@ -53,6 +53,7 @@
               <ul id="game-genres" class="tags" aria-label="Жанры игры"></ul>
               <h2 id="game-title" tabindex="-1"></h2>
               <p id="game-description"></p>
+              <p id="game-duration" class="game-duration" hidden></p>
               <ul id="game-source-tags" class="tags source-tags" aria-label="Теги игры" hidden></ul>
               <details id="game-instructions" hidden>
                 <summary>Как играть</summary>
@@ -63,6 +64,13 @@
                 <button id="like" class="button button-primary" type="button">Интересно</button>
                 <button id="launch" class="button button-quiet" type="button">К игре <span aria-hidden="true">→</span></button>
               </div>
+              <details id="game-explanation" class="game-explanation" hidden>
+                <summary>Почему эта игра?</summary>
+                <ul id="recommendation-reasons"></ul>
+                <p id="recommendation-interests" hidden></p>
+                <p id="recommendation-mechanics" hidden></p>
+                <p id="recommendation-change" hidden></p>
+              </details>
             </div>
           </article>
           <div id="exhausted" class="panel panel-state" hidden>
@@ -84,7 +92,11 @@
             <h3>Режим подбора</h3>
             <p id="active-mode">Общие интересы</p>
             <p id="active-mode-filters" hidden></p>
-            <button id="choose-mode" class="button button-outline" type="button">Изменить режим</button>
+            <p id="session-scope" hidden>Реакции учитываются в текущей сессии.</p>
+            <div class="mode-actions">
+              <button id="choose-mode" class="button button-outline" type="button">Изменить режим</button>
+              <button id="end-session" class="button button-quiet" type="button" hidden>Завершить сессию</button>
+            </div>
           </div>
           <div id="profile-controls" class="profile-controls" hidden>
             <p>Гостевой профиль сохраняется в этом браузере.</p>
@@ -132,6 +144,13 @@
         <option value="spaces">Игровые пространства</option>
         <option value="context">Текущая цель и настроение</option>
         <option value="explore">Исследование нового жанра</option>
+      </select>
+      <label class="mode-field" for="mode-time">Доступное время</label>
+      <select id="mode-time" name="time">
+        <option value="">Без ограничений</option>
+        <option value="5">5 минут</option>
+        <option value="15">15 минут</option>
+        <option value="30">30 минут</option>
       </select>
       <div id="mode-fields"></div>
       <p id="mode-hint" class="mode-hint"></p>

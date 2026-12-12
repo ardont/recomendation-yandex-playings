@@ -4,19 +4,19 @@ from contextlib import closing
 import pytest
 from fastapi.testclient import TestClient
 
-from src.api.catalog import FIXTURES
+from src.api.catalog import default_catalog_path
 from src.api.main import create_app
 
 
 @pytest.fixture(autouse=True)
-def use_stub(monkeypatch):
-    monkeypatch.setenv("RECO_ENGINE", "stub")
-    monkeypatch.delenv("RECO_FEATURES_PATH", raising=False)
+def clean_config(monkeypatch):
+    for name in ("RECO_CATALOG_PATH", "RECO_FEATURES_PATH", "RECO_TAXONOMY_PATH"):
+        monkeypatch.delenv(name, raising=False)
 
 
 @pytest.fixture
 def catalog_path():
-    return FIXTURES / "product_catalog.json"
+    return default_catalog_path()
 
 
 @pytest.fixture
@@ -25,8 +25,8 @@ def database_path(tmp_path):
 
 
 @pytest.fixture
-def app(database_path, catalog_path):
-    return create_app(database_path=database_path, catalog_path=catalog_path)
+def app(database_path):
+    return create_app(database_path=database_path)
 
 
 @pytest.fixture

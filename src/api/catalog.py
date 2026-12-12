@@ -23,6 +23,7 @@ class Game(BaseModel):
     source_url: str | None = None
     collected_at: str | None = None
     synthetic: bool = False
+    session_minutes: Annotated[int, Field(strict=True, gt=0)] | None = None
 
     @field_validator("launch_url", "image_url")
     @classmethod

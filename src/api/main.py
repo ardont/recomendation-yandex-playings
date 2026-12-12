@@ -10,9 +10,10 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from .catalog import PROCESSED, ROOT, Catalog, Game, NonEmpty, default_catalog_path
+from .artifacts import load_artifacts
+from .catalog import ROOT, Catalog, Game, NonEmpty, default_catalog_path
 from .modes import ModeRecommender, ModeSelection, ModeState
-from .ranking import Ranker, build_ranker
+from .ranking import Explanation
 from .storage import Store
 
 FRONTEND = ROOT / "frontend"
@@ -48,6 +49,10 @@ class LaunchResult(BaseModel):
     launch_url: str
 
 
+class RecommendedGame(Game):
+    recommendation: Explanation | None = None
+
+
 class ProfileEvent(BaseModel):
     event_id: str
     kind: Literal["impression", "feedback", "launch"]
@@ -61,7 +66,6 @@ class ProfileEvent(BaseModel):
 class Product:
     catalog: Catalog
     store: Store
-    ranker: Ranker
     modes: ModeRecommender
 
     def game(self, game_id: str) -> Game:
@@ -101,14 +105,15 @@ def set_genres(product: ProductContext, profile_id: str, selection: Genres) -> G
 
 
 @router.get("/profiles/{profile_id}/next")
-def get_next(product: ProductContext, profile_id: str) -> Game | None:
-    game_id = product.store.next_game(
-        profile_id, product.catalog.games.keys(), product.ranker, product.modes
-    )
-    return product.catalog.games.get(game_id) if game_id is not None else None
+def get_next(product: ProductContext, profile_id: str) -> RecommendedGame | None:
+    result = product.store.next_game(profile_id, product.modes)
+    if result is None:
+        return None
+    game_id, explanation = result
+    return RecommendedGame(**product.catalog.games[game_id].model_dump(), recommendation=explanation)
 
 
-@router.get("/profiles/{profile_id}/mode")
+@router.get("/profiles/{profile_id}/mode", response_model_exclude_none=True)
 def get_mode(product: ProductContext, profile_id: str) -> ModeState:
     return product.store.mode(profile_id, product.modes)
 
@@ -160,12 +165,15 @@ def create_app(
             os.environ.get("RECO_CATALOG_PATH") or default_catalog_path()
         )
         catalog = Catalog(selected_catalog)
-        features_path = Path(
-            os.environ.get("RECO_FEATURES_PATH") or PROCESSED / "game_features.jsonl"
+        features_path = os.environ.get("RECO_FEATURES_PATH")
+        taxonomy_path = os.environ.get("RECO_TAXONOMY_PATH")
+        artifacts = load_artifacts(
+            catalog,
+            Path(features_path) if features_path else None,
+            Path(taxonomy_path) if taxonomy_path else None,
         )
-        ranker = build_ranker(os.environ.get("RECO_ENGINE", "stub"), catalog.rows, features_path)
         store = Store(database_path or Path(os.environ.get("RECO_DB_PATH") or DEFAULT_DB))
-        app.state.product = Product(catalog, store, ranker, ModeRecommender(catalog))
+        app.state.product = Product(catalog, store, ModeRecommender(catalog, artifacts))
         yield
 
     app = FastAPI(title="Во что сыграть дальше?", lifespan=lifespan)

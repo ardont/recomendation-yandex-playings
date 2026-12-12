@@ -1,0 +1,115 @@
+import json
+
+import pytest
+from fastapi.testclient import TestClient
+
+from src.api.artifacts import BUNDLED_ARTIFACTS, load_artifacts
+from src.api.catalog import Catalog
+from src.api.main import create_app
+from src.recommender.engine import RecommendationEngine
+
+
+def test_bundled_artifacts_cover_shared_catalog(catalog_path):
+    catalog = Catalog(catalog_path)
+    artifacts = load_artifacts(catalog)
+    assert len(artifacts.rows) == len(catalog.games) == 32
+    assert {row.game_id for row in artifacts.rows} == set(catalog.games)
+    assert len(artifacts.tags) == 31
+    assert sum(bool(row.scores) for row in artifacts.rows) == 25
+
+
+def test_fallback_uses_actual_tfidf_and_genres(database_path, tmp_path, monkeypatch):
+    monkeypatch.setenv("RECO_FEATURES_PATH", str(tmp_path / "missing.jsonl"))
+    with TestClient(create_app(database_path=database_path)) as client:
+        engine = client.app.state.product.modes.engine
+        assert isinstance(engine, RecommendationEngine)
+        assert engine.tags.shape[1] == 0
+        path = "/api/profiles/" + client.post("/api/profiles").json()["profile_id"]
+        client.put(path + "/genres", json={"genres": ["race"]}).raise_for_status()
+        first = client.get(path + "/next").json()
+        client.post(path + "/feedback", json={"game_id": first["game_id"], "reaction": "like"}).raise_for_status()
+        card = client.get(path + "/next").json()
+        ranked = engine.rank({"genres": ["race"], "likes": [first["game_id"]], "dislikes": []}, {first["game_id"]})
+        assert card["game_id"] == ranked[0]["game_id"]
+        assert any("TF-IDF" in reason for reason in ranked[0]["reasons"])
+        assert card["recommendation"]["change"]["signals"] == [{"label": "Описание", "direction": "up"}]
+
+
+@pytest.mark.parametrize(
+    "change, error",
+    [
+        ({"game_id": "foreign-id"}, "game_id вне каталога"),
+        ({"taxonomy_version": "other"}, "версия признаков"),
+        ({"scores": {"unknown-tag": 0.9}}, "неизвестные характеристики"),
+    ],
+)
+def test_mismatched_artifacts_rejected(catalog_path, tmp_path, change, error):
+    catalog = Catalog(catalog_path)
+    source = BUNDLED_ARTIFACTS / "game_features.jsonl"
+    row = json.loads(source.read_text(encoding="utf-8").splitlines()[1])
+    features = tmp_path / "features.jsonl"
+    features.write_text(json.dumps(row | change), encoding="utf-8")
+    with pytest.raises(ValueError, match=error):
+        load_artifacts(catalog, features, BUNDLED_ARTIFACTS / "taxonomy.json")
+
+
+def test_partial_features_and_external_launch(database_path, tmp_path, monkeypatch):
+    catalog = [
+        {"game_id": "a", "title": "A", "description": "Matching tiles", "genres": ["puzzles"],
+         "launch_url": "https://games.example/a"},
+        {"game_id": "b", "title": "B", "description": "Matching tiles", "genres": ["puzzles"],
+         "launch_url": "https://games.example/b"},
+    ]
+    path = tmp_path / "catalog.json"
+    path.write_text(json.dumps(catalog))
+    taxonomy = tmp_path / "taxonomy.json"
+    taxonomy.write_text(json.dumps({
+        "version": "test", "tags": [{"id": "mechanics.matching", "label": "Matching", "group": "mechanics"}],
+    }))
+    features = tmp_path / "game_features.jsonl"
+    features.write_text(json.dumps({
+        "game_id": "a", "taxonomy_version": "test", "model_version": "test",
+        "scores": {"mechanics.matching": 0.8}, "unknowns": [],
+    }))
+    monkeypatch.setenv("RECO_CATALOG_PATH", str(path))
+    monkeypatch.setenv("RECO_FEATURES_PATH", str(features))
+    monkeypatch.setenv("RECO_TAXONOMY_PATH", str(taxonomy))
+    with TestClient(create_app(database_path=database_path)) as client:
+        assert client.get("/api/catalog").json()["synthetic"] is False
+        profile = "/api/profiles/" + client.post("/api/profiles").json()["profile_id"]
+        first = client.get(profile + "/next").json()
+        assert first["game_id"] == "a"
+        assert client.post(profile + "/launch", json={"game_id": "a"}).json() == {
+            "launch_url": "https://games.example/a",
+        }
+        client.post(profile + "/feedback", json={"game_id": "a", "reaction": "like"}).raise_for_status()
+        second = client.get(profile + "/next").json()
+        assert second["game_id"] == "b"
+        engine = client.app.state.product.modes.engine
+        scored = engine.rank_details({"genres": [], "likes": ["a"], "dislikes": []}, {"a"})[0]
+        assert scored["blocks"]["taxonomy"] == 0
+        assert scored["blocks"]["text"] > 0 and scored["blocks"]["genres"] > 0
+
+
+def test_detailed_feature_contributions_add_up(catalog_path):
+    catalog = Catalog(catalog_path)
+    artifacts = load_artifacts(catalog)
+    engine = RecommendationEngine(catalog.rows, [row.model_dump() for row in artifacts.rows])
+    profile = {"genres": ["role"], "likes": ["dev-025"], "dislikes": []}
+    excluded = set(catalog.games) - {"dev-031"}
+    plain, = engine.rank(profile, excluded)
+    detailed, = engine.rank_details(profile, excluded)
+    assert plain == {key: detailed[key] for key in plain}
+    assert detailed["score"] == pytest.approx(sum(detailed["blocks"].values()))
+    assert sum(detailed["genres"].values()) == pytest.approx(detailed["blocks"]["genres"])
+    assert sum(detailed["tags"].values()) == pytest.approx(detailed["blocks"]["taxonomy"])
+    assert detailed["tags"]["mechanics.crafting"] > 0
+
+
+def test_mode_uses_model_tag_beyond_catalog_tags(client):
+    path = "/api/profiles/" + client.post("/api/profiles").json()["profile_id"]
+    client.put(path + "/genres", json={"genres": ["strategy"]}).raise_for_status()
+    client.put(path + "/mode", json={"kind": "spaces", "filters": {"spaces": "garden"}}).raise_for_status()
+    game = client.get(path + "/next").json()
+    assert game["game_id"] == "dev-011" and "сад" not in game["source_tags"]
+    assert "Игровые характеристики совпали с вашими интересами." in game["recommendation"]["reasons"]

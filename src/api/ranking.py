@@ -1,6 +1,9 @@
-import json
-from pathlib import Path
-from typing import Protocol, TypedDict
+from dataclasses import dataclass
+from typing import Literal, TypedDict
+
+from pydantic import BaseModel
+
+Reaction = Literal["like", "dislike"]
 
 
 class Profile(TypedDict):
@@ -13,65 +16,57 @@ class RankedGame(TypedDict):
     game_id: str
     score: float
     reasons: list[str]
+    blocks: dict[str, float]
+    genres: dict[str, float]
+    tags: dict[str, float]
 
 
-class Ranker(Protocol):
-    def rank(
-        self, profile: Profile, excluded_ids: set[str], limit: int = 5
-    ) -> list[RankedGame]: ...
+class Influence(BaseModel):
+    label: str
+    direction: Literal["up", "down"]
 
 
-class GenreStub:
-    def __init__(self, catalog: list[dict], features: list[dict] | None = None):
-        """Temporary engine for the shared contract. It uses catalog genres."""
-        self.genres = {row["game_id"]: set(row["genres"]) for row in catalog}
-
-    def rank(
-        self, profile: Profile, excluded_ids: set[str], limit: int = 5
-    ) -> list[RankedGame]:
-        preferred = set(profile["genres"])
-        liked = [self.genres[game_id] for game_id in profile["likes"] if game_id in self.genres]
-        disliked = [
-            self.genres[game_id] for game_id in profile["dislikes"] if game_id in self.genres
-        ]
-        cold_start = not (preferred or liked or disliked or excluded_ids)
-        ranked: list[RankedGame] = []
-        for game_id, genres in self.genres.items():
-            if game_id in excluded_ids:
-                continue
-            contributions = (
-                ("Выбранные жанры", 2.0 * len(genres & preferred)),
-                ("Общие жанры с лайками", mean_overlap(genres, liked)),
-                ("Общие жанры с дизлайками", -0.75 * mean_overlap(genres, disliked)),
-                ("Разнообразный старт по числу жанров", float(len(genres)) if cold_start else 0.0),
-            )
-            reasons = [f"{label} {value:+.2f}" for label, value in contributions if value]
-            ranked.append(
-                {
-                    "game_id": game_id,
-                    "score": sum(value for _, value in contributions),
-                    "reasons": reasons or ["Фиксированный порядок при равном счёте"],
-                }
-            )
-        return sorted(ranked, key=lambda row: row["score"], reverse=True)[:limit]
+class ReactionChange(BaseModel):
+    title: str
+    reaction: Reaction
+    scope: Literal["profile", "session"]
+    position_before: int
+    position_after: int
+    signals: list[Influence]
 
 
-def mean_overlap(genres: set[str], examples: list[set[str]]) -> float:
-    if not examples:
-        return 0.0
-    return sum(len(genres & example) for example in examples) / len(examples)
+class Explanation(BaseModel):
+    reasons: list[str]
+    interests: list[Influence]
+    mechanics: list[Influence]
+    change: ReactionChange | None = None
 
 
-def build_ranker(engine: str, catalog: list[dict], features_path: Path) -> Ranker:
-    if engine == "stub":
-        return GenreStub(catalog)
-    if engine != "ml":
-        raise ValueError("RECO_ENGINE должен быть stub или ml")
+@dataclass(frozen=True)
+class RecentFeedback:
+    game_id: str
+    reaction: Reaction
+    temporary: bool
 
-    from src.recommender.engine import RecommendationEngine
+    def previous_profile(self, profile: Profile) -> Profile:
+        key = "likes" if self.reaction == "like" else "dislikes"
+        previous = profile.copy()
+        previous[key] = [game_id for game_id in previous[key] if game_id != self.game_id]
+        return previous
 
-    features = None
-    if features_path.is_file():
-        with features_path.open(encoding="utf-8") as file:
-            features = [json.loads(line) for line in file if line.strip()]
-    return RecommendationEngine(catalog, features=features)
+
+def influences(values: dict[str, float], labels: dict[str, str], limit: int = 3) -> list[Influence]:
+    ordered = sorted(values, key=lambda key: abs(values[key]), reverse=True)
+    return [
+        Influence(label=labels.get(key, key), direction="up" if values[key] > 0 else "down")
+        for key in ordered[:limit]
+        if abs(values[key]) > 1e-8
+    ]
+
+
+BLOCK_NAMES = {"text": "Описание", "genres": "Жанры", "taxonomy": "Игровые характеристики"}
+POSITIVE_BLOCK_REASONS = {
+    "text": "Описание похоже на игры, которые вы оценивали.",
+    "genres": "Жанры совпали с вашими интересами.",
+    "taxonomy": "Игровые характеристики совпали с вашими интересами.",
+}

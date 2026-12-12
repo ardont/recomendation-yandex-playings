@@ -7,15 +7,6 @@ import pytest
 import uvicorn
 from playwright.sync_api import expect, sync_playwright
 
-from src.api.main import create_app
-
-
-@pytest.fixture
-def app(database_path, monkeypatch):
-    monkeypatch.delenv("RECO_CATALOG_PATH", raising=False)
-    return create_app(database_path=database_path)
-
-
 @pytest.fixture(scope="module")
 def browser():
     with sync_playwright() as playwright, playwright.chromium.launch() as browser:
@@ -87,7 +78,10 @@ def test_jury_profile(browser, url, journal, genre, first_title, width):
         expect(page.get_by_text("Добавлено в сохранённое.")).to_be_visible()
         expect(card_title).not_to_have_text(first_title)
         if not genre:
-            expect(card_title).to_have_text("Ветряная трасса")
+            expect(card_title).to_have_text("Финиш над канавой")
+        page.get_by_text("Почему эта игра?", exact=True).click()
+        expect(page.locator("#recommendation-interests")).to_be_visible()
+        expect(page.locator("#recommendation-change")).to_contain_text(first_title)
         saved = page.get_by_role("link", name=re.compile("Сохранённое"))
         saved.click()
         expect(page.get_by_role("heading", name=first_title)).to_be_visible()
@@ -120,8 +114,6 @@ def test_jury_profile(browser, url, journal, genre, first_title, width):
         page.get_by_role("button", name="Сохранить жанры").click()
         expect(page.get_by_text("Жанры сохранены.")).to_be_visible()
         expect(card_title).not_to_have_text(previous_title)
-        card_genres = page.get_by_role("list", name="Жанры игры")
-        expect(card_genres.get_by_text(updated_genre, exact=True)).to_be_visible()
         updated_title = card_title.text_content()
         page.reload()
         expect(page.get_by_role("checkbox", name=updated_genre)).to_be_checked()
@@ -156,10 +148,12 @@ def test_jury_profile(browser, url, journal, genre, first_title, width):
         assert not errors
 
 
-def choose_mode(page, mode, **fields):
+def choose_mode(page, mode, *, minutes=None, **fields):
     page.get_by_role("button", name="Изменить режим").click()
     dialog = page.get_by_role("dialog", name="Режим подбора")
     dialog.get_by_label("Режим", exact=True).select_option(label=mode)
+    if minutes is not None:
+        dialog.get_by_label("Доступное время", exact=True).select_option(str(minutes))
     for field, value in fields.items():
         dialog.get_by_label(field, exact=True).select_option(label=value)
     dialog.get_by_role("button", name="Применить режим").click()
@@ -173,16 +167,26 @@ def test_additional_modes_in_browser(browser, url, journal):
         errors = []
         page.on("pageerror", lambda error: errors.append(error))
         page.goto(url)
-        page.get_by_role("checkbox", name="Стратегии").check()
+        page.get_by_role("checkbox", name="Ролевые").check()
         page.get_by_role("button", name="Начать подбор").click()
         title = page.locator("#game-title")
-        expect(title).to_have_text("Песчаный водосбор")
+        expect(title).to_have_text("Ученик стеклодува")
         page.get_by_role("button", name="Интересно", exact=True).click()
         expect(page.get_by_text("Добавлено в сохранённое.")).to_be_visible()
 
+        choose_mode(page, "Исследование нового жанра", **{"Новый жанр": "Казуальные"})
+        expect(title).to_have_text("Три полки для глины")
+        page.get_by_text("Почему эта игра?", exact=True).click()
+        expect(page.locator("#recommendation-mechanics")).to_contain_text("Крафт по рецептам")
+        page.get_by_role("button", name="Интересно", exact=True).click()
+        expect(page.get_by_text("Добавлено в сохранённое.")).to_be_visible()
+        page.get_by_role("button", name="Завершить сессию").click()
+        expect(page.locator("#active-mode")).to_have_text("Общие интересы")
+        expect(page.get_by_role("checkbox", name="Ролевые")).to_be_checked()
+
         tags = page.get_by_role("list", name="Теги игры")
-        choose_mode(page, "Игровые механики", Механика="Управление ресурсами")
-        expect(tags.get_by_text("ресурсы", exact=True)).to_be_visible()
+        choose_mode(page, "Игровые механики", Механика="Тайминг")
+        expect(tags.get_by_text("тайминг", exact=True)).to_be_visible()
 
         choose_mode(page, "Интересующие навыки", Навык="Память")
         expect(tags.get_by_text("память", exact=True)).to_be_visible()
@@ -195,26 +199,27 @@ def test_additional_modes_in_browser(browser, url, journal):
         choose_mode(page, "Игровые пространства", Пространство="Космос")
         expect(tags.get_by_text("космос", exact=True)).to_be_visible()
         choose_mode(
-            page, "Текущая цель и настроение", Цель="Собрать коллекцию", Настроение="Спокойное"
+            page, "Текущая цель и настроение", minutes=15,
+            Цель="Собрать коллекцию", Настроение="Спокойное",
         )
-        expect(title).to_have_text("Зёрна для воробьёв")
+        expect(tags.get_by_text("сад", exact=True)).to_be_visible()
+        expect(page.get_by_text("Длительность партии неизвестна.")).to_be_visible()
+        timed_title = title.text_content()
         page.reload()
         expect(page.locator("#active-mode")).to_have_text("Текущая цель и настроение")
-        expect(title).to_have_text("Зёрна для воробьёв")
+        expect(title).to_have_text(timed_title)
         page.get_by_role("button", name="Изменить режим").click()
         dialog = page.get_by_role("dialog", name="Режим подбора")
         expect(dialog.get_by_label("Цель")).to_have_value("collect")
         expect(dialog.get_by_label("Настроение")).to_have_value("calm")
+        expect(dialog.get_by_label("Доступное время")).to_have_value("15")
         dialog.get_by_role("button", name="Отмена").click()
 
-        choose_mode(page, "Исследование нового жанра", **{"Новый жанр": "Ролевые"})
-        expect(title).to_have_text("Фонарь в ремесленном квартале")
-        page.get_by_role("button", name="Интересно", exact=True).click()
-        expect(page.get_by_text("Добавлено в сохранённое.")).to_be_visible()
-        choose_mode(page, "Общие интересы")
-        expect(page.get_by_role("checkbox", name="Стратегии")).to_be_checked()
+        page.get_by_role("button", name="Завершить сессию").click()
+        expect(page.locator("#active-mode")).to_have_text("Общие интересы")
+        expect(page.get_by_role("checkbox", name="Ролевые")).to_be_checked()
         page.get_by_role("link", name=re.compile("Сохранённое")).click()
-        expect(page.get_by_role("heading", name="Фонарь в ремесленном квартале")).to_be_visible()
+        expect(page.get_by_role("heading", name="Три полки для глины")).to_be_visible()
         profile_id = page.evaluate("localStorage.getItem('reco.product.profile')")
         shown = [game_id for kind, game_id, _ in journal(profile_id) if kind == "impression"]
         assert len(shown) == len(set(shown))

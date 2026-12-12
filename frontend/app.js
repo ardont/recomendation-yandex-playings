@@ -33,16 +33,19 @@ const eventTime = new Intl.DateTimeFormat("ru", { dateStyle: "short", timeStyle:
 const modeDialog = byId("mode-dialog");
 const modeForm = byId("mode-form");
 const modeKind = byId("mode-kind");
+const modeTime = byId("mode-time");
 const modeFields = byId("mode-fields");
+const contextInputs = [["goal", "Цель"], ["mood", "Настроение"]];
 const modeInputs = {
   general: [],
-  mechanics: [["mechanics", "Механика"]],
-  skills: [["skills", "Навык"]],
-  spaces: [["spaces", "Пространство"]],
-  context: [["goal", "Цель"], ["mood", "Настроение"]],
-  explore: [["genre", "Новый жанр"]],
+  mechanics: [["mechanics", "Механика"], ...contextInputs],
+  skills: [["skills", "Навык"], ...contextInputs],
+  spaces: [["spaces", "Пространство"], ...contextInputs],
+  context: contextInputs,
+  explore: [["genre", "Новый жанр"], ...contextInputs],
 };
 let modeOptions = {};
+const inSession = () => state.mode.kind !== "general" || state.mode.time_minutes != null;
 
 function rememberProfile(profileId) {
   state.profileId = profileId;
@@ -143,6 +146,58 @@ function gameCover(game) {
   return cover;
 }
 
+function describeInfluences(influences, formatter = (label) => label) {
+  return influences.map(({label, direction}) => (
+    formatter(label) + (direction === "down" ? " (понизило приоритет)" : "")
+  )).join(", ");
+}
+
+function explanationLine(id, text) {
+  const line = byId(id);
+  line.hidden = !text;
+  line.textContent = text;
+}
+
+function renderExplanation(recommendation) {
+  const details = byId("game-explanation");
+  details.hidden = !recommendation;
+  details.open = false;
+  if (!recommendation) return;
+  const reasons = byId("recommendation-reasons");
+  reasons.replaceChildren();
+  for (const reason of recommendation.reasons) {
+    const item = document.createElement("li");
+    item.textContent = reason;
+    reasons.append(item);
+  }
+  const interests = describeInfluences(recommendation.interests, genreLabel);
+  explanationLine("recommendation-interests", interests ? "Учтённые жанры — " + interests + "." : "");
+  const mechanics = describeInfluences(recommendation.mechanics);
+  explanationLine("recommendation-mechanics", mechanics ? "Вклад механик — " + mechanics + "." : "");
+  const change = recommendation.change;
+  let changeText = "";
+  if (change) {
+    const reaction = change.reaction === "like" ? "«Интересно»" : "«Неинтересно»";
+    const scope = change.scope === "session" ? "в этой сессии" : "в общем подборе";
+    changeText = "Реакция " + reaction + " на «" + change.title + "» учтена " + scope + ".";
+    if (change.position_before !== change.position_after) {
+      changeText += " Место этой игры изменилось с " + change.position_before
+        + " на " + change.position_after + ".";
+    }
+    if (change.signals.length) {
+      const signals = change.signals.map(({label, direction}) => (
+        label.toLowerCase() + (direction === "up" ? " — вклад вырос" : " — вклад снизился")
+      )).join(", ");
+      changeText += " Для этой игры " + signals + ".";
+    } else {
+      changeText += change.position_before === change.position_after
+        ? " Место и вклад признаков для этой игры сохранились."
+        : " Вклад признаков для этой игры сохранился.";
+    }
+  }
+  explanationLine("recommendation-change", changeText);
+}
+
 function renderGame(game) {
   byId("game-title").textContent = game.title;
   byId("game-description").textContent = game.description;
@@ -156,6 +211,7 @@ function renderGame(game) {
   instructions.hidden = !game.how_to_play;
   instructions.open = false;
   byId("game-how-to-play").textContent = game.how_to_play || "";
+  renderExplanation(game.recommendation);
 }
 
 function renderSaved() {
@@ -239,9 +295,12 @@ function render() {
   const activeFilters = Object.entries(state.mode.filters).map(([field, value]) => (
     field === "genre" ? genreLabel(value) : modeOptions[field]?.find((option) => option.value === value)?.label
   )).filter(Boolean);
+  if (state.mode.time_minutes != null) activeFilters.push("До " + state.mode.time_minutes + " мин");
   byId("active-mode-filters").textContent = activeFilters.join(" · ");
   byId("active-mode-filters").hidden = !activeFilters.length;
-  const general = state.mode.kind === "general";
+  const general = !inSession();
+  byId("session-scope").hidden = general;
+  byId("end-session").hidden = general;
   byId("exhausted-title").textContent = general ? "Каталог просмотрен" : "Больше игр в этом режиме";
   byId("exhausted-description").textContent = general
     ? "Откройте сохранённую игру или сбросьте профиль, чтобы начать заново."
@@ -250,10 +309,14 @@ function render() {
   byId("layout").classList.toggle("before-start", !state.started);
   if (state.game && state.game !== renderedGame) renderGame(state.game);
   renderedGame = state.game;
+  const duration = state.game?.session_minutes;
+  const durationText = duration != null ? "Длительность партии — " + duration + " мин."
+    : (state.mode.time_minutes != null ? "Длительность партии неизвестна." : "");
+  explanationLine("game-duration", state.game ? durationText : "");
 
   genreOptions.disabled = state.busy;
   for (const button of document.querySelectorAll(
-    ".game-actions button, .saved-item button, #reset-profile, #choose-mode, #leave-mode",
+    ".game-actions button, .saved-item button, #reset-profile, #choose-mode, #leave-mode, #end-session",
   )) {
     button.disabled = state.busy;
   }
@@ -389,12 +452,16 @@ function selectedMode() {
     const value = data.get(field);
     if (value) filters[field] = value;
   }
-  return { kind: modeKind.value, filters };
+  return { kind: modeKind.value, filters, time_minutes: modeTime.value ? Number(modeTime.value) : null };
 }
 
 function renderModeButton() {
-  const { kind, filters } = selectedMode();
-  byId("apply-mode").disabled = kind !== "general" && !Object.keys(filters).length;
+  const { kind, filters, time_minutes } = selectedMode();
+  const primary = modeInputs[kind][0]?.[0];
+  const enabled = kind === "general" || (kind === "context"
+    ? Boolean(Object.keys(filters).length || time_minutes)
+    : Boolean(filters[primary]));
+  byId("apply-mode").disabled = !enabled;
 }
 
 function renderModeFields() {
@@ -405,7 +472,8 @@ function renderModeFields() {
     const select = document.createElement("select");
     select.name = field;
     select.id = "mode-filter-" + field;
-    select.add(new Option(kind === "context" ? "Не указано" : "Выберите вариант", ""));
+    const optional = field === "goal" || field === "mood";
+    select.add(new Option(optional ? "Не указано" : "Выберите вариант", ""));
     for (const option of modeOptions[field]) {
       select.add(new Option(field === "genre" ? genreLabel(option.value) : option.label, option.value));
     }
@@ -418,10 +486,11 @@ function renderModeFields() {
     caption.textContent = label;
     modeFields.append(caption, select);
   }
-  const unavailable = kind !== "general" && !modeInputs[kind].some(([field]) => modeOptions[field].length);
+  const primary = modeInputs[kind][0]?.[0];
+  const unavailable = kind !== "general" && kind !== "context" && !modeOptions[primary].length;
   byId("mode-hint").textContent = unavailable
     ? (kind === "explore" ? "Новых жанров пока нет." : "В каталоге пока нет меток для этого режима.")
-    : (kind === "context" ? "Достаточно указать цель или настроение." : "");
+    : (kind === "context" ? "Выберите цель, настроение или доступное время." : "");
   renderModeButton();
 }
 
@@ -439,11 +508,13 @@ byId("choose-mode").addEventListener("click", () => {
   perform(async () => {
     await loadMode();
     modeKind.value = state.mode.kind;
+    modeTime.value = state.mode.time_minutes ?? "";
     renderModeFields();
     modeDialog.showModal();
   });
 });
 modeKind.addEventListener("change", renderModeFields);
+modeTime.addEventListener("change", renderModeButton);
 modeFields.addEventListener("change", renderModeButton);
 byId("cancel-mode").addEventListener("click", () => modeDialog.close());
 modeForm.addEventListener("submit", (event) => {
@@ -452,7 +523,11 @@ modeForm.addEventListener("submit", (event) => {
   modeDialog.close();
   applyMode(selection);
 });
-byId("leave-mode").addEventListener("click", () => applyMode({ kind: "general", filters: {} }));
+function endSession() {
+  applyMode({ kind: "general", filters: {} });
+}
+byId("leave-mode").addEventListener("click", endSession);
+byId("end-session").addEventListener("click", endSession);
 
 byId("dislike").addEventListener("click", () => feedback("dislike"));
 byId("like").addEventListener("click", () => feedback("like"));
