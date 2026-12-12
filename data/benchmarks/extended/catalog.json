@@ -1,0 +1,2282 @@
+[
+  {
+    "game_id": "ext-001",
+    "title": "Диафрагмы под давлением",
+    "description": "Зажимы на приборе порвались после долгого нагрева. Мастерская хранит плёнки разной жёсткости и кольца с разными пазами.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-001",
+    "image_url": null,
+    "how_to_play": "Выберите мембрану и совместимые кольца, соберите диафрагму. На стенде проверьте герметичность на двух уровнях давления и замените слабую деталь.",
+    "source_tags": [
+      "мембраны",
+      "сборка",
+      "стенд"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-001",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-002",
+    "title": "Салфетки под метроном",
+    "description": "В световом коробе лежат салфетки с разными фигурами. Перед началом слышны четыре медленные засечки.",
+    "genres": [
+      "casual"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-002",
+    "image_url": null,
+    "how_to_play": "Сдвигайте показанную фигуру на нужную долю, затем повторяйте комбинацию. Раунды короткие, между ними можно остановиться.",
+    "source_tags": [
+      "такт",
+      "реакция",
+      "четыре доли"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-002",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-003",
+    "title": "Шина для витража",
+    "description": "Реставраторам нужна лёгкая рама для одной из витрин. Верный изгиб заметен только после того, как примыкающие сегменты притянуты струбцинами.",
+    "genres": [
+      "casual"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-003",
+    "image_url": null,
+    "how_to_play": "Выберите соединители по углам рамы, защёлкните сегменты и проверьте нагрузку на макете. Замените детали, которые дают перекос.",
+    "source_tags": [
+      "соединения",
+      "рама",
+      "примерка"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-003",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-004",
+    "title": "Экспертиза печатей",
+    "description": "Писаря обвиняют в подделке нескольких пропусков. История идёт через документы, ответы сторон и осмотр оттисков.",
+    "genres": [
+      "novels"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-004",
+    "image_url": null,
+    "how_to_play": "Отмечайте противоречия, проверяйте дату каждого оттиска и выберите версию, объясняющую все записи. Ветки беседы можно перечитать.",
+    "source_tags": [
+      "свидетельства",
+      "мастерские",
+      "судебная история"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-004",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-005",
+    "title": "Глухая развилка",
+    "description": "Одна из четырёх машин на сводчатой станции создаёт гул в соседней комнате. Видно поведение приборов, но стенды стоят за перегородкой.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-005",
+    "image_url": null,
+    "how_to_play": "Включайте тестовые режимы и помечайте, где меняется вибрация. Сопоставьте серию проб, чтобы найти единственный виновный переключатель.",
+    "source_tags": [
+      "датчики",
+      "вибрации",
+      "диагностика"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-005",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-006",
+    "title": "Схема с ложным нулём",
+    "description": "У командной панели есть две внешне одинаковые схемы. Показания на контрольных выходах позволяют выяснить, где общий провод.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-006",
+    "image_url": null,
+    "how_to_play": "Сопоставьте пробы и исключите схему, дающую лишний ноль. Соберите оставшийся вариант из контактов и проверьте его рабочим подключением.",
+    "source_tags": [
+      "контакты",
+      "лемма цепи",
+      "исключение вариантов"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-006",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-007",
+    "title": "Крен на синей полосе",
+    "description": "Учебная трасса проложена по пологим склонам. На одном повороте карт тянет наружу, на другом короткое торможение помогает выровняться.",
+    "genres": [
+      "race"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-007",
+    "image_url": null,
+    "how_to_play": "Плавно задавайте угол руля и газ. Погасите скольжение встречным движением руля и войдите в ворота до следующего спуска.",
+    "source_tags": [
+      "повороты",
+      "торможение",
+      "уклон"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-007",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-008",
+    "title": "Городская разминка",
+    "description": "На открытой площадке тренер показывает циклы по четыре шага. Из знакомых движений получаются разные ритмические связки.",
+    "genres": [
+      "sports"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-008",
+    "image_url": null,
+    "how_to_play": "Меняйте левый и правый шаг под повтор звуковых сигналов. За короткий раунд выполните как можно больше связок.",
+    "source_tags": [
+      "каденс",
+      "двухминутный раунд",
+      "шаги"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-008",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-009",
+    "title": "По списку исчезнувших дворов",
+    "description": "На островке три лестницы когда-то вели к общественным дворам, которых уже нет на плане. Свидетели оставили несовместимые описания.",
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-009",
+    "image_url": null,
+    "how_to_play": "Выбирайте, какие дворы обследовать, ищите двойные метки на ступенях и по записям исключайте невозможные версии положения последнего двора.",
+    "source_tags": [
+      "дворы",
+      "записки",
+      "развилки"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-009",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-010",
+    "title": "Вентиляция белых холмов",
+    "description": "Из-за белого песка одинаковые холмы сливаются. Поднявшись, можно увидеть сбоку новые входы и ущелья.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-010",
+    "image_url": null,
+    "how_to_play": "Управляйте плавучим аппаратом встречным ветром и тягой. Выберите ветку обследования и фиксируйте на карте найденные входы.",
+    "source_tags": [
+      "ориентиры",
+      "аэростат",
+      "инерция"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-010",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-011",
+    "title": "Квартет с паузами",
+    "description": "У игроков разные фрагменты партитуры. Вступление первой партии служит сигналом для второй, а после паузы рисунки меняются местами.",
+    "genres": [
+      "musical"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-011",
+    "image_url": null,
+    "how_to_play": "Запускайте партию на обозначенной доле и отмечайте напарнику начало нового такта. Засчитывается совместно исполненный рисунок.",
+    "source_tags": [
+      "ансамбль",
+      "доли",
+      "партитура"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-011",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-012",
+    "title": "Смола перед ярмаркой",
+    "description": "Герой помогает ремесленнице готовить составы для ремонта лодочных медальонов. Цвет и вязкость меняются при разных пропорциях.",
+    "genres": [
+      "role"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-012",
+    "image_url": null,
+    "how_to_play": "Отмерьте компоненты по рецепту. Проверьте смесь на образце и используйте только состав, который выдержал пробу.",
+    "source_tags": [
+      "рецепты",
+      "гильдия",
+      "ремонт"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-012",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-013",
+    "title": "Планы скрытых антресолей",
+    "description": "За залами депо есть антресоли, каких нет на схеме. Соседние площадки видны через просветы и люки клетей.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-013",
+    "image_url": null,
+    "how_to_play": "На каждой площадке решите, по какой лестнице подниматься. Наносите найденные уровни на свой план и возвращайтесь туда, где появился новый выход.",
+    "source_tags": [
+      "пространство",
+      "поиск проходов",
+      "старое депо"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-013",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-014",
+    "title": "Снегоход полярной смены",
+    "description": "К северной станции ведёт одна дорога между настом и промёрзшими вышками. У её обочин видны следы ремонтных бригад, направлявшихся к постам.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-014",
+    "image_url": null,
+    "how_to_play": "Садитесь за руль снегохода. Меняйте тягу на подъёмах, корректируйте боковое скольжение и тормозите перед тесными проездами.",
+    "source_tags": [
+      "полярная станция",
+      "снег",
+      "вождение"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-014",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-015",
+    "title": "Падение в апельсиновом небе",
+    "description": "Мягкие экраны ловят пилота на разных этажах, а восходящие потоки сдвигают его мимо окон. Фигуры на стене меняются при переходе вниз.",
+    "genres": [
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-015",
+    "image_url": null,
+    "how_to_play": "Задавайте угол и натяжение крыла во время падения. Опускайтесь медленнее рядом с окном и заранее смещайтесь в сторону следующего проёма.",
+    "source_tags": [
+      "воздушный поток",
+      "торможение",
+      "башни"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-015",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-016",
+    "title": "После закрытия камер",
+    "description": "В музейном хранилище сдвинули три ящика и выронили таблички. Упаковки видны на двух фотографиях с разных событий.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-016",
+    "image_url": null,
+    "how_to_play": "Занесите отличия снимков в таблицу, восстановите порядок перемещений и проверьте вывод по журналу выдачи ключей. Время на решение свободное.",
+    "source_tags": [
+      "доказательства",
+      "порядок",
+      "хранилище"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-016",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-017",
+    "title": "Реверс в меловой шахте",
+    "description": "У первого участника шахтный план с названиями реле, у второго протокол испытаний с номерами. Сигналы пропадают в одном звене.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-017",
+    "image_url": null,
+    "how_to_play": "По очереди называйте признаки, вычёркивайте звенья с несовпадением и вместе подтвердите единственное объяснение обрыва.",
+    "source_tags": [
+      "раздельные подсказки",
+      "цепь",
+      "совместная проверка"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-017",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-018",
+    "title": "Западная сторона отмели",
+    "description": "На берегу появились обломки оград, которых раньше не было видно. В отлив от них можно пройти к разным карманам берега.",
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-018",
+    "image_url": null,
+    "how_to_play": "Выбирайте, какой карман обследовать, и читайте направления следов. Записывайте безопасные переходы и открывайте новые ветки карты.",
+    "source_tags": [
+      "приливы",
+      "поиск троп",
+      "разведка"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-018",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-019",
+    "title": "Стёкла с литерами",
+    "description": "На чердаке типографии нашли три стёкла с перепутанными литерами. Сопоставьте тени со старой схемой наборной машины и выясните, как их ставили.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-019",
+    "image_url": null,
+    "how_to_play": "Заносите в таблицу допустимые углы и вычёркивайте сочетания, которые расходятся с двумя контрольными тенями. Таблицу можно править в любое время.",
+    "source_tags": [
+      "буквенные ключи",
+      "маршрут света",
+      "порядок"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-019",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-020",
+    "title": "Кальки из солнечных башен",
+    "description": "Тени разных башен открывают отметки на стене в разное время. С найденных знаков делают кальки и собирают серии по кварталам.",
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-020",
+    "image_url": null,
+    "how_to_play": "Решайте, какую лестницу и галерею исследовать. Повторно проверяйте места по новым ориентирам и сохраняйте недостающие кальки в альбоме.",
+    "source_tags": [
+      "карта башен",
+      "эстампы",
+      "альбом"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-020",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-021",
+    "title": "Склад для соседнего берега",
+    "description": "Два игрока управляют соседними складами. У одного список заявок, у другого запас масла для всех маяков и лодок.",
+    "genres": [
+      "tabletop"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-021",
+    "image_url": null,
+    "how_to_play": "Поделите ограниченные припасы между рейсами. Согласуйте приоритеты и составьте маршрут так, чтобы оба берега получили резерв к концу хода.",
+    "source_tags": [
+      "распределение запасов",
+      "два планировщика",
+      "маяки"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-021",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-022",
+    "title": "Латки от соляного тумана",
+    "description": "Служитель маяка готовит смеси, которыми закрывают трещины в наружных плафонах. Часть смол крепка на холоде, но от соли становится хрупкой.",
+    "genres": [
+      "role"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-022",
+    "image_url": null,
+    "how_to_play": "Соедините ингредиенты в заданных долях и нанесите состав на пробную пластинку. Почините плафон после успешного испытания на соль.",
+    "source_tags": [
+      "составы",
+      "рецепт",
+      "оболочка"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-022",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-023",
+    "title": "Знаки под штукатуркой",
+    "description": "После ремонта нашли декорационные знаки, по которым когда-то определяли три закрытых помещения. Электросхема знает только часть надписей.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-023",
+    "image_url": null,
+    "how_to_play": "Сверьте обрывки надписей и список выключателей. Вычёркивайте несовместимые назначения, пока у каждой двери не останется один допустимый номер.",
+    "source_tags": [
+      "старый театр",
+      "таблички",
+      "улики"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-023",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-024",
+    "title": "Дневник речных рейсов",
+    "description": "На карте реки помечены только основные причалы. За изгибами можно найти скрытые протоки, а горючего на все остановки за день не хватит.",
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-024",
+    "image_url": null,
+    "how_to_play": "Выбирайте путь, отмечайте увиденное и пересчитывайте запас для обратного хода. Решите, на какие две ветки выделить оставшееся горючее.",
+    "source_tags": [
+      "экспедиция",
+      "горючее",
+      "ветки маршрута"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-024",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-025",
+    "title": "Грузовой двор на двоих",
+    "description": "У диспетчеров общий причал. Один видит окна отгрузки, другой управляет краном и выбирает грузы на маленькой площадке.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-025",
+    "image_url": null,
+    "how_to_play": "Распределите ограниченные палеты и время крана по заказам. Согласуйте смену очереди, чтобы обоим хватило строп и мест до общего срока.",
+    "source_tags": [
+      "запасы",
+      "два диспетчера",
+      "погрузка"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-025",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-026",
+    "title": "Нагреватель без конвоя",
+    "description": "В мастерской остались трубы и несколько типов прокладок. Надо собрать небольшой нагреватель под заданное давление.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-026",
+    "image_url": null,
+    "how_to_play": "Сверьтесь с чертежом, подберите переходники и соедините контур. Прогоните его на стенде и замените узел с утечкой.",
+    "source_tags": [
+      "контур",
+      "детали",
+      "испытание"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-026",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-027",
+    "title": "Обмен у перфорированной стойки",
+    "description": "На автомобильных талонах менялась перфорация. Крупные серии редкие, но часть талонов можно выменять на несколько обычных.",
+    "genres": [
+      "cards"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-027",
+    "image_url": null,
+    "how_to_play": "Собирайте альбом по сериям дырочек и предлагайте повторы на обмен. Оставшиеся места и счета сохраняются между партиями без ограничения времени.",
+    "source_tags": [
+      "обмен коллекциями",
+      "перфорация",
+      "марки"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-027",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-028",
+    "title": "Канатные огородники",
+    "description": "На двух уступах одного сада работают двое. Один держит корзины за тягу, другой ухаживает за саженцами и размечает вес при сборе.",
+    "genres": [
+      "casual"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-028",
+    "image_url": null,
+    "how_to_play": "Согласуйте, какую тягу отпустить, чтобы направить корзину на нужную полку. Партию засчитывают, если обе стороны сохранили весь урожай.",
+    "source_tags": [
+      "координация",
+      "привязи",
+      "два игрока"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-028",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-029",
+    "title": "Дорога писаря",
+    "description": "Писарь ищет забытые дороги между аулами. От показаний жителей зависит, какие места появятся на карте, но проверить их придётся самому.",
+    "genres": [
+      "role"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-029",
+    "image_url": null,
+    "how_to_play": "Выбирайте, к кому идти и по какой тропе. Отмечайте увиденные ориентиры, чтобы открывать боковые перевалы.",
+    "source_tags": [
+      "разведка",
+      "тропы",
+      "деревни"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-029",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-030",
+    "title": "Землемеры на осыпи",
+    "description": "Перед экспедицией известны только края старой каменоломни. Отряды могут разведать дальние уступы, если обменяют часть оборудования на провизию.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-030",
+    "image_url": null,
+    "how_to_play": "Отправляйте отряды по выбираемым маршрутам. Распределяйте общий запас еды между ними и переносите обнаруженные выходы на карту.",
+    "source_tags": [
+      "поиск троп",
+      "отряды",
+      "расход провизии"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-030",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-031",
+    "title": "Фойе на открытках",
+    "description": "Городской театр раздавал сувениры в разные годы. На открытках повторяются декорации, а выпуски узнаются по засечкам и цвету рамки.",
+    "genres": [
+      "casual"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-031",
+    "image_url": null,
+    "how_to_play": "Соберите страницы по сезонам и обменивайте лишние карточки на недостающие. Состояние альбома сохраняется после выхода.",
+    "source_tags": [
+      "печатные серии",
+      "альбом",
+      "театр"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-031",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-032",
+    "title": "Гряда без указателей",
+    "description": "Над сухой поймой сохранились наскальные знаки. Один из них ведёт к скрытой пещере, другие отмечают высоту и прежние тропы.",
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-032",
+    "image_url": null,
+    "how_to_play": "Выбирайте, какие выступы обследовать. Восстанавливайте карту по направлениям взглядов, затем проверьте, какой вход согласуется со всеми отметками.",
+    "source_tags": [
+      "ориентиры",
+      "поход",
+      "старые схемы"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-032",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-033",
+    "title": "Курьер на шарнирах",
+    "description": "Подъёмник для почты болтается на шарнире, когда платформы разъезжаются. Чтобы не разбить груз, поворачивать надо с учётом остаточного движения.",
+    "genres": [
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-033",
+    "image_url": null,
+    "how_to_play": "Поддерживайте тягу и регулируйте ось подъёмника во время переноса. Компенсируйте раскачивание перед следующими воротами.",
+    "source_tags": [
+      "раскачивание",
+      "поворот",
+      "вышки"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-033",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-034",
+    "title": "Перевозчики подковой",
+    "description": "У трёх островов разный спрос на воду и хлеб. Между ними курсируют старые лодки, которым приходится делить один запас топлива.",
+    "genres": [
+      "tabletop"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-034",
+    "image_url": null,
+    "how_to_play": "Планируйте рейсы по ходам и распределяйте провизию с учётом свободного места. Если занять все лодки длинным рейсом, один остров останется без подвоза.",
+    "source_tags": [
+      "провизия",
+      "сети доставки",
+      "склады"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-034",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-035",
+    "title": "Скользкий круг оркестра",
+    "description": "По ночному стадиону едут учебные машинки. Серия контрольных ворот открывается каждые четыре удара оркестровой дорожки.",
+    "genres": [
+      "race"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-035",
+    "image_url": null,
+    "how_to_play": "Рулите и тормозите непрерывно, удерживая скользящий карт в полосе. Нажимайте импульс тяги на нужной доле повторяющегося рисунка, чтобы проехать в ворота.",
+    "source_tags": [
+      "занос",
+      "такт",
+      "ночная трасса"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-035",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-036",
+    "title": "Вызов доковых смен",
+    "description": "У водителя барки нет разметки на приборе, а напарник со смотровой площадки видит снос корпуса. Течение меняется у опор.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-036",
+    "image_url": null,
+    "how_to_play": "Один участник непрерывно подправляет руль и мощность, другой подаёт сигналы для подхода. Оба выигрывают, если барка мягко встанет в паз.",
+    "source_tags": [
+      "руление",
+      "швартовщик",
+      "взаимодействие"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-036",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-037",
+    "title": "Тележка у северной печи",
+    "description": "Один игрок управляет воротами, второй двигает тележку. Для общего заказа нужно не расплескать краску на повороте.",
+    "genres": [
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-037",
+    "image_url": null,
+    "how_to_play": "Открывайте ворота и тормозите по сигналу напарника. В паре нельзя заменить ни одну роль, справка показывает общий результат заказа.",
+    "source_tags": [
+      "командный раунд",
+      "два рычага",
+      "цех"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-037",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-038",
+    "title": "Звуки за северной дверью",
+    "description": "В доме со странным эхом у каждой комнаты собственный звуковой след. Некоторые комнаты слышны раньше, чем видны их входы.",
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-038",
+    "image_url": null,
+    "how_to_play": "Пробуйте разные коридоры и прислушивайтесь, где возникает новый звук. Делайте пробные записи и добавляйте недостающие фрагменты в сохраняемые серии.",
+    "source_tags": [
+      "записи",
+      "акустика",
+      "потаённые комнаты"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-038",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-039",
+    "title": "Двое над магнитной лентой",
+    "description": "На стенде две дорожки, сначала одну записывает оператор сигнала, затем другую запускает напарник. Начала могут накладываться.",
+    "genres": [
+      "musical"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-039",
+    "image_url": null,
+    "how_to_play": "Дайте партнёру знаки на слабых долях и запускайте свой голос в общий такт. Проход засчитывается только за согласованный рисунок.",
+    "source_tags": [
+      "общий такт",
+      "две дорожки",
+      "репетиция"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-039",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-040",
+    "title": "Слепки из мелких карьеров",
+    "description": "Учебному музею передали слепки с разных пластов. Одни образцы подходят к нескольким темам, другие встречаются только в одной серии.",
+    "genres": [
+      "educational"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-040",
+    "image_url": null,
+    "how_to_play": "Раскладывайте слепки по постоянным лоткам и ищите пробелы в сериях пород. Незаконченная коллекция остаётся при выходе.",
+    "source_tags": [
+      "ископаемые",
+      "лотки",
+      "серии"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-040",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-041",
+    "title": "Кварцевые блики орбиты",
+    "description": "Передатчик калибруется по прерывистому сигналу маяков. Полезные вспышки появляются через равные отрезки, иногда между ними возникает шум.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-041",
+    "image_url": null,
+    "how_to_play": "Повторяйте импульсы на рабочей частоте по метрическому рисунку. Поддерживайте последовательность, пока прибор не подтверждает точность настройки.",
+    "source_tags": [
+      "импульсы",
+      "цикл",
+      "приборы"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-041",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-042",
+    "title": "Отбивка вдоль каната",
+    "description": "У одного участника опорные сигналы для тяги, у другого график отпускания верёвки. Двоим нужно переправить кольцо на середину дорожки.",
+    "genres": [
+      "sports"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-042",
+    "image_url": null,
+    "how_to_play": "Повторяйте подтягивания и отпускания по общему такту. Ошибка в любой роли сбивает командную серию.",
+    "source_tags": [
+      "спаренные действия",
+      "размер",
+      "общий счёт"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-042",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-043",
+    "title": "Камни мелкого склона",
+    "description": "Биологи изучают скальный склон над песчаной полкой. Нужное изменение рельефа можно увидеть только с соседних участков.",
+    "genres": [
+      "educational"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-043",
+    "image_url": null,
+    "how_to_play": "Выбирайте точку следующего осмотра вручную и переносите на карту обнаруженные уступы. Используйте наблюдения, чтобы открыть новые направления.",
+    "source_tags": [
+      "подводная съёмка",
+      "разведка",
+      "ориентиры"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-043",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-044",
+    "title": "Сшивка крыла для двух мастеров",
+    "description": "Мастер видит выдержки из стандарта, а напарник выбирает детали у рамы. Небольшое лекало нужно собрать под меняющийся прогиб.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-044",
+    "image_url": null,
+    "how_to_play": "Передавайте размеры друг другу. Раскроите секции, совместно закрепите распорки и проверьте нагрузку на рабочем крыле.",
+    "source_tags": [
+      "раскрой",
+      "напарник",
+      "испытание"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-044",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-045",
+    "title": "Сухие русла станции",
+    "description": "Насосы в пробном водоканале включаются, но давление держится только в трёх рукавах. Инженеры предлагают проверить сеть по следам работы клапанов.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-045",
+    "image_url": null,
+    "how_to_play": "Пускайте короткие пробы по одному рукаву, сопоставляйте показания и отметьте единственную неисправную перемычку. Пробы без таймера.",
+    "source_tags": [
+      "диагностика",
+      "насосы",
+      "водоканал"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-045",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-046",
+    "title": "Пуговицы проходных цехов",
+    "description": "Бывшие рабочие рассказывают о цехах на окраине. За помощь каждый отдаёт одну пуговицу из своего набора, иногда попадаются повторы.",
+    "genres": [
+      "role"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-046",
+    "image_url": null,
+    "how_to_play": "Выбирайте лёгкие поручения в меню и раскладывайте награды по сериям формы. Ведите долговременный каталог и меняйте дубли местами с другими жителями.",
+    "source_tags": [
+      "награды",
+      "история ремёсел",
+      "пуговицы"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-046",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-047",
+    "title": "Смычок для льняных струн",
+    "description": "Короткий учебный инструмент звучит дребезжаще из-за держателя. Разные сочетания дерева и зажимов меняют натяжение.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-047",
+    "image_url": null,
+    "how_to_play": "Подберите детали крепления и вырежьте прокладку. Прослушайте пробную ноту и переделайте держатель, если струна сбивается.",
+    "source_tags": [
+      "натяжение",
+      "прототип",
+      "дерево"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-047",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-048",
+    "title": "Квитанции Семи Фонарей",
+    "description": "В порту Семи Фонарей обнаружили расхождение между номерами швартовых мест в кассе и отметками на схеме. На бумаге видны следы нескольких смен.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-048",
+    "image_url": null,
+    "how_to_play": "Сверьте последовательность накладных с временем отливов. Исключите занятые места и укажите один причал, куда мог встать незаписанный катер.",
+    "source_tags": [
+      "квитанции",
+      "порт",
+      "дедукция"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-048",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-049",
+    "title": "График ночных платформ",
+    "description": "В городе одновременно чинят платформы и перевозят людей к утренним линиям. Две бригады не помещаются на одной платформе.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-049",
+    "image_url": null,
+    "how_to_play": "Распределите бригады и подвижной состав по временным окнам. Перенос ремонта увеличивает время ожидания, а лишняя платформа съедает деньги.",
+    "source_tags": [
+      "пропускная способность",
+      "пересадка",
+      "сроки"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-049",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-050",
+    "title": "Шатры на обеих площадях",
+    "description": "Оба квартала собираются поставить шатры, а ткань и стойки лежат в общем складе. Разные игроки видят разные ограничения площадей.",
+    "genres": [
+      "tabletop"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-050",
+    "image_url": null,
+    "how_to_play": "Договоритесь, какие размеры и запасы поддерживать в каждом квартале. Распределяйте общий бюджет по ходам и вместе проверяйте выполнение обоих заказов.",
+    "source_tags": [
+      "припасы",
+      "совет",
+      "общий бюджет"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-050",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-051",
+    "title": "Пастбище по жребию",
+    "description": "Пастухи получают участки разного размера и запас корма на три месяца. Стратегия меняется, когда часть пастбищ высыхает.",
+    "genres": [
+      "tabletop"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-051",
+    "image_url": null,
+    "how_to_play": "По ходу сезона делите корм и число выпасов между участками. Учитывайте, какой участок потеряет траву, если перегнать туда лишнее стадо.",
+    "source_tags": [
+      "площади",
+      "накопление",
+      "сезон"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-051",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-052",
+    "title": "Компас второго экипажа",
+    "description": "Один участник видит схему этажей, второй идёт по галереям без неё. Некоторые двери подтверждаются только знаками с обеих сторон.",
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-052",
+    "image_url": null,
+    "how_to_play": "Передавайте ориентиры напарнику, вместе выбирайте ответвления и помечайте открытые участки. Цель общая для обеих ролей.",
+    "source_tags": [
+      "связь",
+      "камеры",
+      "новые проходы"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-052",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-053",
+    "title": "Окна медленных колоколов",
+    "description": "На стекле с интервалом в секунду загораются полосы. Каждый рисунок повторяется, перед следующей серией можно отдохнуть.",
+    "genres": [
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-053",
+    "image_url": null,
+    "how_to_play": "На каждой доле нажимайте клавишу под соответствующей полосой. При паузе серия сохраняется, правила и рисунок не меняются.",
+    "source_tags": [
+      "повторяющийся ритм",
+      "паузы",
+      "60 ударов"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-053",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-054",
+    "title": "Пограничные метки на косе",
+    "description": "Между маяками ещё остаются белые участки карты. Отряды могут сделать несколько вылазок до смены погоды, но часть еды должна остаться в лагере.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-054",
+    "image_url": null,
+    "how_to_play": "Назначьте маршруты, выберите места для сверки новых ориентиров и распределите пайки между разведкой и резервом. Следующий ход открывает найденные проходы.",
+    "source_tags": [
+      "разведчики",
+      "дороги",
+      "пайки"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-054",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-055",
+    "title": "Ящики под тёплым куполом",
+    "description": "Крупный заказ совпадает по времени с похолоданием. Теплицу можно освещать только по очереди, а часть сортов хранится дольше.",
+    "genres": [
+      "economic"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-055",
+    "image_url": null,
+    "how_to_play": "Разбейте квоту тепла и запас ящиков по культурам. Продумывайте, какую часть урожая придержать, если погода сдвинет срок следующего сбора.",
+    "source_tags": [
+      "урожай",
+      "накопление",
+      "прогноз"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-055",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-056",
+    "title": "Собеседники на переправе",
+    "description": "У перевозчика пропал путевой журнал. Несколько жителей запомнили, кто заходил к причалу, но их рассказы расходятся.",
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-056",
+    "image_url": null,
+    "how_to_play": "Выбирайте тропы к свидетелям и осматривайте новые места. Сверьте отметки на билетах с рассказами и исключите версии, противоречащие времени.",
+    "source_tags": [
+      "алиби",
+      "переправа",
+      "боковые тропы"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-056",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-057",
+    "title": "Мастерская двух ворот",
+    "description": "Вдвоём собирают новые ворота на одном дворе. Первый игрок измеряет участки и заказывает детали, второй управляет кареткой и крепит секции.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-057",
+    "image_url": null,
+    "how_to_play": "Сверьте допуски голосом, введите нужную длину и защёлкните детали в определённом порядке. Обоим начисляется общий результат за исправные ворота.",
+    "source_tags": [
+      "общий результат",
+      "роли",
+      "замена секций"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-057",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-058",
+    "title": "Босиком по счёту",
+    "description": "Тренер показывает диагональные шаги на разметке. В каждом цикле есть задержка и два коротких акцента.",
+    "genres": [
+      "sports"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-058",
+    "image_url": null,
+    "how_to_play": "Переходите между отметками в ритм повторяющегося звука. Серия засчитывается, если выдержать длину шага и попасть в две сильные доли.",
+    "source_tags": [
+      "движения",
+      "такт",
+      "разминка"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-058",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-059",
+    "title": "Контракт на три ночлега",
+    "description": "Перед караваном список работ и три одинаковых стоянки по расписанию. На руках у отряда пайки, ремни и запас монет, которого не хватит на все задачи.",
+    "genres": [
+      "role"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-059",
+    "image_url": null,
+    "how_to_play": "Рассчитайте, чем обеспечивать разные заказы и какие вещи оставить до последней ночи. Тратьте запас с учётом штрафа за отказ от контракта.",
+    "source_tags": [
+      "инвентарь",
+      "траты",
+      "команда"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-059",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-060",
+    "title": "Разъём с лишним зубцом",
+    "description": "На старом вольтметре нужно восстановить разъём. Есть два подходящих по виду штекера, а контрольные схемы описывают разные электрические цепи.",
+    "genres": [
+      "educational"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-060",
+    "image_url": null,
+    "how_to_play": "Без спешки исключите варианты по прозвонке контактов. Соберите разъём по оставшейся схеме и проверьте его на стенде.",
+    "source_tags": [
+      "схема",
+      "детали",
+      "испытание"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-060",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-061",
+    "title": "Одно лекарство на два стола",
+    "description": "У сборщика список доступных растений, у лекаря нормы крепости раствора. Для заказа требуется один флакон с устойчивой смесью.",
+    "genres": [
+      "role"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-061",
+    "image_url": null,
+    "how_to_play": "Передавайте ингредиенты по запросу, соблюдайте совместимость и гоняйте пробу через фильтр. За рецепт и крепость флакона отвечают обе роли.",
+    "source_tags": [
+      "согласование",
+      "рецепт",
+      "общая работа"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-061",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-062",
+    "title": "Отпечатки на двух рукавицах",
+    "description": "У каждого игрока свой набор фотографий семян. Один участник выбирает кадры, второй видит номера закрытых разделов общей витрины.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-062",
+    "image_url": null,
+    "how_to_play": "Обсудите, какие фотографии передать, и вместе заполните пустующие серии. Собранные серии сохраняются и видны обоим.",
+    "source_tags": [
+      "два фотографа",
+      "коллекция",
+      "общая витрина"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-062",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-063",
+    "title": "Тетрадь полевых проб",
+    "description": "В учебную лабораторию привозят минералы из разных карьеров. Витрина открывается по разделам после заполнения серий.",
+    "genres": [
+      "educational"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-063",
+    "image_url": null,
+    "how_to_play": "Сравнивайте подписи и раскладывайте образцы в нужные ячейки. Серии и незаконченные страницы сохраняются между заходами.",
+    "source_tags": [
+      "породы",
+      "витрина",
+      "наборы"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-063",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-064",
+    "title": "Траектория соперника",
+    "description": "Воздушная доска соскальзывает с наклонной дуги перед площадкой. Видимая дорожка второго участника показывает его прежнюю попытку.",
+    "genres": [
+      "sports"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-064",
+    "image_url": null,
+    "how_to_play": "Сами управляйте поворотом и балансом доски до финиша. Результат сравнивается с записанной попыткой, у каждого участника свой счёт.",
+    "source_tags": [
+      "уход с дуги",
+      "скольжение",
+      "личный зачёт"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-064",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-065",
+    "title": "Отпечаток на пропуске",
+    "description": "В редакцию вернули пропуск с чужой печатью. Сотрудники по-разному помнят последний рабочий вечер.",
+    "genres": [
+      "novels"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-065",
+    "image_url": null,
+    "how_to_play": "Читайте реплики и сверяйте их с временем на пропусках и журналом визитов. Назовите владельца, чьи показания согласуются со всеми записями.",
+    "source_tags": [
+      "алиби",
+      "показания",
+      "редакция"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-065",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-066",
+    "title": "Тени на дороге к меднику",
+    "description": "Герой идёт к посёлку ремесленников. Два проезжих рассказывают о старых переходах с разными ориентирами.",
+    "genres": [
+      "role"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-066",
+    "image_url": null,
+    "how_to_play": "Решайте, куда свернуть у каждой развилки, осматривайте найденные места и отмечайте следы, которые открывают обходы и побочные встречи.",
+    "source_tags": [
+      "поход",
+      "слухи",
+      "неизвестные дороги"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-066",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-067",
+    "title": "Недельный допуск",
+    "description": "На стройке обнаружили подпись с неверным номером смены. Столы заняты, а отдельные журналы производства можно просматривать в разном порядке.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-067",
+    "image_url": null,
+    "how_to_play": "Соотнесите номера пропусков с парными отметками. По ограничениям входа восстановите, кто мог подписать журнал. Проверяйте версии в своём темпе.",
+    "source_tags": [
+      "смены",
+      "пропуска",
+      "наблюдения"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-067",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-068",
+    "title": "Воздушный обход кварцевого поля",
+    "description": "Смена ветра раздвигает облака над каменистой долиной. С высоты открываются безымянные площадки и расщелины, которых нет на старых снимках.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-068",
+    "image_url": null,
+    "how_to_play": "Управляйте подъёмом и дрейфом шара, гасите снос и выбирайте следующую точку обхода. Снимайте показания там, где открылся маршрут.",
+    "source_tags": [
+      "ориентиры",
+      "шар",
+      "дрейф"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-068",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-069",
+    "title": "Три слоя перкуссии",
+    "description": "На столе лежат три барабанные дорожки. Одна ведёт основной ритм, две остальные появляются на слабых долях.",
+    "genres": [
+      "musical"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-069",
+    "image_url": null,
+    "how_to_play": "Включайте дорожки ровно на нужной доле по кругу. Каждый рисунок можно переслушать и повторить отдельно.",
+    "source_tags": [
+      "метр",
+      "слух",
+      "репетиция"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-069",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-070",
+    "title": "Тёплая кладовая",
+    "description": "Горное убежище готовится пережить неделю без подвоза. Сушёные припасы хранятся долго, а ящики с овощами занимают больше полки.",
+    "genres": [
+      "tabletop"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-070",
+    "image_url": null,
+    "how_to_play": "Выберите поставки на ограниченный бюджет. Разделите площади для хранения, затем переверните карточку погоды и пересчитайте остатки.",
+    "source_tags": [
+      "провизия",
+      "сезон",
+      "припасы"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-070",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-071",
+    "title": "Зондаж у буйка",
+    "description": "Малый зонд движется медленно, но продолжает скользить после выключения винтов. Рядом с буйком важно не задеть трос.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-071",
+    "image_url": null,
+    "how_to_play": "Непрерывно корректируйте тягу и направление в толще воды. Подойдите к точке с малой остаточной скоростью и зафиксируйте датчик.",
+    "source_tags": [
+      "инерция",
+      "глубина",
+      "буи"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-071",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-072",
+    "title": "Сани плавучего дока",
+    "description": "Док передвигает тяжёлую тележку по направляющему контуру с лужами. Тележка запаздывает при изменении тяги и продолжает ползти в сторону.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-072",
+    "image_url": null,
+    "how_to_play": "Плавно меняйте регулятор тяги и направление. Короткой встречной поправкой погасите снос, чтобы войти в следующий контрольный створ.",
+    "source_tags": [
+      "инерция",
+      "тележка",
+      "калибровка"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-072",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-073",
+    "title": "Часы бегущей строки",
+    "description": "Строка старого табло распадается на повторяющиеся вспышки. У разных строк свои короткие ритмы.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-073",
+    "image_url": null,
+    "how_to_play": "Нажимайте показанные кнопки по кругу в моменты вспышек. Ошибка разбивает цепочку, следующий рисунок начинается со счётного вступления.",
+    "source_tags": [
+      "световой метр",
+      "комбинации",
+      "табло"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-073",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-074",
+    "title": "Кромка для увеличителя",
+    "description": "На экспедиционных станциях остались оправы с разными зазорами. Линзу нужно закрепить так, чтобы края контрольного узора не расплывались.",
+    "genres": [
+      "educational"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-074",
+    "image_url": null,
+    "how_to_play": "Выберите держатель по толщине, подберите оптическую пару и откалибруйте ход. Поменяйте сочетание деталей, если контрольный рисунок теряет резкость.",
+    "source_tags": [
+      "линзы",
+      "исследовательские приборы",
+      "калибр"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-074",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-075",
+    "title": "Вторник в жестяной лавке",
+    "description": "Мастерская работает на узком запасе листового металла. Детали для срочной партии можно вырезать из обрезков или отложить до закупки.",
+    "genres": [
+      "economic"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-075",
+    "image_url": null,
+    "how_to_play": "Раскроите листы под конкурирующие заказы. Выберите сгибы и крепления, соберите пригодные короба и проверьте размеры каждого.",
+    "source_tags": [
+      "материалы",
+      "бюджет",
+      "заказы"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-075",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-076",
+    "title": "Записи в мёрзлой аллее",
+    "description": "Краевед находит два плана парка, с которых исчезли разные дорожки. Из рассказов сторожа видно, что часть маршрутов появилась гораздо позже.",
+    "genres": [
+      "novels"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-076",
+    "image_url": null,
+    "how_to_play": "Выбирайте очередные участки и проверяйте там источники. Сопоставьте даты насаждений и положения ворот, чтобы исключить ошибочные варианты исходного плана.",
+    "source_tags": [
+      "улики",
+      "ответвления",
+      "старый план"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-076",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-077",
+    "title": "Подвижная тень к премьере",
+    "description": "Перед показом нужно заставить нарисованную птицу раскрыть крылья на ширме. Деревянной рукоятки не хватает на оба движения.",
+    "genres": [
+      "casual"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-077",
+    "image_url": null,
+    "how_to_play": "Соедините оси, рычаг и упоры так, чтобы крылья раскрывались в нужном порядке. Проверьте ход на макете, потом подгоните угол упоров.",
+    "source_tags": [
+      "ширма",
+      "шарниры",
+      "макет"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-077",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-078",
+    "title": "Два ключа из одного литейного двора",
+    "description": "Первый игрок видит чертёж замка, второй читает журнал допусков. Только части сведений позволяют определить пригодный ключ.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-078",
+    "image_url": null,
+    "how_to_play": "Сообщите ограничения друг другу и исключите заготовки, нарушающие записи. Подтвердите один вариант с обеих панелей.",
+    "source_tags": [
+      "два игрока",
+      "свидетельства",
+      "схема"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-078",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-079",
+    "title": "Носилки у водосброса",
+    "description": "Смотритель собирает животных на трёх уровнях заповедника перед подъёмом воды. Часть машин застрянет у узких ворот.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-079",
+    "image_url": null,
+    "how_to_play": "Назначайте машины на площадки и отдавайте приоритет рейсам с учётом заявок убежищ. Пересчитывайте оставшийся груз и окна доступности после каждого хода.",
+    "source_tags": [
+      "резерв машин",
+      "приоритеты",
+      "укрытия"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-079",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-080",
+    "title": "Спринт на складных лыжах",
+    "description": "Тренер размечает спуск для скоростных лыж. При переходе со снега на сетку лыжи хуже держат кант.",
+    "genres": [
+      "sports"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-080",
+    "image_url": null,
+    "how_to_play": "Непрерывно меняйте перенос веса, чтобы не срезать ворота. Тормозите перед сеткой и возвращайтесь на короткую дистанцию после ошибки.",
+    "source_tags": [
+      "скольжение",
+      "ворота",
+      "поворот"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-080",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-081",
+    "title": "Иней на зеркалах",
+    "description": "Холодный карт ведёт по круговым кольцам на площадке между сараями. На выходе из кольца ось ещё скользит, даже если уже отпустить газ.",
+    "genres": [
+      "race"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-081",
+    "image_url": null,
+    "how_to_play": "Подправляйте руль и тягу на всём участке. Погасите накопленный снос коротким встречным поворотом, чтобы пройти следующее кольцо.",
+    "source_tags": [
+      "занос",
+      "сопротивление",
+      "слалом"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-081",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-082",
+    "title": "Знаки на круглом табло",
+    "description": "На развлекательном табло знаки собраны в кольцо. Они сменяются вспышками, по которым видно, какая пара клавиш должна прозвучать.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-082",
+    "image_url": null,
+    "how_to_play": "Повторяйте последовательность раз за разом в темпе вспышек. Подсказка показывает следующий знак, очки зависят от точности попадания в долю.",
+    "source_tags": [
+      "повтор клавиш",
+      "доли",
+      "табло"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-082",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-083",
+    "title": "Поры пчелиного воска",
+    "description": "В учебной мастерской осталось несколько видов воска. Серии рельефов различаются глубиной и устройством формы.",
+    "genres": [
+      "casual"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-083",
+    "image_url": null,
+    "how_to_play": "Соберите форму и измените состав воска, чтобы получить прочный рельеф. Ведите постоянную витрину законченных серий без отсчёта времени.",
+    "source_tags": [
+      "литейные формы",
+      "слепки",
+      "серии"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-083",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-084",
+    "title": "Лента тихой воды",
+    "description": "У набережной записаны медленные рисунки прибоя. Между двумя рисунками можно послушать предыдущий или взять паузу.",
+    "genres": [
+      "musical"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-084",
+    "image_url": null,
+    "how_to_play": "Повторяйте четыре или шесть долей на двух клавишах. Выбор темпа перед фрагментом не влияет на доступ к остальным упражнениям.",
+    "source_tags": [
+      "размер",
+      "волны",
+      "спокойный темп"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-084",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-085",
+    "title": "Каркас над пешеходами",
+    "description": "У проектировщика список допусков и чертёж, у монтажника детали. Скреплённый макет должен выдержать шаги прохожих.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-085",
+    "image_url": null,
+    "how_to_play": "Обсудите ограничения, соберите общий узел из рёбер и проверьте его стендом. Напарники получают один результат за прочность.",
+    "source_tags": [
+      "каркас",
+      "два игрока",
+      "стыки"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-085",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-086",
+    "title": "Тренировка на песчаной чаше",
+    "description": "Под песком чередуются гладкая колея и вязкие участки. В тренировке нет соперников, можно исследовать разные способы войти в шпильку.",
+    "genres": [
+      "race"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-086",
+    "image_url": null,
+    "how_to_play": "Постепенно увеличивайте тягу и тормозите до поворота. Следите за задней осью, пока машина скользит по краю чаши.",
+    "source_tags": [
+      "поворот",
+      "маневрирование",
+      "сухая трасса"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-086",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-087",
+    "title": "Снопы на настиле",
+    "description": "По весне деревни на пойме перевозят сено по временным настилам. На каждом берегу своя очередь возчиков.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-087",
+    "image_url": null,
+    "how_to_play": "За ход назначьте повозки и разделите тюки с учётом грузоподъёмности. Если забрать слишком много груза с одного настила, другой обоз не успеет до закрытия.",
+    "source_tags": [
+      "перевозки",
+      "запасы",
+      "пойма"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-087",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-088",
+    "title": "Сборные фонари для двух улиц",
+    "description": "Две улицы ждут новые фонари, втулок на все модели нет. Простые рамы дешевле, а усиленные выдерживают ветер на открытом участке.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-088",
+    "image_url": null,
+    "how_to_play": "Распределите металл и стекло между заказами. Сборку каждого фонаря проверьте на раскачивание и решите, какой заказ отложить, если не хватит втулок.",
+    "source_tags": [
+      "снабжение",
+      "ремесло",
+      "уличные заказы"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-088",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-089",
+    "title": "Лестницы над озером",
+    "description": "Вода отступила, и у озера открылись ступени к заброшенным наблюдательным площадкам. По следам птиц угадываются боковые маршруты.",
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-089",
+    "image_url": null,
+    "how_to_play": "Начните у пристани и решите, какую лестницу проверить первой. Наносите найденные проходы и возвращайтесь к развилкам с новыми отметками.",
+    "source_tags": [
+      "карта",
+      "развилки",
+      "скалы"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-089",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-090",
+    "title": "Пронумерованные конверты",
+    "description": "Коллекционер раздаёт марки почтовых станций. Одни и те же рисованные сюжеты встречаются у разных выпусков.",
+    "genres": [
+      "casual"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-090",
+    "image_url": null,
+    "how_to_play": "Кладите марки в страницы по станции и году. Обменивайте повторы на недостающие, а завершённые выпуски храните в постоянном альбоме.",
+    "source_tags": [
+      "марки",
+      "обмен",
+      "альбом"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-090",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-091",
+    "title": "Смета полярной смены",
+    "description": "К северной станции ведёт одна дорога между настом и промёрзшими вышками. По ней бригады добираются к закрытым постам перед похолоданием.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-091",
+    "image_url": null,
+    "how_to_play": "Из диспетчерской распределите горючее и ремонтные часы между тремя бригадами. Более длинный рейс оставляет без резерва один из постов.",
+    "source_tags": [
+      "полярная станция",
+      "резерв топлива",
+      "график"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-091",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-092",
+    "title": "В музей до утреннего света",
+    "description": "В пустом музее слышны звуки из закрытых комнат. Указатели во дворе не совпадают с планом гардероба.",
+    "genres": [
+      "horrors"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-092",
+    "image_url": null,
+    "how_to_play": "Выбирайте галереи, слушайте, где звук становится яснее, и помечайте найденные обходы. Изучать боковые двери можно без обязательного таймера.",
+    "source_tags": [
+      "обследование",
+      "акустика",
+      "ночной музей"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-092",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-093",
+    "title": "Каталог с неверной датой",
+    "description": "Собиратель обложек открыл хронологические страницы, но часть старых подписей оказалась ошибочной. У каждой ошибки есть косвенное подтверждение в записях.",
+    "genres": [
+      "cards"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-093",
+    "image_url": null,
+    "how_to_play": "Проверьте даты по издателю и порядку поступления. Разместите карточки на страницах подтверждённых серий, альбом сохраняется между ходами.",
+    "source_tags": [
+      "карточки",
+      "источники",
+      "серии"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-093",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-094",
+    "title": "Окна заводских колоколов",
+    "description": "Над проходной полосы мигают по быстрому кругу. К концу прохода вступления исчезают, а ритм держится на 150 ударах в минуту.",
+    "genres": [
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-094",
+    "image_url": null,
+    "how_to_play": "На каждой доле нажимайте клавишу под соответствующей полосой. Окно попадания узкое, обязательная серия идёт непрерывно.",
+    "source_tags": [
+      "повторяющийся ритм",
+      "непрерывная серия",
+      "150 ударов"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-094",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-095",
+    "title": "Капсула у стеклянной фермы",
+    "description": "Внутри прозрачного ангара небольшая капсула должна пройти между растяжками и встать носом в гнездо.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-095",
+    "image_url": null,
+    "how_to_play": "Держите курс поворотными соплами. В обратной фазе вовремя снимите тягу, чтобы снос вбок не увёл капсулу за кольцо.",
+    "source_tags": [
+      "тяга",
+      "боковой снос",
+      "стыковка"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-095",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-096",
+    "title": "Бюджет на две ничьи",
+    "description": "Небольшой стадион живёт на продажи мест и прокат дорожек. Смена тарифа выручает в будни и отпугивает часть зрителей в субботу.",
+    "genres": [
+      "economic"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-096",
+    "image_url": null,
+    "how_to_play": "Перед неделей распределите кассу между персоналом, афишами и ремонтом. Непотраченные деньги переходят дальше, закрытые секции приносят меньше дохода.",
+    "source_tags": [
+      "смета",
+      "стадион",
+      "сезон"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-096",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-097",
+    "title": "Крыло над террасами",
+    "description": "С высоты видно несколько уступов, которых нет на карте. На слабом ветре к ним можно спланировать через разные расщелины.",
+    "genres": [
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-097",
+    "image_url": null,
+    "how_to_play": "Наклоняйте планер и гасите снос. Выбирайте, к какой террасе лететь, и отмечайте проходы, которые становятся видны оттуда.",
+    "source_tags": [
+      "ветер",
+      "вид сверху",
+      "разведка"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-097",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-098",
+    "title": "Почта для невидимой станции",
+    "description": "Один адрес на карте переписали несколько раз. Из писем жителей видно, как таблица переездов стала частью городской легенды.",
+    "genres": [
+      "novels"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-098",
+    "image_url": null,
+    "how_to_play": "По ссылкам в письмах выбирайте места для посещения. Найденные на месте указатели открывают обходные маршруты и новые главы.",
+    "source_tags": [
+      "ветвления",
+      "указатели",
+      "городская история"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-098",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-099",
+    "title": "Ночной швартов",
+    "description": "В порту Семи Фонарей катер разворачивает течением вдоль сходней. Швартовочное место одно, а маркер входа заметен только с воды.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-099",
+    "image_url": null,
+    "how_to_play": "Дозируйте тягу винта и управляйте рулём на подходе. Малые исправления курса нужны постоянно, пока катер не остановится у нужного борта.",
+    "source_tags": [
+      "ручная тяга",
+      "течение",
+      "порт"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-099",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-100",
+    "title": "Двойной шаг на борту",
+    "description": "Один спортсмен отбивает рисунок носком, второй ведёт движение рук. На повороте два цикла встречаются на общей доле.",
+    "genres": [
+      "sports"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-100",
+    "image_url": null,
+    "how_to_play": "Сигнализируйте партнёру смену фазы и повторяйте свою часть в общем ритме. Серия засчитывается только двоим вместе.",
+    "source_tags": [
+      "общий такт",
+      "разные роли",
+      "разминка"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-100",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-101",
+    "title": "Стук по водостоку",
+    "description": "Капли отбивают короткие рисунки по трём желобам. Каждая серия начинается с нескольких одинаковых долей.",
+    "genres": [
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-101",
+    "image_url": null,
+    "how_to_play": "После вступления нажимайте клавиши в те же доли и повторяйте рисунок. Счёт растёт за серии точных нажатий.",
+    "source_tags": [
+      "такт",
+      "комбинации",
+      "дождь"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-101",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-102",
+    "title": "Лоджия с метрономом",
+    "description": "На застеклённой лоджии сушат листья для старого городского гербария. На открытых страницах начинают мигать силуэты разных листьев.",
+    "genres": [
+      "educational"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-102",
+    "image_url": null,
+    "how_to_play": "Нажимайте на силуэт строго в повторяющемся ритме. После короткого раунда обновляется счёт серии, следующая страница начинается заново.",
+    "source_tags": [
+      "растения",
+      "пульсация",
+      "короткий раунд"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-102",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-103",
+    "title": "Между косыми крышами",
+    "description": "Воздушный мешок несёт курьера над скатами деревни. Коридоры между крышами становятся уже по мере набора высоты.",
+    "genres": [
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-103",
+    "image_url": null,
+    "how_to_play": "Меняйте угол и тягу в полёте. Из-за инерции разворачивайтесь заранее и компенсируйте порыв небольшими движениями.",
+    "source_tags": [
+      "порывы",
+      "полёт",
+      "равновесие"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-103",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-104",
+    "title": "Опись на глиняном столе",
+    "description": "У хранителя карточки артефактов, у помощника рубрикатор. Общий архив постепенно дополняется сериями фигурок из новых коробок.",
+    "genres": [
+      "casual"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-104",
+    "image_url": null,
+    "how_to_play": "Обменивайтесь сведениями и выбирайте, чем заменить повторы. Завершённые серии и общие пробелы остаются в коллекции к следующему запуску.",
+    "source_tags": [
+      "два участника",
+      "архив",
+      "коллекция"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-104",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-105",
+    "title": "Голоса с колоннады",
+    "description": "Летом в усадьбе открывают редко посещаемые дворы. Дневник садовника описывает участки без прямых указателей.",
+    "genres": [
+      "novels"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-105",
+    "image_url": null,
+    "how_to_play": "Сверяйте короткие записи с картой и выбирайте дворы для осмотра. Подсказка из одного двора меняет список соседних проходов.",
+    "source_tags": [
+      "браузерная история",
+      "переходы",
+      "память места"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-105",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-106",
+    "title": "Заводные матрицы штампов",
+    "description": "Печатник хранит образцы сельских штемпелей, но многие секторы матриц утеряны. Их можно изготовить по старым чертежам.",
+    "genres": [
+      "casual"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-106",
+    "image_url": null,
+    "how_to_play": "Выберите профиль сектора и толщину прокладки, соберите рабочую матрицу и сделайте пробный оттиск. Исправные оттиски добавляйте в сохраняемые серии.",
+    "source_tags": [
+      "оттиски",
+      "пресс",
+      "коллекция"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-106",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-107",
+    "title": "Два объектива в инсектарии",
+    "description": "Один участник выбирает освещение в витрине, второй видит резкость снимка. Только совместные фотографии попадают на страницы видов.",
+    "genres": [
+      "educational"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-107",
+    "image_url": null,
+    "how_to_play": "Согласуйте ракурс и выдержку, снимайте недостающие виды и отмечайте общие завершённые серии. Страницы можно продолжить в другой день.",
+    "source_tags": [
+      "общий альбом",
+      "насекомые",
+      "разные роли"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-107",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-108",
+    "title": "Карта двух фонарей",
+    "description": "Один игрок видит в своём журнале трещины на северном склоне, второй знает отметки у воды. У входа в ущелье планы накладываются лишь частично.",
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-108",
+    "image_url": null,
+    "how_to_play": "Поделитесь отметками, выберите общий путь и откройте боковые пещеры. Каждый исследует свой уступ, пока оба не встретятся у нового прохода.",
+    "source_tags": [
+      "раздельные карты",
+      "совместная разведка",
+      "пещеры"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-108",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-109",
+    "title": "Станки белой верфи",
+    "description": "Верфь одновременно строит шлюпку и чинит разгрузчик. На обоих нужны заклёпки из одного ограниченного запаса.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-109",
+    "image_url": null,
+    "how_to_play": "Распределите сплав между ремонтами и изготовьте нужные узлы по чертежам. Испытайте крепление под нагрузкой до сдачи каждой работы.",
+    "source_tags": [
+      "производство",
+      "сплавы",
+      "смета"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-109",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-110",
+    "title": "Пятый мост для кооператива",
+    "description": "У группы общий фонд ремонта и два независимых плана работ. Инженер ведёт расчёт сроков, снабженец видит остаток материалов.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-110",
+    "image_url": null,
+    "how_to_play": "Согласуйте порядок проектов и распределите ограниченное финансирование по работам. Победа общая при открытии обеих переправ.",
+    "source_tags": [
+      "бюджет",
+      "общая стройка",
+      "распределённые роли"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-110",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-111",
+    "title": "Печь после последнего поезда",
+    "description": "У завода один ночной подвоз муки. Утром первыми приходят покупатели с разных рынков, а объём электричества ограничен сменой.",
+    "genres": [
+      "economic"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-111",
+    "image_url": null,
+    "how_to_play": "Распределите муку и остаток энергии между линиями. Решите, чем пожертвовать при задержке вагона, и сравните доход двух рынков.",
+    "source_tags": [
+      "смета",
+      "энергия",
+      "пекарня"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-111",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-112",
+    "title": "Лоджия с гербарием",
+    "description": "На застеклённой лоджии сушат листья для старого городского гербария. Между страницами остаются пустые места для местных видов.",
+    "genres": [
+      "casual"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-112",
+    "image_url": null,
+    "how_to_play": "Свободно перебирайте высушенные образцы, меняйте повторы и закрывайте серии по месту сбора. Прогресс сохраняется, к странице можно вернуться позже.",
+    "source_tags": [
+      "растения",
+      "образцы",
+      "страницы"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-112",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-113",
+    "title": "Связь с нижней галереей",
+    "description": "Один связист видит сообщения с датчиков, второй работает у распределительного щита. У каждого на панели только часть плана.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-113",
+    "image_url": null,
+    "how_to_play": "Сначала отметьте сработавшие датчики, затем сообщите напарнику найденную цепь. Он переставляет контакты, и раунд заканчивается только после подтверждения с обеих сторон.",
+    "source_tags": [
+      "два игрока",
+      "передача сигналов",
+      "шахта"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-113",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-114",
+    "title": "Полки с гнездовыми записями",
+    "description": "По архиву птицевода видно, что несколько яиц перепутали при хранении. В записях соседство гнёзд и даты находок, а в витрине остались незаполненные серии.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-114",
+    "image_url": null,
+    "how_to_play": "Исключите несовместимые пары яйца и гнезда по записям. После проверки переносите подтверждённые образцы в постоянные серии коллекции.",
+    "source_tags": [
+      "таблица признаков",
+      "серии",
+      "птицы"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-114",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-115",
+    "title": "Соль в тактовом тоннеле",
+    "description": "Шлюзовой круг сужается при каждом четвёртом сигнале. Аппарат продолжает смещаться в сторону, если отпустить рычаг.",
+    "genres": [
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-115",
+    "image_url": null,
+    "how_to_play": "Плавно удерживайте курс и чередуйте импульсы на повторяющихся долях схемы. Баллы начисляются за цепочки проходов в такт.",
+    "source_tags": [
+      "руление",
+      "пульсация",
+      "ускорение"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-115",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-116",
+    "title": "Щель в выставочном навесе",
+    "description": "На конкурсе каждый собирает собственный навес из каталогов деталей. Решения сравнивают по площади тени и прочности, обмениваться элементами можно только до начала.",
+    "genres": [
+      "tabletop"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-116",
+    "image_url": null,
+    "how_to_play": "Выберите распорки и углы, соберите образец и проверьте его на опрокидывание. Итог подсчитывается отдельно для каждой постройки.",
+    "source_tags": [
+      "сборка",
+      "углы",
+      "соревновательный зачёт"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-116",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-117",
+    "title": "Термоклапан для нижнего бассейна",
+    "description": "На глубокой ферме по двум рукавам расходится нагретая вода. В одной ветке расход нормальный, а холодная вода уходит в соседний барабан.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-117",
+    "image_url": null,
+    "how_to_play": "Скомпонуйте корпус из втулок и ходового затвора, пустите воду по обоим рукавам. Пересоберите узел, если температура выходит за допуск.",
+    "source_tags": [
+      "трубопровод",
+      "втулки",
+      "температура"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-117",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-118",
+    "title": "Счётная палата тумана",
+    "description": "На выставке теряются подписи к архивным карточкам. Чтобы восстановить одну страницу, нужно установить порядок разрозненных копий.",
+    "genres": [
+      "cards"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-118",
+    "image_url": null,
+    "how_to_play": "Проверяйте соседство и номер пакета на каждой карточке. Отклоняйте раскладки, где хотя бы один номер выдачи совпал с неверным днём.",
+    "source_tags": [
+      "настольные заметки",
+      "порядок",
+      "карточки"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-118",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-119",
+    "title": "Зал потерянных открыток",
+    "description": "Городской выставочный зал соединён коридорами с бывшим посольством. В его комнатах сохранились открытки известных и неизвестных отправлений.",
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-119",
+    "image_url": null,
+    "how_to_play": "Подбирайте маршрут через подсобные двери, ищите открывшиеся комнаты и добавляйте новые выпуски в постоянный альбом по годам.",
+    "source_tags": [
+      "выставка",
+      "потайные двери",
+      "открытки"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-119",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  },
+  {
+    "game_id": "ext-120",
+    "title": "Мостовой гербарий",
+    "description": "Под старыми мостами растут мхи, которых нет на открытых камнях. Фотокарточки видов можно объединять в страницы альбома.",
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/extended/ext-120",
+    "image_url": null,
+    "how_to_play": "По отметкам уровня воды выбирайте проход и фотографируйте растения на боковых тропках. Вернитесь в архив, чтобы заменить повторы и закрыть серию.",
+    "source_tags": [
+      "образцы",
+      "мосты",
+      "коллекция"
+    ],
+    "source_url": "https://catalog.example.invalid/extended/ext-120",
+    "collected_at": "2026-12-12",
+    "synthetic": true
+  }
+]
