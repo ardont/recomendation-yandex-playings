@@ -1,5 +1,5 @@
 import sqlite3
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from fastapi.testclient import TestClient
@@ -213,7 +213,9 @@ def test_focus_exhaustion_and_old_database(client, database_path):
         assert len(restarted.get(path + "/events").json()) == len(played)
 
 
-def test_study_assignment_and_rotation_are_stable(client):
+def test_study_assignment_and_rotation_are_stable(client, monkeypatch):
+    ids = iter(UUID(int=value) for value in range(1, 13))
+    monkeypatch.setattr("src.api.storage.uuid4", lambda: next(ids))
     variants = set()
     for _ in range(12):
         path = create(client, ["race"])
@@ -267,3 +269,23 @@ def test_additive_schema_preserves_old_profile(client, database_path):
         current = session(upgraded, path)
         report = fetch(upgraded, path, "/carousel-research", current)
         assert report["profile"]["likes"] == [game["game_id"]]
+
+
+def test_release_calls_agent_b_and_recomputes_actual_agent_a_membership(client, app):
+    from src.recommender.carousels import CarouselRanker
+
+    assert isinstance(app.state.shelves.ranker.ranker, CarouselRanker)
+    path = create(client, ["race"])
+    current = session(client, path)
+    result = fetch(client, path, "/carousels", current)
+    assert result["algorithm_version"] == "carousel-ranker-v1"
+    assert result["surprise"]
+    report = client.get("/api/research/enrichment-demo").json()
+    assert report["synthetic"]
+    description, final = report["snapshots"]
+    assert description["games"][0]["game_id"] == final["games"][0]["game_id"] == "enrich-beacon-archive"
+    previous_feeds = {row["feed_id"] for row in description["games"][0]["memberships"]}
+    current_feeds = {row["feed_id"] for row in final["games"][0]["memberships"]}
+    assert "today" not in previous_feeds and "today" in current_feeds
+    today = next(row for row in final["games"][0]["memberships"] if row["feed_id"] == "today")
+    assert today["score"] == pytest.approx(sum(part["value"] for part in today["contributions"]))

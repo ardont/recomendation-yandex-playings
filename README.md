@@ -15,8 +15,8 @@
 
 ```bash
 docker build --platform linux/amd64 -t reco-stage6:cpu .
-docker run --rm --network none reco-stage6:cpu python -m scripts.smoke_cpu
-docker run --rm -p 127.0.0.1:8000:8000 -v reco-stage6-state:/state reco-stage6:cpu
+docker run --rm --platform linux/amd64 --network none reco-stage6:cpu python -m scripts.smoke_cpu
+docker run --rm --platform linux/amd64 -p 127.0.0.1:8000:8000 -v reco-stage6-state:/state reco-stage6:cpu
 ```
 
 ### Запуск из Python
@@ -60,7 +60,7 @@ python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 В Docker передайте каталог через том только для чтения и используйте отдельное хранилище профилей.
 
 ```bash
-docker run --rm -p 127.0.0.1:8000:8000 \
+docker run --rm --platform linux/amd64 -p 127.0.0.1:8000:8000 \
   -v reco-approved-state:/state \
   --mount "type=bind,src=$PWD/data/raw/imported,dst=/feed,readonly" \
   -e RECO_CATALOG_PATH=/feed/catalog.json \
@@ -104,7 +104,9 @@ docker run --rm -p 127.0.0.1:8000:8000 \
 
 Выберите жанры или пропустите настройку. Витрина ранжирует игры независимо для каждой темы и переупорядочивает сами ленты. Карточка объясняет выбор, выдерживает перезагрузку и поддерживает пропуск, сохранение, запуск и отмену оценки. Настроение, цель и новый жанр открывают временную сессию. Из неё можно вернуться к долгосрочной подборке.
 
-[Продукт и архитектура](docs/19_carousel_product.md) · [События, A/B и добровольцы](docs/20_carousel_analytics.md) · [Защита на 4–5 минут](docs/21_stage6_demo.md)
+[Продукт и архитектура](docs/19_carousel_product.md) · [События, A/B и добровольцы](docs/20_carousel_analytics.md) · [Защита на 4–5 минут](docs/21_stage6_demo.md) · [Отчёт интеграции](docs/22_stage6_integration_report.md)
+
+Исследовательская оценка Stage 6 воспроизводится командой `bash scripts/run_carousel_experiments.sh` после установки зависимостей эксперимента. Таблицы содержат восемь синтетических профилей и 64 holdout-игры из ранее использованного набора. Продукт запускается с базовой стратегией релевантности. [Протокол и зависимости](docs/18_carousel_experiments.md)
 
 ### Исследование ML
 

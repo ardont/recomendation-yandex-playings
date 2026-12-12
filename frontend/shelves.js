@@ -197,7 +197,10 @@ function feed(row, layout) {
   heading.append(title, actions);
   const why = el("details", "", "why");
   const reasons = el("ul");
-  for (const reason of row.reasons) reasons.append(el("li", reason));
+  const positive = (row.diagnostics?.contributions ?? [])
+    .filter((part) => part.value > 0).sort((a, b) => b.value - a.value);
+  const labels = positive.length ? positive.slice(0, 3).map((part) => part.label) : row.reasons;
+  for (const reason of labels) reasons.append(el("li", reason));
   why.append(el("summary", "Почему эта лента?"), reasons);
   for (const item of row.items) track.append(tile(item, row, layout));
   section.append(heading, why, track);

@@ -262,7 +262,7 @@ class ShelfRanker:
 
     def inputs(self, context):
         values = context.model_dump(exclude_none=True)
-        if context.theme and hasattr(self.ranker, "rank_feed"):
+        if context.theme in self.modes.catalog.genres and hasattr(self.ranker, "rank_feed"):
             theme = values.pop("theme")
             return self.genre_ranker(theme, bool(values)), values
         return self.ranker, values

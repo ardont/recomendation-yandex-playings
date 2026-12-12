@@ -48,7 +48,9 @@ class EnrichmentDemo:
         catalog = Catalog.from_rows(base + extra.rows)
         ranker = ShelfRanker(ModeRecommender(catalog, artifacts), evidence)
         cold = {"genres": [], "likes": [], "dislikes": []}
-        rows = ranker.rank(cold, cold, set(), Context(), limit_rows=8, limit_items=max(7, len(catalog.games)))
+        # Both published snapshots face the same request for the newly evidenced aspect.
+        context = Context(theme="aspect:skills.logic")
+        rows = ranker.rank(cold, cold, set(), context, limit_rows=8, limit_items=max(7, len(catalog.games)))
         output = []
         for game_id, game in extra.games.items():
             memberships = []
