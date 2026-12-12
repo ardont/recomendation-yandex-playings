@@ -1,128 +1,197 @@
-"""CPU recommender implementing the shared v0 rank contract."""
+"""Adaptive, offline ranking through the product's v0 contract."""
 
-import re
+import json
 from collections.abc import Iterable, Mapping, Sequence
+from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
-from scipy.sparse import csr_matrix
-from sklearn.feature_extraction import DictVectorizer
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.preprocessing import normalize
+
+from .features import BLOCK_LABELS, build_blocks
+from .modes import MODE_FIELDS, TOPICS, matching_topics
 
 
-DISLIKE_WEIGHT = 0.75
-GENRE_PRIOR_WEIGHT = 1.0
-BLOCK_WEIGHTS = (0.65, 0.35, 0.20)
+@lru_cache(maxsize=1)
+def _default_config():
+    return json.loads(Path(__file__).with_name("models.json").read_text(encoding="utf-8"))
 
 
-def _feature_matrix(rows: list[dict], vectorizer: DictVectorizer) -> csr_matrix:
-    matrix = vectorizer.fit_transform(rows or [{}])[:len(rows)]
-    matrix.eliminate_zeros()
-    return normalize(matrix) if all(matrix.shape) else matrix
-
-
-def _similarities(matrix, likes, dislikes, prior=None):
-    profile = np.zeros(matrix.shape[1], dtype=np.float64)
-    if likes:
-        profile += np.asarray(matrix[likes].mean(axis=0)).ravel()
-    if dislikes:
-        profile -= DISLIKE_WEIGHT * np.asarray(matrix[dislikes].mean(axis=0)).ravel()
-    if prior is not None:
-        profile += GENRE_PRIOR_WEIGHT * prior
-
-    norm = np.linalg.norm(profile)
-    if norm <= 1e-12:
-        return np.zeros(matrix.shape[0])
-    return matrix @ (profile / norm)
+def _unit(vector):
+    norm = np.linalg.norm(vector)
+    return vector / norm if norm > 1e-12 else np.zeros_like(vector)
 
 
 class RecommendationEngine:
-    """Rank catalog IDs using text and genre feedback, with optional taxonomy scores."""
-
     def __init__(
         self,
         catalog: Sequence[Mapping],
         features: Iterable[Mapping] | None = None,
+        *,
+        source_tags: Mapping[str, str] | None = None,
+        model: str | None = None,
+        config: Mapping | None = None,
     ):
         self.game_ids = [game["game_id"] for game in catalog]
         self.positions = {game_id: index for index, game_id in enumerate(self.game_ids)}
         if len(self.positions) != len(self.game_ids):
             raise ValueError("Повторяющийся game_id в каталоге")
-
-        texts = [
-            " ".join(game.get(field) or "" for field in ("title", "description", "how_to_play"))
-            for game in catalog
-        ]
-        vectorizer = TfidfVectorizer(ngram_range=(1, 2), token_pattern=r"(?u)\b\w+\b")
-        self.text = (
-            vectorizer.fit_transform(texts)
-            if any(re.search(r"\w", value) for value in texts)
-            else csr_matrix((len(texts), 0))
-        )
-        self.genre_vectorizer = DictVectorizer()
-        self.genres = _feature_matrix(
-            [{genre: 1.0 for genre in (game.get("genres") or ())} for game in catalog],
-            self.genre_vectorizer,
-        )
-
-        tag_scores = {}
-        for row in features or ():
-            game_id = row["game_id"]
+        self.genres = [set(game.get("genres") or ()) for game in catalog]
+        self.catalog_genres = set().union(*self.genres)
+        by_id = {}
+        for feature in features or ():
+            game_id = feature["game_id"]
             if game_id not in self.positions:
                 continue
-            if game_id in tag_scores:
+            if game_id in by_id:
                 raise ValueError(f"Повторяющийся game_id в признаках: {game_id}")
-            tag_scores[game_id] = {
-                tag_id: float(score)
-                for tag_id, score in row.get("scores", {}).items()
-                if isinstance(score, (float, int)) and not isinstance(score, bool)
-                and np.isfinite(score)
-            }
-        self.tags = _feature_matrix(
-            [tag_scores.get(game_id, {}) for game_id in self.game_ids], DictVectorizer()
-        )
-        self.tag_coverage = self.tags.getnnz(axis=1) > 0
+            by_id[game_id] = feature
+        rows = [by_id.get(game_id, {}) for game_id in self.game_ids]
+        self.blocks, resolved, taxonomy = build_blocks(catalog, rows, source_tags)
+        self.topics = matching_topics(resolved, taxonomy)
+        self.config = config if config is not None else _default_config()
+        self.model = model
+        if model is not None and model not in self.config["models"]:
+            raise ValueError(f"Неизвестная модель: {model}")
+        if self.blocks["semantic"].known.any() or any("source_tag_titles" in row for row in rows):
+            self.general = dict(self.config["general"])
+            if not self.blocks["semantic"].known.any():
+                self.general["tfidf"] += self.general.pop("semantic")
+        else:
+            self.general = {**self.config["models"]["M2"], "legacy_taxonomy": 0.20}
 
-    def rank(self, profile, excluded_ids, limit=5):
+    def _positions(self, ids):
+        return {self.positions[item] for item in ids if item in self.positions}
+
+    def _reactions(self, profile):
+        dislikes = self._positions(profile.get("dislikes", ()))
+        likes = self._positions(profile.get("likes", ())) - dislikes
+        return sorted(likes), sorted(dislikes)
+
+    def _signal(self, block, reactions, prior=None, legacy=False):
+        likes, dislikes = ([i for i in positions if block.known[i]] for positions in reactions)
+        count = len(likes) + len(dislikes)
+        vector = np.zeros(block.matrix.shape[1])
+        if likes:
+            vector += np.asarray(block.matrix[likes].mean(axis=0)).ravel()
+        if dislikes:
+            vector -= self.config["dislike_weight"] * np.asarray(block.matrix[dislikes].mean(axis=0)).ravel()
+        confidence = 1.0 if legacy else count / (count + self.config["reaction_shrinkage"])
+        if prior is None or not prior.any():
+            return confidence * _unit(vector)
+        return _unit(confidence * vector + self.config["genre_prior_weight"] * prior)
+
+    def _unfamiliar(self, preferred, shown):
+        familiar = set(preferred)
+        for index in shown:
+            familiar.update(self.genres[index])
+        return self.catalog_genres - familiar
+
+    def mode_options(self, preferred_genres, shown, selection=None):
+        new_genres = self._unfamiliar(preferred_genres, self._positions(shown))
+        if selection is not None and selection.kind == "explore":
+            active = selection.filters.get("genre")
+            if active in self.catalog_genres and active not in preferred_genres:
+                new_genres.add(active)
+        return {
+            **{field: [{"value": key, "label": topic.title} for key, topic in topics.items()
+                       if self.topics[field][key]] for field, topics in TOPICS.items()},
+            "genre": [{"value": genre, "label": genre} for genre in sorted(new_genres)],
+        }
+
+    def rank_mode(self, selection, profile, session, excluded_ids, limit=5):
+        """Adapter for the product's ModeSelection and session feedback."""
+        return self.rank(profile, excluded_ids, limit, mode=selection.kind,
+                         filters=selection.filters, session=session)
+
+    def rank(self, profile, excluded_ids, limit=5, *, mode="general", filters=None, session=None):
+        return self._rank(profile, excluded_ids, limit, mode, filters or {}, session, False)
+
+    def rank_details(self, profile, excluded_ids, limit=5, *, mode="general", filters=None, session=None):
+        """The v0 result plus numeric contributions that sum to the final score."""
+        return self._rank(profile, excluded_ids, limit, mode, filters or {}, session, True)
+
+    def _query(self, mode, filters, preferred, excluded):
+        if mode == "explore":
+            target = filters.get("genre")
+            if target:
+                new = {target} if target in self.catalog_genres and target not in preferred else set()
+            else:
+                new = self._unfamiliar(preferred, excluded)
+            matches = {i for i, genres in enumerate(self.genres) if genres & new}
+            return {"genre": ("Новый жанр", matches)}
+        return {
+            field: (TOPICS[field][value].title, self.topics[field][value])
+            for field, value in filters.items()
+        }
+
+    def _rank(self, profile, excluded_ids, limit, mode, filters, session, details):
+        if mode not in MODE_FIELDS or set(filters) - set(MODE_FIELDS[mode]):
+            raise ValueError(f"Неверный режим или фильтр: {mode}")
+        for field, value in filters.items():
+            if field != "genre" and value not in TOPICS[field]:
+                raise ValueError(f"Неизвестное значение фильтра {field}: {value}")
         if limit <= 0 or not self.game_ids:
             return []
 
-        def positions(key):
-            return sorted({self.positions[item] for item in profile.get(key, ())
-                           if item in self.positions})
+        preferred = set(profile.get("genres", ()))
+        reactions = self._reactions(profile)
+        session_reactions = self._reactions(session or {})
+        excluded = self._positions(excluded_ids)
+        excluded.update(i for positions in (*reactions, *session_reactions) for i in positions)
+        candidates = set(range(len(self.game_ids))) - excluded
+        query = self._query(mode, filters, preferred, excluded)
+        if query:
+            candidates.intersection_update(set().union(*(matches for _, matches in query.values())))
+        if not candidates:
+            return []
 
-        likes = positions("likes")
-        dislikes = positions("dislikes")
-        preferred_genres = self.genre_vectorizer.transform(
-            [{genre: 1.0 for genre in profile.get("genres", ())}]
-        ).toarray().ravel()
-        norm = np.linalg.norm(preferred_genres)
-        if norm:
-            preferred_genres /= norm
+        if mode == "general":
+            weights = self.general if self.model is None else self.config["models"][self.model]
+        else:
+            weights = self.config["modes"][mode]
+        prior = _unit(np.asarray([name in preferred for name in self.blocks["genres"].names], dtype=float))
+        totals = np.zeros(len(self.game_ids))
+        components = []
+        for name, weight in weights.items():
+            block = self.blocks[name]
+            if weight == 0 or not block.known.any():
+                continue
+            signal = self._signal(
+                block, reactions, prior if name == "genres" else None, legacy=name == "legacy_taxonomy"
+            )
+            signals = [(name, BLOCK_LABELS[name], weight * signal)]
+            if mode != "general" and any(session_reactions):
+                local = self._signal(block, session_reactions)
+                signals.append((f"session.{name}", f"{BLOCK_LABELS[name]} в сессии",
+                                (weight * self.config["session_weight"]) * local))
+            for key, label, vector in signals:
+                if vector.any():
+                    values = block.matrix @ vector
+                    totals += values
+                    components.append((key, label, values, block, vector))
+        for field, (label, matches) in query.items():
+            values = np.zeros(len(self.game_ids))
+            values[sorted(matches)] = self.config["query_weight"]
+            totals += values
+            components.append((f"filter.{field}", label, values, None, None))
 
-        contributions = np.column_stack((
-            _similarities(self.text, likes, dislikes),
-            _similarities(self.genres, likes, dislikes, preferred_genres),
-            _similarities(
-                self.tags,
-                [index for index in likes if self.tag_coverage[index]],
-                [index for index in dislikes if self.tag_coverage[index]],
-            ),
-        )) * BLOCK_WEIGHTS
-        totals = contributions.sum(axis=1)
-        excluded = set(excluded_ids)
-        candidates = [index for index, game_id in enumerate(self.game_ids) if game_id not in excluded]
-        candidates.sort(key=totals.__getitem__, reverse=True)
-        labels = ("Текст (TF-IDF)", "Жанры", "Таксономия")
-        return [
-            {
-                "game_id": self.game_ids[index],
-                "score": float(totals[index]),
-                "reasons": [
-                    f"{label} {value:+.3f}"
-                    for label, value in zip(labels, contributions[index], strict=True)
-                    if abs(value) > 1e-10
-                ] or ["Фиксированный порядок при равном счёте"],
-            }
-            for index in candidates[:limit]
-        ]
+        ranked = sorted(candidates, key=lambda i: (-totals[i], i))[:limit]
+        return [self._result(i, totals[i], components, details) for i in ranked]
+
+    def _result(self, index, score, components, details):
+        reasons = []
+        contributions = []
+        for key, label, values, block, vector in components:
+            value = float(values[index])
+            if value == 0:
+                continue
+            evidence = block.evidence(index, vector) if block is not None and key != "legacy_taxonomy" else None
+            display = f"{label} («{evidence['title']}»)" if evidence else label
+            reasons.append(f"{display} {value:+.3f}")
+            if details:
+                contributions.append({"block": key, "label": label, "value": value, "feature": evidence})
+        result = {"game_id": self.game_ids[index], "score": float(score),
+                  "reasons": reasons or ["Фиксированный порядок при равном счёте"]}
+        if details:
+            result["contributions"] = contributions
+        return result
