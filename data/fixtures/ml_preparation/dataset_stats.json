@@ -1,0 +1,875 @@
+{
+  "source": {
+    "kind": "synthetic",
+    "source_url": "https://catalog.example.invalid/",
+    "collected_at": "2026-12-12T00:00:00Z"
+  },
+  "input_sha256": {
+    "catalog.json": "024147fcc4c1b5eefe4be2be59220397cf92689a4968c18d8dd9dbb238e4f0ee",
+    "memberships.csv": "26189eb7ef34fb249dfbfc327aa85e5f50f1310969353af6bb3444742b0a392a",
+    "matrix.csv": "283ddd1455afd7dbab2b666b4a74fd521591c98f004666112d8630ed0afe3ba2",
+    "source_tags.json": "69090808246aad1566f46fc1d6e2acdd86dd3b61c4220aace0a6c75d96d9fa43"
+  },
+  "games": {
+    "total": 32,
+    "synthetic": 32,
+    "non_synthetic": 0
+  },
+  "genre_distribution": [
+    {
+      "genre_id": "puzzles",
+      "games": 6
+    },
+    {
+      "genre_id": "simulator",
+      "games": 5
+    },
+    {
+      "genre_id": "strategy",
+      "games": 5
+    },
+    {
+      "genre_id": "adventure",
+      "games": 4
+    },
+    {
+      "genre_id": "arcade",
+      "games": 4
+    },
+    {
+      "genre_id": "casual",
+      "games": 4
+    },
+    {
+      "genre_id": "race",
+      "games": 4
+    },
+    {
+      "genre_id": "role",
+      "games": 4
+    }
+  ],
+  "tag_coverage": {
+    "dictionary_entries": 36,
+    "used_dictionary_ids": 36,
+    "unused_dictionary_ids": 0,
+    "unresolved_ids": [],
+    "games_with_unresolved_ids": 0
+  },
+  "tag_frequency": [
+    {
+      "tag_id": "логика",
+      "title": "логика",
+      "source_url": "https://catalog.example.invalid/tags/%D0%BB%D0%BE%D0%B3%D0%B8%D0%BA%D0%B0",
+      "games": 6
+    },
+    {
+      "tag_id": "короткие сессии",
+      "title": "короткие сессии",
+      "source_url": "https://catalog.example.invalid/tags/%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%B8%D0%B5%20%D1%81%D0%B5%D1%81%D1%81%D0%B8%D0%B8",
+      "games": 5
+    },
+    {
+      "tag_id": "планирование",
+      "title": "планирование",
+      "source_url": "https://catalog.example.invalid/tags/%D0%BF%D0%BB%D0%B0%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5",
+      "games": 5
+    },
+    {
+      "tag_id": "реакция",
+      "title": "реакция",
+      "source_url": "https://catalog.example.invalid/tags/%D1%80%D0%B5%D0%B0%D0%BA%D1%86%D0%B8%D1%8F",
+      "games": 5
+    },
+    {
+      "tag_id": "скорость",
+      "title": "скорость",
+      "source_url": "https://catalog.example.invalid/tags/%D1%81%D0%BA%D0%BE%D1%80%D0%BE%D1%81%D1%82%D1%8C",
+      "games": 5
+    },
+    {
+      "tag_id": "сюжет",
+      "title": "сюжет",
+      "source_url": "https://catalog.example.invalid/tags/%D1%81%D1%8E%D0%B6%D0%B5%D1%82",
+      "games": 5
+    },
+    {
+      "tag_id": "тайминг",
+      "title": "тайминг",
+      "source_url": "https://catalog.example.invalid/tags/%D1%82%D0%B0%D0%B9%D0%BC%D0%B8%D0%BD%D0%B3",
+      "games": 5
+    },
+    {
+      "tag_id": "исследование",
+      "title": "исследование",
+      "source_url": "https://catalog.example.invalid/tags/%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5",
+      "games": 4
+    },
+    {
+      "tag_id": "коллекционирование",
+      "title": "коллекционирование",
+      "source_url": "https://catalog.example.invalid/tags/%D0%BA%D0%BE%D0%BB%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5",
+      "games": 3
+    },
+    {
+      "tag_id": "космос",
+      "title": "космос",
+      "source_url": "https://catalog.example.invalid/tags/%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81",
+      "games": 3
+    },
+    {
+      "tag_id": "море",
+      "title": "море",
+      "source_url": "https://catalog.example.invalid/tags/%D0%BC%D0%BE%D1%80%D0%B5",
+      "games": 3
+    },
+    {
+      "tag_id": "прогресс",
+      "title": "прогресс",
+      "source_url": "https://catalog.example.invalid/tags/%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B5%D1%81%D1%81",
+      "games": 3
+    },
+    {
+      "tag_id": "ресурсы",
+      "title": "ресурсы",
+      "source_url": "https://catalog.example.invalid/tags/%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D1%8B",
+      "games": 3
+    },
+    {
+      "tag_id": "сад",
+      "title": "сад",
+      "source_url": "https://catalog.example.invalid/tags/%D1%81%D0%B0%D0%B4",
+      "games": 3
+    },
+    {
+      "tag_id": "сортировка",
+      "title": "сортировка",
+      "source_url": "https://catalog.example.invalid/tags/%D1%81%D0%BE%D1%80%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0",
+      "games": 3
+    },
+    {
+      "tag_id": "цвет",
+      "title": "цвет",
+      "source_url": "https://catalog.example.invalid/tags/%D1%86%D0%B2%D0%B5%D1%82",
+      "games": 3
+    },
+    {
+      "tag_id": "ветер",
+      "title": "ветер",
+      "source_url": "https://catalog.example.invalid/tags/%D0%B2%D0%B5%D1%82%D0%B5%D1%80",
+      "games": 2
+    },
+    {
+      "tag_id": "город",
+      "title": "город",
+      "source_url": "https://catalog.example.invalid/tags/%D0%B3%D0%BE%D1%80%D0%BE%D0%B4",
+      "games": 2
+    },
+    {
+      "tag_id": "инвентарь",
+      "title": "инвентарь",
+      "source_url": "https://catalog.example.invalid/tags/%D0%B8%D0%BD%D0%B2%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D1%8C",
+      "games": 2
+    },
+    {
+      "tag_id": "логистика",
+      "title": "логистика",
+      "source_url": "https://catalog.example.invalid/tags/%D0%BB%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0",
+      "games": 2
+    },
+    {
+      "tag_id": "механизмы",
+      "title": "механизмы",
+      "source_url": "https://catalog.example.invalid/tags/%D0%BC%D0%B5%D1%85%D0%B0%D0%BD%D0%B8%D0%B7%D0%BC%D1%8B",
+      "games": 2
+    },
+    {
+      "tag_id": "наблюдение",
+      "title": "наблюдение",
+      "source_url": "https://catalog.example.invalid/tags/%D0%BD%D0%B0%D0%B1%D0%BB%D1%8E%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5",
+      "games": 2
+    },
+    {
+      "tag_id": "настройка",
+      "title": "настройка",
+      "source_url": "https://catalog.example.invalid/tags/%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0",
+      "games": 2
+    },
+    {
+      "tag_id": "поиск",
+      "title": "поиск",
+      "source_url": "https://catalog.example.invalid/tags/%D0%BF%D0%BE%D0%B8%D1%81%D0%BA",
+      "games": 2
+    },
+    {
+      "tag_id": "пространство",
+      "title": "пространство",
+      "source_url": "https://catalog.example.invalid/tags/%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D1%81%D1%82%D0%B2%D0%BE",
+      "games": 2
+    },
+    {
+      "tag_id": "ремесло",
+      "title": "ремесло",
+      "source_url": "https://catalog.example.invalid/tags/%D1%80%D0%B5%D0%BC%D0%B5%D1%81%D0%BB%D0%BE",
+      "games": 2
+    },
+    {
+      "tag_id": "точность",
+      "title": "точность",
+      "source_url": "https://catalog.example.invalid/tags/%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D1%8C",
+      "games": 2
+    },
+    {
+      "tag_id": "физика",
+      "title": "физика",
+      "source_url": "https://catalog.example.invalid/tags/%D1%84%D0%B8%D0%B7%D0%B8%D0%BA%D0%B0",
+      "games": 2
+    },
+    {
+      "tag_id": "лес",
+      "title": "лес",
+      "source_url": "https://catalog.example.invalid/tags/%D0%BB%D0%B5%D1%81",
+      "games": 1
+    },
+    {
+      "tag_id": "память",
+      "title": "память",
+      "source_url": "https://catalog.example.invalid/tags/%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C",
+      "games": 1
+    },
+    {
+      "tag_id": "паттерны",
+      "title": "паттерны",
+      "source_url": "https://catalog.example.invalid/tags/%D0%BF%D0%B0%D1%82%D1%82%D0%B5%D1%80%D0%BD%D1%8B",
+      "games": 1
+    },
+    {
+      "tag_id": "строительство",
+      "title": "строительство",
+      "source_url": "https://catalog.example.invalid/tags/%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%BE",
+      "games": 1
+    },
+    {
+      "tag_id": "транспорт",
+      "title": "транспорт",
+      "source_url": "https://catalog.example.invalid/tags/%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82",
+      "games": 1
+    },
+    {
+      "tag_id": "управление",
+      "title": "управление",
+      "source_url": "https://catalog.example.invalid/tags/%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5",
+      "games": 1
+    },
+    {
+      "tag_id": "управление ресурсами",
+      "title": "управление ресурсами",
+      "source_url": "https://catalog.example.invalid/tags/%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%B0%D0%BC%D0%B8",
+      "games": 1
+    },
+    {
+      "tag_id": "экономика",
+      "title": "экономика",
+      "source_url": "https://catalog.example.invalid/tags/%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D0%B0",
+      "games": 1
+    }
+  ],
+  "tag_cooccurrence": [
+    {
+      "tag_ids": [
+        "реакция",
+        "скорость"
+      ],
+      "games": 3
+    },
+    {
+      "tag_ids": [
+        "город",
+        "тайминг"
+      ],
+      "games": 2
+    },
+    {
+      "tag_ids": [
+        "инвентарь",
+        "исследование"
+      ],
+      "games": 2
+    },
+    {
+      "tag_ids": [
+        "исследование",
+        "сюжет"
+      ],
+      "games": 2
+    },
+    {
+      "tag_ids": [
+        "коллекционирование",
+        "короткие сессии"
+      ],
+      "games": 2
+    },
+    {
+      "tag_ids": [
+        "коллекционирование",
+        "сад"
+      ],
+      "games": 2
+    },
+    {
+      "tag_ids": [
+        "короткие сессии",
+        "реакция"
+      ],
+      "games": 2
+    },
+    {
+      "tag_ids": [
+        "короткие сессии",
+        "тайминг"
+      ],
+      "games": 2
+    },
+    {
+      "tag_ids": [
+        "логика",
+        "пространство"
+      ],
+      "games": 2
+    },
+    {
+      "tag_ids": [
+        "логика",
+        "сортировка"
+      ],
+      "games": 2
+    },
+    {
+      "tag_ids": [
+        "логика",
+        "цвет"
+      ],
+      "games": 2
+    },
+    {
+      "tag_ids": [
+        "логистика",
+        "планирование"
+      ],
+      "games": 2
+    },
+    {
+      "tag_ids": [
+        "наблюдение",
+        "сад"
+      ],
+      "games": 2
+    },
+    {
+      "tag_ids": [
+        "планирование",
+        "ресурсы"
+      ],
+      "games": 2
+    },
+    {
+      "tag_ids": [
+        "поиск",
+        "сюжет"
+      ],
+      "games": 2
+    },
+    {
+      "tag_ids": [
+        "прогресс",
+        "ремесло"
+      ],
+      "games": 2
+    },
+    {
+      "tag_ids": [
+        "реакция",
+        "тайминг"
+      ],
+      "games": 2
+    },
+    {
+      "tag_ids": [
+        "скорость",
+        "тайминг"
+      ],
+      "games": 2
+    },
+    {
+      "tag_ids": [
+        "ветер",
+        "реакция"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "ветер",
+        "скорость"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "ветер",
+        "тайминг"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "ветер",
+        "управление"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "город",
+        "короткие сессии"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "город",
+        "транспорт"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "инвентарь",
+        "лес"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "инвентарь",
+        "сюжет"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "исследование",
+        "лес"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "исследование",
+        "море"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "исследование",
+        "планирование"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "исследование",
+        "прогресс"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "коллекционирование",
+        "наблюдение"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "коллекционирование",
+        "сортировка"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "короткие сессии",
+        "сад"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "короткие сессии",
+        "скорость"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "короткие сессии",
+        "сортировка"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "космос",
+        "логика"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "космос",
+        "логистика"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "космос",
+        "паттерны"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "космос",
+        "планирование"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "космос",
+        "точность"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "космос",
+        "физика"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "логика",
+        "механизмы"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "логика",
+        "море"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "логика",
+        "паттерны"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "логика",
+        "поиск"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "логика",
+        "сюжет"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "логистика",
+        "море"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "механизмы",
+        "настройка"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "механизмы",
+        "пространство"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "механизмы",
+        "точность"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "море",
+        "планирование"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "море",
+        "сортировка"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "море",
+        "сюжет"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "наблюдение",
+        "управление ресурсами"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "настройка",
+        "скорость"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "настройка",
+        "точность"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "настройка",
+        "физика"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "память",
+        "поиск"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "память",
+        "сюжет"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "планирование",
+        "прогресс"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "планирование",
+        "строительство"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "планирование",
+        "экономика"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "прогресс",
+        "ресурсы"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "прогресс",
+        "сюжет"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "пространство",
+        "цвет"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "реакция",
+        "управление"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "реакция",
+        "цвет"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "ремесло",
+        "ресурсы"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "ремесло",
+        "сюжет"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "ресурсы",
+        "строительство"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "ресурсы",
+        "экономика"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "сад",
+        "управление ресурсами"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "скорость",
+        "физика"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "скорость",
+        "цвет"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "сортировка",
+        "цвет"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "тайминг",
+        "транспорт"
+      ],
+      "games": 1
+    },
+    {
+      "tag_ids": [
+        "точность",
+        "физика"
+      ],
+      "games": 1
+    }
+  ],
+  "text_lengths": {
+    "description": {
+      "present": 32,
+      "characters": {
+        "min": 97,
+        "median": 109.5,
+        "mean": 111.12,
+        "max": 135
+      },
+      "words": {
+        "min": 12,
+        "median": 15.0,
+        "mean": 14.72,
+        "max": 17
+      }
+    },
+    "how_to_play": {
+      "present": 29,
+      "characters": {
+        "min": 50,
+        "median": 66,
+        "mean": 66.1,
+        "max": 80
+      },
+      "words": {
+        "min": 6,
+        "median": 9,
+        "mean": 8.72,
+        "max": 11
+      }
+    }
+  },
+  "missing": {
+    "description": 0,
+    "image_url": 32,
+    "how_to_play": 3,
+    "genres": 0,
+    "source_tags": 0,
+    "memberships": 1
+  },
+  "matrix": {
+    "genres": 8,
+    "categories": 4,
+    "cells": 32,
+    "confirmed_cells": 19,
+    "unobserved_cells": 13,
+    "top_20_verified": false,
+    "membership_rows": 45,
+    "confirmed_fraction": 0.59375
+  },
+  "duplicates": {
+    "input_game_rows_merged": 0,
+    "game_ids": {},
+    "dictionary_rows_merged": 0,
+    "scalar_conflicts": [],
+    "same_title_and_description": []
+  }
+}

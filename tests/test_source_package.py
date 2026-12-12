@@ -42,9 +42,9 @@ class SourcePackageTests(unittest.TestCase):
             **changes,
         })
 
-    def run_cli(self, package, output):
+    def run_cli(self, package, output, *flags):
         return subprocess.run(
-            [sys.executable, "-m", "src.ingestion", "--package", str(package), "--output-dir", str(output)],
+            [sys.executable, "-m", "src.ingestion", "--package", str(package), "--output-dir", str(output), *flags],
             cwd=ROOT,
             capture_output=True,
             text=True,
@@ -162,3 +162,66 @@ class SourcePackageTests(unittest.TestCase):
         package = self.write_package(source_tags=str(FIXTURES / "source_tag_references.json"))
         with self.assertRaisesRegex(CatalogError, "expected a JSON array of records"):
             import_source_package(package)
+
+    def test_prepare_ml_reproduces_fixture_reports_and_preserves_exports(self):
+        output = self.root / "output"
+        run = self.run_cli(DEV_PACKAGE, output, "--prepare-ml")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        for name in ("catalog.json", "memberships.csv", "matrix.csv"):
+            self.assertEqual((output / name).read_bytes(), (ROOT / "data/processed" / name).read_bytes())
+
+        for name in ("dataset_stats.json", "dataset_report.md"):
+            self.assertEqual(
+                (output / name).read_text(encoding="utf-8"),
+                (FIXTURES / "ml_preparation" / name).read_text(encoding="utf-8"),
+            )
+        quality = json.loads((output / "quality_report.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(quality["sha256"]), 7)
+        for name, digest in quality["sha256"].items():
+            self.assertEqual(sha256((output / name).read_bytes()).hexdigest(), digest)
+
+    def test_prepare_ml_maps_source_ids_to_labels_and_counts_per_game(self):
+        tags = self.write_json("tags.json", [
+            {"tag_id": tag_id, "title": title, "source_url": f"https://catalog.example.invalid/tag/{tag_id}"}
+            for tag_id, title in (("12", "Вращение плиток"), ("20", "Вращение плиток"), ("33", "Контуры"))
+        ])
+        package = self.write_package(source_tags=tags.name)
+        game = {**self.game, "source_tags": ["12", "12", "20", "999"]}
+        self.write_json("catalog.json", [game, game, {**game, "game_id": "dev-other", "source_tags": ["12"]}])
+        output = self.root / "output"
+        run = self.run_cli(package, output, "--prepare-ml")
+        self.assertEqual(run.returncode, 0, run.stderr)
+
+        canonical = json.loads((output / "catalog.json").read_text(encoding="utf-8"))
+        projected = json.loads((output / "catalog_ml.json").read_text(encoding="utf-8"))
+        self.assertEqual([game["game_id"] for game in projected], [game["game_id"] for game in canonical])
+        self.assertEqual(canonical[0]["source_tags"], ["12", "20", "999"])
+        self.assertEqual(projected[0]["source_tag_ids"], canonical[0]["source_tags"])
+        self.assertEqual(projected[0]["source_tags"], ["Вращение плиток"])
+        for field in ("description", "how_to_play", "genres", "source_url"):
+            self.assertEqual(projected[0][field], canonical[0][field])
+
+        stats = json.loads((output / "dataset_stats.json").read_text(encoding="utf-8"))
+        counts = {row["tag_id"]: row["games"] for row in stats["tag_frequency"]}
+        self.assertEqual(counts, {"12": 2, "20": 1, "999": 1, "33": 0})
+        self.assertEqual(stats["tag_coverage"]["unresolved_ids"], ["999"])
+        self.assertEqual(stats["tag_cooccurrence"], [
+            {"tag_ids": pair, "games": 1} for pair in (["12", "20"], ["12", "999"], ["20", "999"])
+        ])
+        original_id = game["game_id"]
+        self.assertEqual(stats["duplicates"]["game_ids"], {original_id: 1})
+        self.assertEqual(stats["duplicates"]["same_title_and_description"], [[original_id, "dev-other"]])
+
+    def test_prepare_ml_keeps_unused_entries_from_a_570_tag_dictionary(self):
+        tags = self.write_json("tags.json", [
+            {"tag_id": str(i), "title": f"Тестовый тег {i}", "source_url": f"https://catalog.example.invalid/tag/{i}"}
+            for i in range(570)
+        ])
+        self.game["source_tags"] = ["1"]
+        package = self.write_package(source_tags=tags.name)
+        output = self.root / "output"
+        run = self.run_cli(package, output, "--prepare-ml")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        stats = json.loads((output / "dataset_stats.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(stats["tag_frequency"]), 570)
+        self.assertEqual(sum(row["games"] == 0 for row in stats["tag_frequency"]), 569)
