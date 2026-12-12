@@ -19,6 +19,7 @@ const state = {
   game: undefined,
   saved: [],
   history: null,
+  mode: { kind: "general", filters: {} },
   busy: false,
   retry: null,
 };
@@ -29,6 +30,19 @@ const profileApi = () => "/profiles/" + encodeURIComponent(state.profileId);
 const genreOptions = byId("genre-options");
 const eventLabels = { impression: "Показ", launch: "Переход к игре" };
 const eventTime = new Intl.DateTimeFormat("ru", { dateStyle: "short", timeStyle: "short" });
+const modeDialog = byId("mode-dialog");
+const modeForm = byId("mode-form");
+const modeKind = byId("mode-kind");
+const modeFields = byId("mode-fields");
+const modeInputs = {
+  general: [],
+  mechanics: [["mechanics", "Механика"]],
+  skills: [["skills", "Навык"]],
+  spaces: [["spaces", "Пространство"]],
+  context: [["goal", "Цель"], ["mood", "Настроение"]],
+  explore: [["genre", "Новый жанр"]],
+};
+let modeOptions = {};
 
 function rememberProfile(profileId) {
   state.profileId = profileId;
@@ -134,6 +148,9 @@ function renderGame(game) {
   byId("game-description").textContent = game.description;
   byId("game-synthetic").hidden = !game.synthetic || state.catalog.synthetic;
   renderTags(byId("game-genres"), game.genres);
+  const sourceTags = game.source_tags.filter((tag) => tag.toLowerCase() !== "synthetic");
+  byId("game-source-tags").hidden = !sourceTags.length;
+  renderTags(byId("game-source-tags"), sourceTags);
   byId("game-cover").replaceChildren(gameCover(game));
   const instructions = byId("game-instructions");
   instructions.hidden = !game.how_to_play;
@@ -215,12 +232,29 @@ function render() {
   byId("game-card").hidden = !state.game;
   byId("exhausted").hidden = !state.started || state.game !== null;
   byId("profile-controls").hidden = !state.started;
+  byId("mode-controls").hidden = !state.started;
+  byId("active-mode").textContent = Array.from(modeKind.options).find(
+    (option) => option.value === state.mode.kind,
+  ).textContent;
+  const activeFilters = Object.entries(state.mode.filters).map(([field, value]) => (
+    field === "genre" ? genreLabel(value) : modeOptions[field]?.find((option) => option.value === value)?.label
+  )).filter(Boolean);
+  byId("active-mode-filters").textContent = activeFilters.join(" · ");
+  byId("active-mode-filters").hidden = !activeFilters.length;
+  const general = state.mode.kind === "general";
+  byId("exhausted-title").textContent = general ? "Каталог просмотрен" : "Больше игр в этом режиме";
+  byId("exhausted-description").textContent = general
+    ? "Откройте сохранённую игру или сбросьте профиль, чтобы начать заново."
+    : "Измените настройки режима или вернитесь к общим интересам.";
+  byId("leave-mode").hidden = general;
   byId("layout").classList.toggle("before-start", !state.started);
   if (state.game && state.game !== renderedGame) renderGame(state.game);
   renderedGame = state.game;
 
   genreOptions.disabled = state.busy;
-  for (const button of document.querySelectorAll(".game-actions button, .saved-item button, #reset-profile")) {
+  for (const button of document.querySelectorAll(
+    ".game-actions button, .saved-item button, #reset-profile, #choose-mode, #leave-mode",
+  )) {
     button.disabled = state.busy;
   }
   renderGenresButton();
@@ -270,6 +304,12 @@ async function loadSaved() {
   renderSaved();
 }
 
+async function loadMode() {
+  const mode = await request(profileApi() + "/mode");
+  state.mode = mode.selection;
+  modeOptions = mode.options;
+}
+
 async function hydrate() {
   state.catalog = await request("/catalog");
   let profile = null;
@@ -286,9 +326,12 @@ async function hydrate() {
   state.game = undefined;
   state.history = null;
   renderGenreOptions();
-  if (profile) await loadSaved();
-  else {
+  if (profile) {
+    await loadSaved();
+    await loadMode();
+  } else {
     state.saved = [];
+    state.mode = { kind: "general", filters: {} };
     renderSaved();
   }
   await loadCurrentView();
@@ -339,6 +382,78 @@ byId("genre-form").addEventListener("submit", (event) => {
   });
 });
 
+function selectedMode() {
+  const data = new FormData(modeForm);
+  const filters = {};
+  for (const [field] of modeInputs[modeKind.value]) {
+    const value = data.get(field);
+    if (value) filters[field] = value;
+  }
+  return { kind: modeKind.value, filters };
+}
+
+function renderModeButton() {
+  const { kind, filters } = selectedMode();
+  byId("apply-mode").disabled = kind !== "general" && !Object.keys(filters).length;
+}
+
+function renderModeFields() {
+  modeFields.replaceChildren();
+  const kind = modeKind.value;
+  const currentFilters = kind === state.mode.kind ? state.mode.filters : {};
+  for (const [field, label] of modeInputs[kind]) {
+    const select = document.createElement("select");
+    select.name = field;
+    select.id = "mode-filter-" + field;
+    select.add(new Option(kind === "context" ? "Не указано" : "Выберите вариант", ""));
+    for (const option of modeOptions[field]) {
+      select.add(new Option(field === "genre" ? genreLabel(option.value) : option.label, option.value));
+    }
+    select.disabled = !modeOptions[field].length;
+    select.value = currentFilters[field] ?? "";
+    if (select.selectedIndex === -1) select.selectedIndex = 0;
+    const caption = document.createElement("label");
+    caption.htmlFor = select.id;
+    caption.className = "mode-field";
+    caption.textContent = label;
+    modeFields.append(caption, select);
+  }
+  const unavailable = kind !== "general" && !modeInputs[kind].some(([field]) => modeOptions[field].length);
+  byId("mode-hint").textContent = unavailable
+    ? (kind === "explore" ? "Новых жанров пока нет." : "В каталоге пока нет меток для этого режима.")
+    : (kind === "context" ? "Достаточно указать цель или настроение." : "");
+  renderModeButton();
+}
+
+function applyMode(selection) {
+  perform(async () => {
+    await request(profileApi() + "/mode", "PUT", selection);
+    state.game = undefined;
+    await loadMode();
+    await loadCurrentView();
+    byId("notice").textContent = "Режим применён.";
+  });
+}
+
+byId("choose-mode").addEventListener("click", () => {
+  perform(async () => {
+    await loadMode();
+    modeKind.value = state.mode.kind;
+    renderModeFields();
+    modeDialog.showModal();
+  });
+});
+modeKind.addEventListener("change", renderModeFields);
+modeFields.addEventListener("change", renderModeButton);
+byId("cancel-mode").addEventListener("click", () => modeDialog.close());
+modeForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const selection = selectedMode();
+  modeDialog.close();
+  applyMode(selection);
+});
+byId("leave-mode").addEventListener("click", () => applyMode({ kind: "general", filters: {} }));
+
 byId("dislike").addEventListener("click", () => feedback("dislike"));
 byId("like").addEventListener("click", () => feedback("like"));
 byId("launch").addEventListener("click", () => launch(state.game));
@@ -360,6 +475,7 @@ resetDialog.addEventListener("close", () => {
     state.game = undefined;
     state.started = false;
     state.history = [];
+    state.mode = { kind: "general", filters: {} };
     renderGenreOptions();
     renderSaved();
     byId("notice").textContent = "Профиль сброшен.";

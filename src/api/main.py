@@ -11,6 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from .catalog import PROCESSED, ROOT, Catalog, Game, NonEmpty, default_catalog_path
+from .modes import ModeRecommender, ModeSelection, ModeState
 from .ranking import Ranker, build_ranker
 from .storage import Store
 
@@ -61,6 +62,7 @@ class Product:
     catalog: Catalog
     store: Store
     ranker: Ranker
+    modes: ModeRecommender
 
     def game(self, game_id: str) -> Game:
         game = self.catalog.games.get(game_id)
@@ -100,8 +102,20 @@ def set_genres(product: ProductContext, profile_id: str, selection: Genres) -> G
 
 @router.get("/profiles/{profile_id}/next")
 def get_next(product: ProductContext, profile_id: str) -> Game | None:
-    game_id = product.store.next_game(profile_id, product.catalog.games.keys(), product.ranker)
+    game_id = product.store.next_game(
+        profile_id, product.catalog.games.keys(), product.ranker, product.modes
+    )
     return product.catalog.games.get(game_id) if game_id is not None else None
+
+
+@router.get("/profiles/{profile_id}/mode")
+def get_mode(product: ProductContext, profile_id: str) -> ModeState:
+    return product.store.mode(profile_id, product.modes)
+
+
+@router.put("/profiles/{profile_id}/mode", status_code=204)
+def set_mode(product: ProductContext, profile_id: str, selection: ModeSelection) -> None:
+    product.store.set_mode(profile_id, selection, product.modes)
 
 
 @router.post("/profiles/{profile_id}/feedback", status_code=204)
@@ -151,7 +165,7 @@ def create_app(
         )
         ranker = build_ranker(os.environ.get("RECO_ENGINE", "stub"), catalog.rows, features_path)
         store = Store(database_path or Path(os.environ.get("RECO_DB_PATH") or DEFAULT_DB))
-        app.state.product = Product(catalog, store, ranker)
+        app.state.product = Product(catalog, store, ranker, ModeRecommender(catalog))
         yield
 
     app = FastAPI(title="Во что сыграть дальше?", lifespan=lifespan)

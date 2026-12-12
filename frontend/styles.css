@@ -15,7 +15,7 @@
 [hidden] { display: none !important; }
 body { margin: 0; min-height: 100vh; }
 a { color: inherit; }
-button, input { font: inherit; }
+button, input, select { font: inherit; }
 button:enabled, summary { cursor: pointer; }
 :focus-visible { outline: 2px solid #e8caff; outline-offset: 3px; }
 p { line-height: 1.55; }
@@ -141,6 +141,7 @@ h1, h2 { margin: 0; overflow-wrap: anywhere; }
   font-size: .86rem;
   overflow-wrap: anywhere;
 }
+.source-tags li { background: transparent; border: 1px solid var(--line); color: var(--subtle); }
 .record-label { color: #e5cbfc; font-size: .86rem; margin: 0 0 10px; }
 .game-actions {
   display: flex;
@@ -199,7 +200,10 @@ h1, h2 { margin: 0; overflow-wrap: anywhere; }
 #apply-genres { width: 100%; }
 .profile-controls { margin-top: 16px; border-top: 1px solid var(--line); }
 .profile-controls p { color: var(--subtle); font-size: .86rem; margin-bottom: 4px; }
-.profile-controls .button { margin-inline-start: -8px; padding-inline: 8px; }
+.profile-controls h3 { margin: 12px 0 0; font-size: 1rem; }
+.profile-controls h3 + p { margin: 4px 0 8px; }
+#active-mode-filters { margin: 0 0 8px; }
+.profile-controls .button-quiet { margin-inline-start: -8px; padding-inline: 8px; }
 
 .saved-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .saved-item {
@@ -242,6 +246,18 @@ h1, h2 { margin: 0; overflow-wrap: anywhere; }
 dialog { max-width: min(calc(100vw - 32px), 440px); padding: 24px; }
 dialog::backdrop { background: #100d18bf; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.mode-field { display: block; margin: 12px 0 5px; font-size: .9rem; }
+#mode-form select {
+  width: 100%;
+  min-height: 42px;
+  padding: 6px 9px;
+  color: inherit;
+  background: #2f263b;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.mode-hint { color: var(--subtle); font-size: .875rem; }
+#mode-form .dialog-actions { margin-top: 16px; }
 .demo-page { display: grid; place-items: center; padding: 24px; }
 .demo-panel { max-width: 560px; padding: clamp(18px, 5vw, 35px); }
 .demo-panel h1 { font-size: clamp(1.8rem, 5vw, 3rem); }

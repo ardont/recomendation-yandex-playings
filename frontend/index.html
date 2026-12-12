@@ -53,6 +53,7 @@
               <ul id="game-genres" class="tags" aria-label="Жанры игры"></ul>
               <h2 id="game-title" tabindex="-1"></h2>
               <p id="game-description"></p>
+              <ul id="game-source-tags" class="tags source-tags" aria-label="Теги игры" hidden></ul>
               <details id="game-instructions" hidden>
                 <summary>Как играть</summary>
                 <p id="game-how-to-play"></p>
@@ -66,8 +67,9 @@
           </article>
           <div id="exhausted" class="panel panel-state" hidden>
             <span class="state-mark" aria-hidden="true">✓</span>
-            <h2>Каталог просмотрен</h2>
-            <p>Откройте сохранённую игру или сбросьте профиль, чтобы начать заново.</p>
+            <h2 id="exhausted-title">Каталог просмотрен</h2>
+            <p id="exhausted-description">Откройте сохранённую игру или сбросьте профиль, чтобы начать заново.</p>
+            <button id="leave-mode" class="button button-outline" type="button" hidden>К общим интересам</button>
             <a class="button button-outline" href="#saved">К сохранённым играм</a>
           </div>
         </div>
@@ -78,6 +80,12 @@
             <fieldset id="genre-options" aria-labelledby="genre-title"></fieldset>
             <button id="apply-genres" class="button button-primary" type="submit">Начать подбор</button>
           </form>
+          <div id="mode-controls" class="profile-controls" hidden>
+            <h3>Режим подбора</h3>
+            <p id="active-mode">Общие интересы</p>
+            <p id="active-mode-filters" hidden></p>
+            <button id="choose-mode" class="button button-outline" type="button">Изменить режим</button>
+          </div>
           <div id="profile-controls" class="profile-controls" hidden>
             <p>Гостевой профиль сохраняется в этом браузере.</p>
             <button id="reset-profile" type="button" class="button button-quiet">Сбросить профиль</button>
@@ -112,6 +120,27 @@
 
     <noscript><p>Для интерактивного подбора включите JavaScript в браузере.</p></noscript>
   </main>
+
+  <dialog id="mode-dialog" class="panel" aria-labelledby="mode-title">
+    <form id="mode-form">
+      <h2 id="mode-title">Режим подбора</h2>
+      <label class="mode-field" for="mode-kind">Режим</label>
+      <select id="mode-kind" name="kind">
+        <option value="general">Общие интересы</option>
+        <option value="mechanics">Игровые механики</option>
+        <option value="skills">Интересующие навыки</option>
+        <option value="spaces">Игровые пространства</option>
+        <option value="context">Текущая цель и настроение</option>
+        <option value="explore">Исследование нового жанра</option>
+      </select>
+      <div id="mode-fields"></div>
+      <p id="mode-hint" class="mode-hint"></p>
+      <div class="dialog-actions">
+        <button id="cancel-mode" class="button button-outline" type="button">Отмена</button>
+        <button id="apply-mode" class="button button-primary" type="submit">Применить режим</button>
+      </div>
+    </form>
+  </dialog>
 
   <dialog id="reset-dialog" class="panel" aria-labelledby="reset-title">
     <form method="dialog">

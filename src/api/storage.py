@@ -7,6 +7,7 @@ from uuid import uuid4
 
 from fastapi import HTTPException
 
+from .modes import ModeRecommender, ModeSelection, ModeState, valid_mode
 from .ranking import Profile, Ranker
 
 SCHEMA = """
@@ -38,6 +39,15 @@ CREATE TABLE IF NOT EXISTS saved_games (
     game_id TEXT NOT NULL,
     feedback_sequence INTEGER NOT NULL REFERENCES events(sequence) ON DELETE CASCADE,
     PRIMARY KEY (profile_id, game_id)
+);
+CREATE TABLE IF NOT EXISTS active_modes (
+    profile_id TEXT PRIMARY KEY REFERENCES profiles(profile_id) ON DELETE CASCADE,
+    session_id TEXT NOT NULL,
+    settings TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS mode_feedback (
+    feedback_sequence INTEGER PRIMARY KEY REFERENCES events(sequence) ON DELETE CASCADE,
+    session_id TEXT NOT NULL
 );
 COMMIT;
 """
@@ -94,8 +104,43 @@ class Store:
             )
         return genres
 
+    def mode(self, profile_id: str, recommender: ModeRecommender) -> ModeState:
+        with self.connect() as db:
+            db.execute("BEGIN")
+            row = self.profile_row(db, profile_id)
+            selection = self.mode_selection(row)
+            shown = self.shown_games(db, profile_id)
+            options = recommender.options(json.loads(row["genres"]), shown, selection)
+            return ModeState(selection=selection, options=options)
+
+    def set_mode(
+        self, profile_id: str, selection: ModeSelection, recommender: ModeRecommender
+    ) -> None:
+        with self.connect(write=True) as db:
+            row = self.profile_row(db, profile_id)
+            current = self.mode_selection(row)
+            if selection == current:
+                return
+            shown = self.shown_games(db, profile_id)
+            options = recommender.options(json.loads(row["genres"]), shown, current)
+            if not valid_mode(selection, options):
+                raise HTTPException(422, "Выберите доступные параметры для этого режима.")
+
+            if selection.kind == "general":
+                db.execute("DELETE FROM active_modes WHERE profile_id = ?", (profile_id,))
+            else:
+                db.execute(
+                    """INSERT INTO active_modes (profile_id, session_id, settings) VALUES (?, ?, ?)
+                       ON CONFLICT(profile_id) DO UPDATE SET
+                           session_id = excluded.session_id, settings = excluded.settings""",
+                    (profile_id, str(uuid4()), selection.model_dump_json()),
+                )
+            db.execute(
+                "UPDATE profiles SET current_game_id = NULL WHERE profile_id = ?", (profile_id,)
+            )
+
     def next_game(
-        self, profile_id: str, game_ids: Collection[str], ranker: Ranker
+        self, profile_id: str, game_ids: Collection[str], ranker: Ranker, modes: ModeRecommender
     ) -> str | None:
         with self.connect(write=True) as db:
             row = self.profile_row(db, profile_id)
@@ -104,20 +149,30 @@ class Store:
                 return current
 
             profile: Profile = {"genres": json.loads(row["genres"]), "likes": [], "dislikes": []}
+            session: Profile = {"genres": [], "likes": [], "dislikes": []}
             excluded = set()
             events = db.execute(
-                """SELECT kind, game_id, reaction FROM events
+                """SELECT kind, game_id, reaction, mode_feedback.session_id FROM events
+                   LEFT JOIN mode_feedback ON mode_feedback.feedback_sequence = events.sequence
                    WHERE profile_id = ? AND kind IN ('impression', 'feedback')
                    ORDER BY sequence""",
                 (profile_id,),
             )
-            for kind, game_id, reaction in events:
+            for kind, game_id, reaction, session_id in events:
                 if kind == "impression":
                     excluded.add(game_id)
                 elif game_id in game_ids:
-                    profile["likes" if reaction == "like" else "dislikes"].append(game_id)
+                    key = "likes" if reaction == "like" else "dislikes"
+                    if session_id is None:
+                        profile[key].append(game_id)
+                    elif session_id == row["mode_session_id"]:
+                        session[key].append(game_id)
 
-            ranked = ranker.rank(profile, excluded, limit=1)
+            selection = self.mode_selection(row)
+            if selection.kind == "general":
+                ranked = ranker.rank(profile, excluded, limit=1)
+            else:
+                ranked = modes.rank(selection, profile, session, excluded, limit=1)
             current = ranked[0]["game_id"] if ranked else None
             if ranked:
                 if current not in game_ids or current in excluded:
@@ -145,6 +200,11 @@ class Store:
             if row["current_game_id"] != game_id:
                 raise HTTPException(409, "Карточка уже сменилась. Обновите подбор.")
             sequence = self.append_event(db, profile_id, "feedback", game_id, event_id, reaction)
+            if row["mode_session_id"] is not None:
+                db.execute(
+                    "INSERT INTO mode_feedback (feedback_sequence, session_id) VALUES (?, ?)",
+                    (sequence, row["mode_session_id"]),
+                )
             if reaction == "like":
                 db.execute(
                     "INSERT INTO saved_games (profile_id, game_id, feedback_sequence) VALUES (?, ?, ?)",
@@ -189,6 +249,7 @@ class Store:
         with self.connect(write=True) as db:
             self.profile_row(db, profile_id)
             db.execute("DELETE FROM events WHERE profile_id = ?", (profile_id,))
+            db.execute("DELETE FROM active_modes WHERE profile_id = ?", (profile_id,))
             db.execute("UPDATE preferences SET genres = '[]' WHERE profile_id = ?", (profile_id,))
             db.execute(
                 "UPDATE profiles SET current_game_id = NULL, started = 0 WHERE profile_id = ?",
@@ -198,13 +259,30 @@ class Store:
     @staticmethod
     def profile_row(db: sqlite3.Connection, profile_id: str) -> sqlite3.Row:
         row = db.execute(
-            """SELECT profiles.current_game_id, profiles.started, preferences.genres
-               FROM profiles JOIN preferences USING (profile_id) WHERE profile_id = ?""",
+            """SELECT profiles.current_game_id, profiles.started, preferences.genres,
+                      active_modes.session_id AS mode_session_id, active_modes.settings AS mode_settings
+               FROM profiles JOIN preferences USING (profile_id)
+               LEFT JOIN active_modes USING (profile_id) WHERE profile_id = ?""",
             (profile_id,),
         ).fetchone()
         if row is None:
             raise HTTPException(404, "Профиль не найден.")
         return row
+
+    @staticmethod
+    def mode_selection(row: sqlite3.Row) -> ModeSelection:
+        settings = row["mode_settings"]
+        return ModeSelection.model_validate_json(settings) if settings else ModeSelection()
+
+    @staticmethod
+    def shown_games(db: sqlite3.Connection, profile_id: str) -> set[str]:
+        return {
+            row["game_id"]
+            for row in db.execute(
+                "SELECT game_id FROM events WHERE profile_id = ? AND kind = 'impression'",
+                (profile_id,),
+            )
+        }
 
     @staticmethod
     def repeated_event(
