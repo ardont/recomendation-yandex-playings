@@ -1,0 +1,943 @@
+[
+  {
+    "game_id": "dev-001",
+    "title": "Световые швы",
+    "description": "Переставляйте стеклянные плитки и замыкайте цветовые цепи на витражном поле. Новые фигуры меняют траекторию луча.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/dev-001",
+    "image_url": null,
+    "how_to_play": "Поверните плитку, затем соедините источники света с подходящими приёмниками.",
+    "source_tags": [
+      "логика",
+      "пространство",
+      "цвет"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-001",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_logic",
+        "rank": 1,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_logic",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-002",
+    "title": "Ключи для обсерватории",
+    "description": "Разберите созвездия на группы, чтобы открыть шлюзы маленькой обсерватории. Решение строится на симметрии и повторяющихся узорах.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/dev-002",
+    "image_url": null,
+    "how_to_play": "Находите пары с одинаковым узором и соединяйте соседние звёзды.",
+    "source_tags": [
+      "паттерны",
+      "логика",
+      "космос"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-002",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_logic",
+        "rank": 2,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_logic",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-003",
+    "title": "Картотека приливов",
+    "description": "Распределяйте записи о приливах по стойкам маяка. Каждая задача задаёт другой порядок соседства карточек.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/dev-003",
+    "image_url": null,
+    "how_to_play": "Перетащите карточки в нужные ячейки. Подсказки указывают порядок и соседство.",
+    "source_tags": [
+      "сортировка",
+      "логика",
+      "море"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-003",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_logic",
+        "rank": 3,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_logic",
+        "collected_at": "2026-12-12T00:00:00Z"
+      },
+      {
+        "category_id": "dev_quick",
+        "rank": 1,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_quick",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-004",
+    "title": "Тихие шестерни",
+    "description": "Восстановите карманные часы из шестерён разного размера. Одна верная передача должна привести в движение все стрелки.",
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/dev-004",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "механизмы",
+      "логика",
+      "пространство"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-004",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_logic",
+        "rank": 4,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_logic",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-005",
+    "title": "Ветряная трасса",
+    "description": "Проведите парусный карт по кольцевым дорожкам в карьере. Сила бокового ветра меняется между заездами.",
+    "genres": [
+      "race"
+    ],
+    "launch_url": "https://play.example.invalid/dev-005",
+    "image_url": null,
+    "how_to_play": "Рулите стрелками и сбрасывайте скорость перед поворотом.",
+    "source_tags": [
+      "тайминг",
+      "скорость",
+      "ветер"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-005",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_quick",
+        "rank": 2,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_quick",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-006",
+    "title": "Финиш над канавой",
+    "description": "Преодолевайте короткие трассы с земляными горками. На каждом круге можно менять маршрут и выбирать, где ускориться.",
+    "genres": [
+      "race"
+    ],
+    "launch_url": "https://play.example.invalid/dev-006",
+    "image_url": null,
+    "how_to_play": "Набирайте разгон на прямой и выравнивайте машину при приземлении.",
+    "source_tags": [
+      "реакция",
+      "скорость",
+      "короткие сессии"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-006",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_quick",
+        "rank": 3,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_quick",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-007",
+    "title": "Разгон на льду",
+    "description": "Соберите лёгкий глайдер и испытайте его на льду. Настройка массы и тормозов меняет длину скольжения.",
+    "genres": [
+      "race",
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/dev-007",
+    "image_url": null,
+    "how_to_play": "Подберите параметры машины в гараже и пройдите контрольные ворота.",
+    "source_tags": [
+      "скорость",
+      "настройка",
+      "физика"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-007",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_quick",
+        "rank": 4,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_quick",
+        "collected_at": "2026-12-12T00:00:00Z"
+      },
+      {
+        "category_id": "dev_build",
+        "rank": 1,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_build",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-008",
+    "title": "Лазурный поворот",
+    "description": "Участвуйте в одиночной серии ночных заездов на синтетической трассе. По ходу гонки открываются более тесные повороты.",
+    "genres": [
+      "race"
+    ],
+    "launch_url": "https://play.example.invalid/dev-008",
+    "image_url": null,
+    "how_to_play": "Используйте ускорение на прямых и держите машину в границах трассы.",
+    "source_tags": [
+      "реакция",
+      "скорость",
+      "тайминг"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-008",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_quick",
+        "rank": 5,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_quick",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-009",
+    "title": "Песчаный водосбор",
+    "description": "Распределяйте запас воды между поселениями в засушливой долине. Каналы и накопители позволяют пережить сезон без дождя.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/dev-009",
+    "image_url": null,
+    "how_to_play": "Размещайте сооружения, затем завершайте ход и проверяйте расход воды.",
+    "source_tags": [
+      "ресурсы",
+      "планирование",
+      "строительство"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-009",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_build",
+        "rank": 2,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_build",
+        "collected_at": "2026-12-12T00:00:00Z"
+      },
+      {
+        "category_id": "dev_logic",
+        "rank": 5,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_logic",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-010",
+    "title": "Орбитальные склады",
+    "description": "Планируйте доставку запчастей к исследовательским станциям. Ёмкость трюма и время стыковки ограничивают маршрут.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/dev-010",
+    "image_url": null,
+    "how_to_play": "Составьте очередь остановок и назначьте грузы на доступные корабли.",
+    "source_tags": [
+      "логистика",
+      "планирование",
+      "космос"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-010",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_build",
+        "rank": 3,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_build",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-011",
+    "title": "Кромка соляного сада",
+    "description": "Развивайте поселение на солончаке и обменивайтесь урожаем с соседями. Решения зависят от урожайности и спроса.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/dev-011",
+    "image_url": null,
+    "how_to_play": "Распределите рабочих, назначьте обмен и завершите сезон.",
+    "source_tags": [
+      "ресурсы",
+      "экономика",
+      "планирование"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-011",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_build",
+        "rank": 4,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_build",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-012",
+    "title": "Передвижные переправы",
+    "description": "Управляйте паромами между островными заставами. Дороги, склады и дежурства определяют доступные перевозки.",
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/dev-012",
+    "image_url": null,
+    "how_to_play": "Назначьте паромы на маршруты и проверьте их загрузку перед новым ходом.",
+    "source_tags": [
+      "логистика",
+      "планирование",
+      "море"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-012",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_build",
+        "rank": 5,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_build",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-013",
+    "title": "Теплица на втором этаже",
+    "description": "Ухаживайте за рассадой на крыше мастерской. Влажность, полив и освещение меняются вместе с погодой.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/dev-013",
+    "image_url": null,
+    "how_to_play": "Проверяйте датчики и меняйте режим ухода за растениями.",
+    "source_tags": [
+      "управление ресурсами",
+      "сад",
+      "наблюдение"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-013",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_build",
+        "rank": 6,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_build",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-014",
+    "title": "Станция мягкой стыковки",
+    "description": "Управляйте учебным буксиром с инерцией и ограниченным топливом. Каждая стыковка требует плавно гасить скорость.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/dev-014",
+    "image_url": null,
+    "how_to_play": "Разворачивайте буксир и тормозите перед стыковочным узлом.",
+    "source_tags": [
+      "точность",
+      "физика",
+      "космос"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-014",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_build",
+        "rank": 7,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_build",
+        "collected_at": "2026-12-12T00:00:00Z"
+      },
+      {
+        "category_id": "dev_logic",
+        "rank": 6,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_logic",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-015",
+    "title": "Мастерская ровных линз",
+    "description": "Собирайте оптические приборы из линз и прокладок. Ошибки настройки видны на стенде по форме тестового пятна.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/dev-015",
+    "image_url": null,
+    "how_to_play": "Установите детали в корпус и отрегулируйте фокус на стенде.",
+    "source_tags": [
+      "настройка",
+      "точность",
+      "механизмы"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-015",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_build",
+        "rank": 8,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_build",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-016",
+    "title": "Табель дождевого трамвая",
+    "description": "Ведите старый трамвай по учебному городу и соблюдайте график. По пути меняются сцепление и нагрузка на вагон.",
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://play.example.invalid/dev-016",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "транспорт",
+      "тайминг",
+      "город"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-016",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_build",
+        "rank": 9,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_build",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-017",
+    "title": "Письма с низкой башни",
+    "description": "Проследите за маршрутом почтальона через оставленные послания. Чтобы продолжить, восстановите связь между письмами и местами.",
+    "genres": [
+      "adventure",
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/dev-017",
+    "image_url": null,
+    "how_to_play": "Откройте карту, сопоставьте даты писем и отметьте следующую остановку.",
+    "source_tags": [
+      "сюжет",
+      "поиск",
+      "логика"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-017",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_story",
+        "rank": 1,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_story",
+        "collected_at": "2026-12-12T00:00:00Z"
+      },
+      {
+        "category_id": "dev_logic",
+        "rank": 7,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_logic",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-018",
+    "title": "Свет от окна в скале",
+    "description": "Исследуйте дома, врезанные в прибрежный утёс, и найдите дневник строителя. Новые тропы открываются после разговоров с местными.",
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/dev-018",
+    "image_url": null,
+    "how_to_play": "Выбирайте направление на карте и возвращайтесь к найденным подсказкам.",
+    "source_tags": [
+      "исследование",
+      "сюжет",
+      "море"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-018",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_story",
+        "rank": 2,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_story",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-019",
+    "title": "Маршрут до зелёной бухты",
+    "description": "Проведите экспедицию по тропам в туманном заповеднике. Предметы из рюкзака помогают открывать обходы.",
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/dev-019",
+    "image_url": null,
+    "how_to_play": "Связывайте найденные предметы с препятствиями и отмечайте развилки.",
+    "source_tags": [
+      "исследование",
+      "инвентарь",
+      "лес"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-019",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_story",
+        "rank": 3,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_story",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-020",
+    "title": "Архив на подвижном полу",
+    "description": "Ищите архивные номера в здании с подвижными перегородками. Учитесь замечать, когда знакомый путь меняется.",
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://play.example.invalid/dev-020",
+    "image_url": null,
+    "how_to_play": "Осмотрите комнаты и дождитесь подходящей конфигурации коридоров.",
+    "source_tags": [
+      "поиск",
+      "память",
+      "сюжет"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-020",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_story",
+        "rank": 4,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_story",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-021",
+    "title": "Оловянный отскок",
+    "description": "Проведите шарик через кольца настольного автомата за одну минуту. Движущиеся стенки меняют угол отскока.",
+    "genres": [
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/dev-021",
+    "image_url": null,
+    "how_to_play": "Нажимайте кнопки в момент касания, чтобы направить шарик к следующему кольцу.",
+    "source_tags": [
+      "реакция",
+      "тайминг",
+      "короткие сессии"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-021",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_quick",
+        "rank": 6,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_quick",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-022",
+    "title": "Ближе к центру",
+    "description": "Удерживайте бумажного змея внутри узкого воздушного тоннеля. Порывы ветра прилетают короткими сериями.",
+    "genres": [
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/dev-022",
+    "image_url": null,
+    "how_to_play": "Нажимайте в сторону, противоположную порыву, и удерживайте центральную линию.",
+    "source_tags": [
+      "реакция",
+      "ветер",
+      "управление"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-022",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_quick",
+        "rank": 7,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_quick",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-023",
+    "title": "Курьер с мягкой посадкой",
+    "description": "Перепрыгивайте пустые платформы и доставляйте посылки на крыши домов. На маршруте сохраняются короткие контрольные точки.",
+    "genres": [
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/dev-023",
+    "image_url": null,
+    "how_to_play": "Выбирайте силу прыжка и подбирайте посылки по дороге.",
+    "source_tags": [
+      "тайминг",
+      "город",
+      "короткие сессии"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-023",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_quick",
+        "rank": 8,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_quick",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-024",
+    "title": "Смена световых ворот",
+    "description": "Уклоняйтесь от движущихся ворот и собирайте точки нужного цвета. Скорость растёт после каждого круга.",
+    "genres": [
+      "arcade"
+    ],
+    "launch_url": "https://play.example.invalid/dev-024",
+    "image_url": null,
+    "how_to_play": null,
+    "source_tags": [
+      "цвет",
+      "реакция",
+      "скорость"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-024",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_quick",
+        "rank": 9,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_quick",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-025",
+    "title": "Ученик стеклодува",
+    "description": "Выберите ремесло для ученика и помогите мастерской завершить заказы. Персонаж получает новые умения после каждого выполненного задания.",
+    "genres": [
+      "role"
+    ],
+    "launch_url": "https://play.example.invalid/dev-025",
+    "image_url": null,
+    "how_to_play": "Читайте карточки заказов и назначайте умения в соответствии с материалом.",
+    "source_tags": [
+      "прогресс",
+      "ремесло",
+      "сюжет"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-025",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_story",
+        "rank": 5,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_story",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-026",
+    "title": "Карта четырёх костров",
+    "description": "Соберите небольшой отряд проводников для зимнего перехода. Выносливость и навыки меняют доступные решения в походе.",
+    "genres": [
+      "role"
+    ],
+    "launch_url": "https://play.example.invalid/dev-026",
+    "image_url": null,
+    "how_to_play": "Распределите роли и выбирайте решения по навыкам членов отряда.",
+    "source_tags": [
+      "прогресс",
+      "планирование",
+      "исследование"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-026",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_story",
+        "rank": 6,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_story",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-027",
+    "title": "Фонарь в ремесленном квартале",
+    "description": "Развивайте персонажа через поручения NPC и улучшения инструментов. Каждый выбор ремесла влияет на доступные рецепты.",
+    "genres": [
+      "role",
+      "strategy"
+    ],
+    "launch_url": "https://play.example.invalid/dev-027",
+    "image_url": null,
+    "how_to_play": "Берите задания, собирайте материалы и распределяйте очки умений.",
+    "source_tags": [
+      "прогресс",
+      "ресурсы",
+      "ремесло"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-027",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_story",
+        "rank": 7,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_story",
+        "collected_at": "2026-12-12T00:00:00Z"
+      },
+      {
+        "category_id": "dev_build",
+        "rank": 10,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_build",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-028",
+    "title": "Сказание о сухой реке",
+    "description": "Ведите героя через поселения у пересохшей реки. Диалоги и амулеты меняют следующую главу истории.",
+    "genres": [
+      "role"
+    ],
+    "launch_url": "https://play.example.invalid/dev-028",
+    "image_url": null,
+    "how_to_play": "Выбирайте реплики, сопоставляйте свойства амулетов и открывайте направления.",
+    "source_tags": [
+      "сюжет",
+      "исследование",
+      "инвентарь"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-028",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_story",
+        "rank": 8,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_story",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-029",
+    "title": "Узор на конверте",
+    "description": "Соберите марки одной темы и оформите готовый набор для альбома. Короткие задания открывают новые конверты.",
+    "genres": [
+      "casual"
+    ],
+    "launch_url": "https://play.example.invalid/dev-029",
+    "image_url": null,
+    "how_to_play": "Перетаскивайте марки по темам. За завершённый набор откроется следующий конверт.",
+    "source_tags": [
+      "коллекционирование",
+      "сортировка",
+      "короткие сессии"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-029",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_logic",
+        "rank": 8,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_logic",
+        "collected_at": "2026-12-12T00:00:00Z"
+      },
+      {
+        "category_id": "dev_quick",
+        "rank": 10,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_quick",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-030",
+    "title": "Зёрна для воробьёв",
+    "description": "Заполняйте кормушки по схеме сезона и наблюдайте, какие птицы прилетают. Коллекция пополняется постепенно.",
+    "genres": [
+      "casual"
+    ],
+    "launch_url": "https://play.example.invalid/dev-030",
+    "image_url": null,
+    "how_to_play": "Переносите зёрна в кормушки и сверяйтесь с дневником наблюдений.",
+    "source_tags": [
+      "коллекционирование",
+      "сад",
+      "наблюдение"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-030",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_build",
+        "rank": 11,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_build",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-031",
+    "title": "Три полки для глины",
+    "description": "Расставляйте небольшие керамические фигурки по нужным полкам. После каждого набора доступна новая палитра.",
+    "genres": [
+      "casual",
+      "puzzles"
+    ],
+    "launch_url": "https://play.example.invalid/dev-031",
+    "image_url": null,
+    "how_to_play": "Касайтесь фигурок одного оттенка и освобождайте место на полках.",
+    "source_tags": [
+      "сортировка",
+      "цвет",
+      "логика"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-031",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": [
+      {
+        "category_id": "dev_logic",
+        "rank": 9,
+        "rank_basis": "fixture_order",
+        "source_url": "https://catalog.example.invalid/collections/dev_logic",
+        "collected_at": "2026-12-12T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "game_id": "dev-032",
+    "title": "Сад почтовых карточек",
+    "description": "Собирайте открытки с растениями и вклеивайте их в альбом. Каждая короткая партия возвращает один пропущенный фрагмент.",
+    "genres": [
+      "casual"
+    ],
+    "launch_url": "https://play.example.invalid/dev-032",
+    "image_url": null,
+    "how_to_play": "Выбирайте подходящую открытку для свободной рамки.",
+    "source_tags": [
+      "коллекционирование",
+      "сад",
+      "короткие сессии"
+    ],
+    "source_url": "https://catalog.example.invalid/games/dev-032",
+    "collected_at": "2026-12-12T00:00:00Z",
+    "synthetic": true,
+    "memberships": []
+  }
+]

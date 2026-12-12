@@ -1,0 +1,2 @@
+/data/processed/*.json text eol=lf
+/data/processed/*.csv text eol=lf

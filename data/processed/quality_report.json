@@ -1,0 +1,43 @@
+{
+  "contract_version": "0",
+  "input_games": 32,
+  "catalog_games": 32,
+  "synthetic_games": 32,
+  "non_synthetic_games": 0,
+  "merged_duplicate_records": 0,
+  "duplicate_game_ids": {},
+  "scalar_conflicts": [],
+  "games_without_genres": 0,
+  "games_without_source_tags": 0,
+  "games_without_memberships": 1,
+  "missing_optional_fields": {
+    "image_url": 32,
+    "how_to_play": 3
+  },
+  "genre_counts": {
+    "puzzles": 6,
+    "race": 4,
+    "simulator": 5,
+    "strategy": 5,
+    "adventure": 4,
+    "arcade": 4,
+    "role": 4,
+    "casual": 4
+  },
+  "membership_observations": 38,
+  "membership_rows": 45,
+  "membership_rows_without_genre": 0,
+  "matrix": {
+    "genres": 8,
+    "categories": 4,
+    "cells": 32,
+    "confirmed_cells": 19,
+    "unobserved_cells": 13,
+    "top_20_verified": false
+  },
+  "sha256": {
+    "catalog.json": "024147fcc4c1b5eefe4be2be59220397cf92689a4968c18d8dd9dbb238e4f0ee",
+    "memberships.csv": "26189eb7ef34fb249dfbfc327aa85e5f50f1310969353af6bb3444742b0a392a",
+    "matrix.csv": "283ddd1455afd7dbab2b666b4a74fd521591c98f004666112d8630ed0afe3ba2"
+  }
+}
