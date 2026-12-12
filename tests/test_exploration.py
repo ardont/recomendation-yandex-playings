@@ -1,7 +1,7 @@
 import unittest
 from math import log2
 
-from scripts.evaluate_active_learning import validate_benchmark
+from scripts.evaluate_active_learning import extended_protocol, validate_benchmark
 from src.recommender.engine import RecommendationEngine
 from src.recommender.exploration import Explorer, STRATEGIES
 from src.recommender.metrics import CatalogMeasures
@@ -64,3 +64,26 @@ class ExplorationTests(unittest.TestCase):
         protocol = {"query": list(map(str, range(10))), "holdout": list(map(str, range(9, 15)))}
         with self.assertRaisesRegex(ValueError, "непересекающихся"):
             validate_benchmark(catalog, protocol, 10)
+
+    def test_extended_protocol_limits_queries_to_annotated_games(self):
+        ids = [str(i) for i in range(17)]
+        catalog = [{"game_id": game_id, "genres": ["race"]} for game_id in ids]
+        protocol = {
+            "benchmark_id": "extended-fixture",
+            "splits": {"feedback": ids[:6], "development": ids[6:12], "holdout": ids[12:]},
+            "profiles": [{
+                "id": f"profile-{i}",
+                "genres": ["race"],
+                "reference_genres": ["race"],
+                "feedback": [{"game_id": game_id, "reaction": "like" if game_id != "1" else "dislike"}
+                             for game_id in ids[:5]],
+                "relevant": {"development": {"8": "match"}, "holdout": {"13": "match"}},
+            } for i in range(3)],
+        }
+        result = extended_protocol(catalog, protocol, 10)
+        self.assertEqual(validate_benchmark(catalog, result, 10), ids[12:])
+        profile = result["profiles"][0]
+        self.assertNotIn("5", profile["query"])
+        self.assertEqual(profile["fixed_feedback"], ids[:5] + ids[6:11])
+        self.assertEqual(set(profile["query_likes"]), {"0", "2", "3", "4", "8"})
+        self.assertEqual(profile["holdout_relevance"], {"13": 1})

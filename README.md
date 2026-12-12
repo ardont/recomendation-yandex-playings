@@ -26,6 +26,7 @@ scripts/          # команды сбора, разметки, оценки
 - [Таксономия и ML-разметка](docs/02_taxonomy_ml.md)
 - [Запуск Taxonomy Induction, ручная проверка и результаты](docs/taxonomy_induction.md)
 - [Адаптивное ранжирование и эксперименты M0–M6](docs/09_recommendation_experiments.md)
+- [Active Learning и улучшение многометочной классификации](docs/11_active_learning.md)
 - [Персональный подбор и сессии](docs/03_recommender.md)
 - [MVP и оценка](docs/04_evaluation.md)
 - [Открытые вопросы](docs/05_questions.md)

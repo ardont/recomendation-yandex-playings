@@ -61,12 +61,36 @@ def fallback_protocol(catalog, stage3, settings):
     }
 
 
+def extended_protocol(catalog, benchmark, budget):
+    """Adapt Data Engineering's validated protocol without inferring unknown feedback."""
+    candidates = validate_protocol(catalog, benchmark)
+    development = candidates["development"]
+    profiles = []
+    for row in benchmark["profiles"]:
+        feedback = [reaction["game_id"] for reaction in row["feedback"]]
+        profiles.append({
+            **{key: row[key] for key in ("id", "genres", "reference_genres")},
+            "query": feedback + development,
+            "query_likes": [reaction["game_id"] for reaction in row["feedback"] if reaction["reaction"] == "like"]
+            + [game_id for game_id in development if game_id in row["relevant"]["development"]],
+            "fixed_feedback": feedback + development[:max(0, budget - len(feedback))],
+            "holdout_relevance": dict.fromkeys(row["relevant"]["holdout"], 1),
+        })
+    return {
+        "name": benchmark["benchmark_id"],
+        "annotation_status": benchmark.get("annotation_status"),
+        "query": benchmark["splits"]["feedback"] + development,
+        "holdout": candidates["holdout"],
+        "profiles": profiles,
+    }
+
+
 def validate_benchmark(catalog, protocol, budget):
     all_ids = {row["game_id"] for row in catalog}
     if len(all_ids) != len(catalog):
         raise ValueError("Повтор игры в каталоге")
     query, holdout = set(protocol["query"]), set(protocol["holdout"])
-    if (len(query) < budget or len(holdout) < K or query & holdout or not query | holdout <= all_ids
+    if (len(query) < budget or len(holdout) < K or query & holdout or not (query | holdout) <= all_ids
         or len(query) != len(protocol["query"]) or len(holdout) != len(protocol["holdout"])):
         raise ValueError("Query и holdout должны состоять из непересекающихся ID входного каталога")
     profiles = protocol["profiles"]
@@ -74,8 +98,12 @@ def validate_benchmark(catalog, protocol, budget):
         raise ValueError("Нужны три или более различных профиля")
     for row in profiles:
         liked, fixed, grades = set(row["query_likes"]), row["fixed_feedback"], row["holdout_relevance"]
-        if (len(fixed) < budget or len(set(fixed)) != len(fixed) or not set(fixed) <= query
-            or not liked <= query or fixed[0] not in liked):
+        effective = row.get("query", protocol["query"])
+        allowed = set(effective)
+        if len(allowed) < budget or len(allowed) != len(effective) or not allowed <= query:
+            raise ValueError(f"{row['id']}: индивидуальный пул должен входить в query")
+        if (len(fixed) < budget or len(set(fixed)) != len(fixed) or not set(fixed) <= allowed
+            or not liked <= allowed or fixed[0] not in liked):
             raise ValueError(f"{row['id']}: обязательны начальный лайк и фиксированная последовательность в query")
         if not row["reference_genres"]:
             raise ValueError(f"{row['id']}: нужны опорные жанры")
@@ -212,7 +240,8 @@ def evaluate(catalog, features, tags, protocol, settings, weights, repeats):
                     **evaluate_state(model, measures, profile, user_state(profile, seen), seen, holdout, repeats),
                 })
     runs = [
-        active_run(engine, measures, persona, protocol["query"], holdout, settings, name, seed)
+        active_run(engine, measures, persona, persona.get("query", protocol["query"]),
+                   holdout, settings, name, seed)
         for persona in protocol["profiles"] for seed in settings["seeds"] for name in STRATEGIES
     ]
     steps = [row for run in runs for row in run]
@@ -273,6 +302,12 @@ def main():
     catalog = read_json(args.catalog)
     if args.benchmark:
         protocol = read_json(args.benchmark)
+        if protocol.get("catalog_sha256") and digest(args.catalog) != protocol["catalog_sha256"]:
+            parser.error("SHA-256 каталога отличается от снимка benchmark")
+        if protocol.get("synthetic") is True and any(game.get("synthetic") is not True for game in catalog):
+            parser.error("Протокол benchmark требует синтетический каталог")
+        if "splits" in protocol:
+            protocol = extended_protocol(catalog, protocol, max(settings["checkpoints"]))
     else:
         stage3 = read_json(ROOT / "data/fixtures/recommendation_profiles.json")
         if digest(args.catalog) != stage3["catalog_sha256"]:
