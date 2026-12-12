@@ -1,16 +1,7 @@
+import { genreLabel } from "./genres.js";
+
 const byId = (id) => document.getElementById(id);
 const profileKey = "reco.product.profile";
-const genreLabels = new Map([
-  ["adventure", "Приключения"],
-  ["arcade", "Аркады"],
-  ["casual", "Казуальные"],
-  ["puzzles", "Головоломки"],
-  ["race", "Гонки"],
-  ["role", "Ролевые"],
-  ["simulator", "Симуляторы"],
-  ["strategy", "Стратегии"],
-]);
-const genreLabel = (genre) => genreLabels.get(genre) ?? genre;
 const state = {
   profileId: localStorage.getItem(profileKey),
   catalog: null,
@@ -211,6 +202,11 @@ function renderGame(game) {
   instructions.hidden = !game.how_to_play;
   instructions.open = false;
   byId("game-how-to-play").textContent = game.how_to_play || "";
+  const unknown = byId("game-unknown");
+  unknown.hidden = game.unknown_characteristics?.length === 0;
+  unknown.open = false;
+  byId("game-unknown-text").textContent = game.unknown_characteristics?.join(", ")
+    ?? "Для этой игры характеристики неизвестны.";
   renderExplanation(game.recommendation);
 }
 
@@ -311,7 +307,7 @@ function render() {
   renderedGame = state.game;
   const duration = state.game?.session_minutes;
   const durationText = duration != null ? "Длительность партии — " + duration + " мин."
-    : (state.mode.time_minutes != null ? "Длительность партии неизвестна." : "");
+    : "Длительность партии неизвестна.";
   explanationLine("game-duration", state.game ? durationText : "");
 
   genreOptions.disabled = state.busy;

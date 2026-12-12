@@ -224,3 +224,48 @@ def test_additional_modes_in_browser(browser, url, journal):
         shown = [game_id for kind, game_id, _ in journal(profile_id) if kind == "impression"]
         assert len(shown) == len(set(shown))
         assert not errors
+
+
+def test_research_page_matches_live_profile_without_changing_history(browser, url, journal):
+    with browser.new_context() as context:
+        page = context.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(error))
+        page.goto(url)
+        page.get_by_role("checkbox", name="Гонки").check()
+        page.get_by_role("button", name="Начать подбор").click()
+        title = page.locator("#game-title")
+        expect(title).to_have_text("Ветряная трасса")
+        expect(page.get_by_text("Длительность партии неизвестна.")).to_be_visible()
+        expect(page.get_by_text("Неизвестные характеристики")).to_be_visible()
+        page.get_by_role("button", name="Интересно", exact=True).click()
+        expect(title).to_have_text("Лазурный поворот")
+
+        profile_id = page.evaluate("localStorage.getItem('reco.product.profile')")
+        events = journal(profile_id)
+        page.get_by_role("link", name="Исследование ML").click()
+        expect(page.get_by_role("heading", name="Исследование ML")).to_be_visible()
+        expect(page.locator("#research-coverage")).to_contain_text("семантика 32/32")
+        expect(page.locator("#research-profile")).to_contain_text("Ветряная трасса")
+        expect(page.locator("#research-feedback")).to_contain_text("«Интересно»")
+        comparison = page.locator("#research-ranked").get_by_role("row").filter(has_text="Станция мягкой стыковки")
+        expect(comparison.get_by_role("cell")).to_have_count(5)
+        expect(comparison.get_by_role("cell").nth(1)).to_have_text("12")
+        expect(comparison.get_by_role("cell").nth(2)).to_have_text("3")
+        expect(comparison.get_by_role("cell").nth(3)).to_have_text("6")
+        comparison.get_by_text("Станция мягкой стыковки", exact=True).click()
+        expect(comparison.get_by_text(re.compile(r"Семантика.*\+"))).to_be_visible()
+        expect(page.locator("#research-cross")).to_contain_text("Станция мягкой стыковки")
+        page.reload()
+        expect(page.locator("#research-feedback")).to_contain_text("Ветряная трасса")
+        assert journal(profile_id) == events
+
+        page.get_by_role("link", name="К подбору").click()
+        expect(title).to_have_text("Лазурный поворот")
+        assert journal(profile_id) == events
+        page.get_by_role("button", name="Неинтересно").click()
+        expect(page.get_by_text("Реакция учтена.")).to_be_visible()
+        page.get_by_role("link", name="Исследование ML").click()
+        expect(page.locator("#research-feedback")).to_contain_text("«Неинтересно»")
+        expect(page.locator("#research-profile")).to_contain_text("Лазурный поворот")
+        assert not errors

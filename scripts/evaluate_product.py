@@ -37,11 +37,11 @@ def main():
     if not catalog.synthetic or not artifacts.rows or not FEEDBACK <= catalog.games.keys():
         raise SystemExit("Оценка предназначена для синтетического каталога из work/data с признаком для каждого ID.")
     baseline = RecommendationEngine(catalog.rows)
-    enriched = RecommendationEngine(catalog.rows, [row.model_dump() for row in artifacts.rows])
+    enriched = RecommendationEngine(catalog.rows, artifacts.engine_rows())
     fixed_order = [game_id for game_id in catalog.games if game_id not in FEEDBACK][:K]
 
     print(f"Синтетический каталог. ID каталога: {len(catalog.games)}, строки признаков: {len(artifacts.rows)}.")
-    print(f"{'Профиль':<16} {'Порядок':>10} {'TF-IDF':>10} {'+Таксономия':>12} {'TF-IDF, мкс':>14} {'+Такс., мкс':>14}")
+    print(f"{'Профиль':<16} {'Порядок':>10} {'TF-IDF':>10} {'Полная':>12} {'TF-IDF, мкс':>14} {'Полная, мкс':>14}")
     results = []
     for name, profile, relevant in CASES:
         def baseline_rank():

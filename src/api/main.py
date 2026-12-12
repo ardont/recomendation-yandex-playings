@@ -10,10 +10,13 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from src.recommender.io import read_source_tags
+
 from .artifacts import load_artifacts
 from .catalog import ROOT, Catalog, Game, NonEmpty, default_catalog_path
 from .modes import ModeRecommender, ModeSelection, ModeState
 from .ranking import Explanation
+from .research import ResearchReport, research_report
 from .storage import Store
 
 FRONTEND = ROOT / "frontend"
@@ -51,6 +54,7 @@ class LaunchResult(BaseModel):
 
 class RecommendedGame(Game):
     recommendation: Explanation | None = None
+    unknown_characteristics: list[str] | None = None
 
 
 class ProfileEvent(BaseModel):
@@ -110,12 +114,21 @@ def get_next(product: ProductContext, profile_id: str) -> RecommendedGame | None
     if result is None:
         return None
     game_id, explanation = result
-    return RecommendedGame(**product.catalog.games[game_id].model_dump(), recommendation=explanation)
+    return RecommendedGame(
+        **product.catalog.games[game_id].model_dump(),
+        recommendation=explanation, unknown_characteristics=product.modes.unknown.get(game_id),
+    )
 
 
 @router.get("/profiles/{profile_id}/mode", response_model_exclude_none=True)
 def get_mode(product: ProductContext, profile_id: str) -> ModeState:
     return product.store.mode(profile_id, product.modes)
+
+
+@router.get("/profiles/{profile_id}/research")
+def get_research(product: ProductContext, profile_id: str) -> ResearchReport:
+    state = product.store.research_state(profile_id, product.catalog.games)
+    return research_report(product.modes, state)
 
 
 @router.put("/profiles/{profile_id}/mode", status_code=204)
@@ -172,8 +185,11 @@ def create_app(
             Path(features_path) if features_path else None,
             Path(taxonomy_path) if taxonomy_path else None,
         )
+        source_tags = os.environ.get("RECO_SOURCE_TAGS_PATH")
         store = Store(database_path or Path(os.environ.get("RECO_DB_PATH") or DEFAULT_DB))
-        app.state.product = Product(catalog, store, ModeRecommender(catalog, artifacts))
+        app.state.product = Product(
+            catalog, store, ModeRecommender(catalog, artifacts, read_source_tags(source_tags) if source_tags else None)
+        )
         yield
 
     app = FastAPI(title="Во что сыграть дальше?", lifespan=lifespan)
@@ -183,6 +199,10 @@ def create_app(
     @app.get("/", include_in_schema=False)
     def home():
         return FileResponse(FRONTEND / "index.html")
+
+    @app.get("/research", include_in_schema=False)
+    def research():
+        return FileResponse(FRONTEND / "research.html")
 
     @app.get("/demo", response_class=HTMLResponse, include_in_schema=False)
     def demo(game_id: str, product: ProductContext) -> str:

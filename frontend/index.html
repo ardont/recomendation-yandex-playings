@@ -54,6 +54,10 @@
               <h2 id="game-title" tabindex="-1"></h2>
               <p id="game-description"></p>
               <p id="game-duration" class="game-duration" hidden></p>
+              <details id="game-unknown" class="game-unknown" hidden>
+                <summary>Неизвестные характеристики</summary>
+                <p id="game-unknown-text"></p>
+              </details>
               <ul id="game-source-tags" class="tags source-tags" aria-label="Теги игры" hidden></ul>
               <details id="game-instructions" hidden>
                 <summary>Как играть</summary>
@@ -101,6 +105,7 @@
           <div id="profile-controls" class="profile-controls" hidden>
             <p>Гостевой профиль сохраняется в этом браузере.</p>
             <button id="reset-profile" type="button" class="button button-quiet">Сбросить профиль</button>
+            <a class="button button-quiet" href="/research">Исследование ML</a>
           </div>
         </aside>
       </div>

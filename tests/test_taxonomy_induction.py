@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 
 from src.taxonomy.induction import apply_review, cluster_terms, cosine_matrix, validate_catalog
-from src.taxonomy.scoring import choose_threshold, feature_rows, score_catalog, validate_labels
+from src.taxonomy.scoring import choose_threshold, evaluate_split, feature_rows, score_catalog, validate_labels
 from src.taxonomy.terms import extract_terms
 
 
@@ -93,6 +93,8 @@ class TaxonomyTests(unittest.TestCase):
         self.assertIn("match", rejected["unknowns"])
         self.assertTrue(matches["z"]["match"].exclusion_wins)
 
+        per_tag = evaluate_split({"x": ["match", "sort"]}, {"match"}, matches, .5)
+        self.assertEqual((per_tag["tp"], per_tag["fp"], per_tag["fn"], per_tag["f1"]), (1, 0, 0, 1.0))
         labels = {"reviewed_tags": ["match"], "dev": {"x": ["match"]}, "test": {"z": ["match"]}}
         validate_labels(labels, catalog, tags)
         self.assertEqual(choose_threshold(labels, matches, None), .75)

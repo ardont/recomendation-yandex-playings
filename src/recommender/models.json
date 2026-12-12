@@ -1,0 +1,45 @@
+{
+  "dislike_weight": 0.75,
+  "genre_prior_weight": 1.0,
+  "reaction_shrinkage": 2.0,
+  "session_weight": 1.25,
+  "query_weight": 0.35,
+  "general": {
+    "tfidf": 0.20, "semantic": 0.45, "genres": 0.35, "source_tags": 0.20,
+    "mechanics": 0.035, "skills": 0.035, "motivation": 0.025, "spaces": 0.025,
+    "events": 0.025, "pace_mood": 0.020, "sessions": 0.015, "actions": 0.020
+  },
+  "models": {
+    "M0": {},
+    "M1": {"genres": 1.0},
+    "M2": {"tfidf": 0.65, "genres": 0.35},
+    "M3": {"semantic": 0.65, "genres": 0.35},
+    "M4": {"semantic": 0.65, "genres": 0.35, "source_tags": 0.20},
+    "M5": {
+      "semantic": 0.65, "genres": 0.35,
+      "mechanics": 0.035, "skills": 0.035, "motivation": 0.025, "spaces": 0.025,
+      "events": 0.025, "pace_mood": 0.020, "sessions": 0.015, "actions": 0.020
+    },
+    "M6": {
+      "semantic": 0.65, "genres": 0.35, "source_tags": 0.20,
+      "mechanics": 0.035, "skills": 0.035, "motivation": 0.025, "spaces": 0.025,
+      "events": 0.025, "pace_mood": 0.020, "sessions": 0.015, "actions": 0.020
+    }
+  },
+  "modes": {
+    "mechanics": {
+      "mechanics": 0.70, "actions": 0.18, "source_tags": 0.26, "semantic": 0.22,
+      "tfidf": 0.10, "genres": 0.08
+    },
+    "skills": {"skills": 0.70, "source_tags": 0.26, "semantic": 0.22, "tfidf": 0.10},
+    "spaces": {"spaces": 0.70, "source_tags": 0.26, "semantic": 0.22, "tfidf": 0.10},
+    "context": {
+      "motivation": 0.45, "pace_mood": 0.35, "sessions": 0.20, "source_tags": 0.24,
+      "semantic": 0.22, "tfidf": 0.10
+    },
+    "explore": {
+      "mechanics": 0.45, "actions": 0.15, "skills": 0.10, "semantic": 0.33,
+      "source_tags": 0.22, "tfidf": 0.12
+    }
+  }
+}

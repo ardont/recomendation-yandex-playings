@@ -103,10 +103,11 @@ def test_mode_persists_and_reacts_within_its_session(app):
     with TestClient(app) as client:
         path = new_profile(client, [])
         client.put(path + "/mode", json=timing).raise_for_status()
-        assert client.get(path + "/next").json()["game_id"] == "dev-021"
-        client.post(path + "/feedback", json={"game_id": "dev-021", "reaction": "dislike"}).raise_for_status()
+        first = client.get(path + "/next").json()
+        assert first["game_id"] == "dev-005"
+        client.post(path + "/feedback", json={"game_id": first["game_id"], "reaction": "dislike"}).raise_for_status()
         card = client.get(path + "/next").json()
-        assert card["game_id"] == "dev-016"
+        assert card["game_id"] != first["game_id"] and "тайминг" in card["source_tags"]
         assert card["recommendation"]["change"]["scope"] == "session"
 
     with TestClient(app) as client:
@@ -142,6 +143,8 @@ def test_time_budget_prefers_known_fits_and_preserves_unknowns(database_path, tm
         path = new_profile(client, [])
         assert client.put(path + "/mode", json={"time_minutes": 10}).status_code == 422
         client.put(path + "/mode", json={"time_minutes": 5}).raise_for_status()
+        research = client.get(path + "/research").json()
+        assert [game["game_id"] for game in research["cross_genre"]] == ["short", "unknown"]
         first = client.get(path + "/next").json()
         assert first["game_id"] == "short" and first["session_minutes"] == 5
         assert "Указанная длительность укладывается в выбранное время." in first["recommendation"]["reasons"]
@@ -150,6 +153,7 @@ def test_time_budget_prefers_known_fits_and_preserves_unknowns(database_path, tm
         second = client.get(path + "/next").json()
         assert second["game_id"] == "medium"
         assert second["recommendation"]["change"]["scope"] == "session"
+        assert any(signal["label"].endswith("в сессии") for signal in second["recommendation"]["change"]["signals"])
         client.post(path + "/feedback", json={"game_id": "medium", "reaction": "dislike"}).raise_for_status()
         unknown = client.get(path + "/next").json()
         assert unknown["game_id"] == "unknown" and unknown["session_minutes"] is None

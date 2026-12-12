@@ -126,6 +126,7 @@ h1, h2 { margin: 0; overflow-wrap: anywhere; }
   overflow-wrap: anywhere;
 }
 .game-body .game-duration { font-size: .875rem; }
+.game-unknown { margin: 0 0 12px; color: var(--subtle); font-size: .875rem; }
 .game-explanation { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--line); }
 .game-explanation summary { font-weight: 650; }
 .game-explanation ul { margin: 9px 0 0; padding-left: 20px; }
@@ -268,6 +269,22 @@ dialog::backdrop { background: #100d18bf; }
 .demo-page { display: grid; place-items: center; padding: 24px; }
 .demo-panel { max-width: 560px; padding: clamp(18px, 5vw, 35px); }
 .demo-panel h1 { font-size: clamp(1.8rem, 5vw, 3rem); }
+
+.research-panel { padding: clamp(14px, 3vw, 23px); margin-block: 14px; }
+.research-panel h2 { font-size: 1.25rem; }
+.research-note, .research-panel details p { color: var(--subtle); overflow-wrap: anywhere; }
+.research-profiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.research-profiles h3 { margin-bottom: 5px; font-size: 1rem; }
+.research-profiles dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; }
+.research-profiles dd { margin: 0; color: var(--subtle); }
+.research-scroll { overflow-x: auto; }
+.research-scroll table { width: 100%; min-width: 590px; border-collapse: collapse; font-size: .9rem; }
+.research-scroll td, .research-scroll th { padding: 8px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.research-scroll td:nth-child(2), .research-scroll td:nth-child(3), .research-scroll td:nth-child(4) { font-variant-numeric: tabular-nums; }
+.research-panel summary { font-weight: 650; }
+.research-panel details p, .research-panel details ul { margin-block: 5px; font-size: .86rem; }
+.research-cross { padding-left: 20px; }
+.research-cross > li { margin-top: 8px; }
 
 @media (max-width: 740px) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 13px; }

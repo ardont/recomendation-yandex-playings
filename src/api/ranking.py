@@ -1,7 +1,8 @@
 from dataclasses import dataclass
-from typing import Literal, TypedDict
+from typing import Literal
 
 from pydantic import BaseModel
+from typing_extensions import TypedDict
 
 Reaction = Literal["like", "dislike"]
 
@@ -12,13 +13,24 @@ class Profile(TypedDict):
     dislikes: list[str]
 
 
+class FeatureInfluence(TypedDict):
+    id: str
+    title: str
+    value: float
+
+
+class Contribution(TypedDict):
+    block: str
+    label: str
+    value: float
+    feature: FeatureInfluence | None
+
+
 class RankedGame(TypedDict):
     game_id: str
     score: float
     reasons: list[str]
-    blocks: dict[str, float]
-    genres: dict[str, float]
-    tags: dict[str, float]
+    contributions: list[Contribution]
 
 
 class Influence(BaseModel):
@@ -48,11 +60,11 @@ class RecentFeedback:
     reaction: Reaction
     temporary: bool
 
-    def previous_profile(self, profile: Profile) -> Profile:
+    def without_reaction(self, profile: Profile, session: Profile) -> tuple[Profile, Profile]:
         key = "likes" if self.reaction == "like" else "dislikes"
-        previous = profile.copy()
+        previous = (session if self.temporary else profile).copy()
         previous[key] = [game_id for game_id in previous[key] if game_id != self.game_id]
-        return previous
+        return (profile, previous) if self.temporary else (previous, session)
 
 
 def influences(values: dict[str, float], labels: dict[str, str], limit: int = 3) -> list[Influence]:
@@ -64,9 +76,9 @@ def influences(values: dict[str, float], labels: dict[str, str], limit: int = 3)
     ]
 
 
-BLOCK_NAMES = {"text": "Описание", "genres": "Жанры", "taxonomy": "Игровые характеристики"}
 POSITIVE_BLOCK_REASONS = {
-    "text": "Описание похоже на игры, которые вы оценивали.",
+    "tfidf": "Описание похоже на игры, которые вы оценивали.",
     "genres": "Жанры совпали с вашими интересами.",
-    "taxonomy": "Игровые характеристики совпали с вашими интересами.",
+    "semantic": "По смыслу игра близка к тем, которые вы оценивали.",
+    "source_tags": "Исходные теги совпали с вашими интересами.",
 }

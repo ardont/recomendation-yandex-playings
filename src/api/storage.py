@@ -1,7 +1,8 @@
 import json
 import sqlite3
-from collections.abc import Iterator
+from collections.abc import Collection, Iterator
 from contextlib import closing, contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 from uuid import uuid4
 
@@ -55,6 +56,16 @@ CREATE TABLE IF NOT EXISTS recommendation_explanations (
 );
 COMMIT;
 """
+
+
+@dataclass
+class RankingState:
+    selection: ModeSelection
+    profile: Profile
+    session: Profile
+    excluded: set[str]
+    feedback: RecentFeedback | None
+    just_rated: bool
 
 
 class Store:
@@ -159,32 +170,11 @@ class Store:
                 ).fetchone()
                 return current, Explanation.model_validate_json(saved["explanation"]) if saved else None
 
-            selection = self.mode_selection(row)
-            profile: Profile = {"genres": json.loads(row["genres"]), "likes": [], "dislikes": []}
-            session: Profile = {"genres": [], "likes": [], "dislikes": []}
-            excluded = set()
-            last_feedback = None
-            events = db.execute(
-                """SELECT kind, game_id, reaction, mode_feedback.session_id FROM events
-                   LEFT JOIN mode_feedback ON mode_feedback.feedback_sequence = events.sequence
-                   WHERE profile_id = ? AND kind IN ('impression', 'feedback')
-                   ORDER BY sequence""",
-                (profile_id,),
+            state = self.ranking_state(db, profile_id, row, modes.catalog.games)
+            recommendation = modes.recommend(
+                state.selection, state.profile, state.session, state.excluded,
+                state.feedback if state.just_rated else None,
             )
-            for kind, game_id, reaction, session_id in events:
-                if kind == "impression":
-                    excluded.add(game_id)
-                    last_feedback = None
-                elif game_id in modes.catalog.games:
-                    key = "likes" if reaction == "like" else "dislikes"
-                    if session_id is None:
-                        profile[key].append(game_id)
-                    elif session_id == row["mode_session_id"]:
-                        session[key].append(game_id)
-                    if session_id == row["mode_session_id"]:
-                        last_feedback = RecentFeedback(game_id, reaction, selection.temporary)
-
-            recommendation = modes.recommend(selection, profile, session, excluded, last_feedback)
             current = None
             if recommendation is not None:
                 current, explanation = recommendation
@@ -198,6 +188,41 @@ class Store:
                 (current, profile_id),
             )
             return recommendation
+
+    def research_state(self, profile_id: str, game_ids: Collection[str]) -> RankingState:
+        with self.connect() as db:
+            db.execute("BEGIN")
+            return self.ranking_state(db, profile_id, self.profile_row(db, profile_id), game_ids)
+
+    def ranking_state(
+        self, db: sqlite3.Connection, profile_id: str, row: sqlite3.Row, game_ids: Collection[str],
+    ) -> RankingState:
+        selection = self.mode_selection(row)
+        profile: Profile = {"genres": json.loads(row["genres"]), "likes": [], "dislikes": []}
+        session: Profile = {"genres": [], "likes": [], "dislikes": []}
+        excluded = set()
+        feedback = None
+        just_rated = False
+        events = db.execute(
+            """SELECT kind, game_id, reaction, mode_feedback.session_id FROM events
+               LEFT JOIN mode_feedback ON mode_feedback.feedback_sequence = events.sequence
+               WHERE profile_id = ? AND kind IN ('impression', 'feedback') ORDER BY sequence""",
+            (profile_id,),
+        )
+        for kind, game_id, reaction, session_id in events:
+            if kind == "impression":
+                excluded.add(game_id)
+                just_rated = False
+            elif game_id in game_ids:
+                key = "likes" if reaction == "like" else "dislikes"
+                if session_id is None:
+                    profile[key].append(game_id)
+                elif session_id == row["mode_session_id"]:
+                    session[key].append(game_id)
+                if session_id == row["mode_session_id"]:
+                    feedback = RecentFeedback(game_id, reaction, selection.temporary)
+                    just_rated = True
+        return RankingState(selection, profile, session, excluded, feedback, just_rated)
 
     def feedback(
         self, profile_id: str, game_id: str, reaction: str, event_id: str | None

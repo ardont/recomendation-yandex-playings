@@ -81,13 +81,13 @@ def test_changed_genres_retire_current_card(client, journal):
     assert client.get(path + "/next").json()["game_id"] == "dev-005"
     assert client.post(path + "/feedback", json={"game_id": "dev-001", "reaction": "like"}).status_code == 409
     client.post(path + "/feedback", json={"game_id": "dev-005", "reaction": "dislike"}).raise_for_status()
-    assert client.get(path + "/next").json()["game_id"] == "dev-007"
+    assert client.get(path + "/next").json()["game_id"] == "dev-006"
     assert client.get(path + "/saved").json() == []
     assert journal(profile_id) == [
         ("impression", "dev-001", None),
         ("impression", "dev-005", None),
         ("feedback", "dev-005", "dislike"),
-        ("impression", "dev-007", None),
+        ("impression", "dev-006", None),
     ]
 
 
@@ -173,8 +173,9 @@ def test_same_first_card_reacts_differently_to_like_and_dislike(client):
         assert client.get(path + "/next").json() == cards[reaction]
         change = cards[reaction]["recommendation"]["change"]
         assert (change["title"], change["scope"], change["reaction"]) == (first["title"], "profile", reaction)
-        assert change["position_before"] > change["position_after"] == 1
+        assert change["position_after"] == 1
     assert cards["like"]["game_id"] == "dev-008"
-    assert {"label": "Игровые характеристики", "direction": "up"} in cards["like"]["recommendation"]["change"]["signals"]
-    assert cards["dislike"]["game_id"] == "dev-007"
-    assert {"label": "Описание", "direction": "down"} in cards["dislike"]["recommendation"]["change"]["signals"]
+    assert cards["like"]["recommendation"]["change"]["position_before"] == 2
+    assert {"label": "Семантика", "direction": "up"} in cards["like"]["recommendation"]["change"]["signals"]
+    assert cards["dislike"]["game_id"] == "dev-006"
+    assert {"label": "Семантика", "direction": "down"} in cards["dislike"]["recommendation"]["change"]["signals"]

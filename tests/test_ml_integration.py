@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from src.api.artifacts import BUNDLED_ARTIFACTS, load_artifacts
 from src.api.catalog import Catalog
 from src.api.main import create_app
-from src.recommender.engine import RecommendationEngine
+from src.recommender.engine import TAXONOMY_BLOCKS, RecommendationEngine
 
 
 def test_bundled_artifacts_cover_shared_catalog(catalog_path):
@@ -16,6 +16,9 @@ def test_bundled_artifacts_cover_shared_catalog(catalog_path):
     assert {row.game_id for row in artifacts.rows} == set(catalog.games)
     assert len(artifacts.tags) == 31
     assert sum(bool(row.scores) for row in artifacts.rows) == 25
+    assert {len(row.semantic_embedding) for row in artifacts.rows} == {384}
+    assert all("MiniLM" in row.semantic_model_version for row in artifacts.rows)
+    assert all(set(row.source_tag_titles) == set(catalog.games[row.game_id].source_tags) for row in artifacts.rows)
 
 
 def test_fallback_uses_actual_tfidf_and_genres(database_path, tmp_path, monkeypatch):
@@ -23,7 +26,8 @@ def test_fallback_uses_actual_tfidf_and_genres(database_path, tmp_path, monkeypa
     with TestClient(create_app(database_path=database_path)) as client:
         engine = client.app.state.product.modes.engine
         assert isinstance(engine, RecommendationEngine)
-        assert engine.tags.shape[1] == 0
+        assert not engine.blocks["semantic"].known.any()
+        assert not engine.blocks["legacy_taxonomy"].known.any()
         path = "/api/profiles/" + client.post("/api/profiles").json()["profile_id"]
         client.put(path + "/genres", json={"genres": ["race"]}).raise_for_status()
         first = client.get(path + "/next").json()
@@ -32,7 +36,15 @@ def test_fallback_uses_actual_tfidf_and_genres(database_path, tmp_path, monkeypa
         ranked = engine.rank({"genres": ["race"], "likes": [first["game_id"]], "dislikes": []}, {first["game_id"]})
         assert card["game_id"] == ranked[0]["game_id"]
         assert any("TF-IDF" in reason for reason in ranked[0]["reasons"])
-        assert card["recommendation"]["change"]["signals"] == [{"label": "Описание", "direction": "up"}]
+        assert card["recommendation"]["change"]["signals"] == [{"label": "Текст (TF-IDF)", "direction": "up"}]
+        assert card["unknown_characteristics"] is None
+        debug = client.get(path + "/research").json()
+        assert debug["coverage"]["semantic"] == 0
+        assert {item["block"] for item in debug["interests"]} == {"tfidf", "genres"}
+        client.put(path + "/mode", json={"kind": "mechanics", "filters": {"mechanics": "timing"}}).raise_for_status()
+        assert "тайминг" in client.get(path + "/next").json()["source_tags"]
+        debug = client.get(path + "/research").json()
+        assert {item["block"].removeprefix("session.") for item in debug["interests"]} == {"tfidf", "genres"}
 
 
 @pytest.mark.parametrize(
@@ -87,23 +99,29 @@ def test_partial_features_and_external_launch(database_path, tmp_path, monkeypat
         assert second["game_id"] == "b"
         engine = client.app.state.product.modes.engine
         scored = engine.rank_details({"genres": [], "likes": ["a"], "dislikes": []}, {"a"})[0]
-        assert scored["blocks"]["taxonomy"] == 0
-        assert scored["blocks"]["text"] > 0 and scored["blocks"]["genres"] > 0
+        assert {part["block"] for part in scored["contributions"]} == {"tfidf", "genres"}
+        assert all(part["value"] > 0 for part in scored["contributions"])
 
 
 def test_detailed_feature_contributions_add_up(catalog_path):
     catalog = Catalog(catalog_path)
     artifacts = load_artifacts(catalog)
-    engine = RecommendationEngine(catalog.rows, [row.model_dump() for row in artifacts.rows])
+    engine = RecommendationEngine(catalog.rows, artifacts.engine_rows())
     profile = {"genres": ["role"], "likes": ["dev-025"], "dislikes": []}
     excluded = set(catalog.games) - {"dev-031"}
     plain, = engine.rank(profile, excluded)
     detailed, = engine.rank_details(profile, excluded)
     assert plain == {key: detailed[key] for key in plain}
-    assert detailed["score"] == pytest.approx(sum(detailed["blocks"].values()))
-    assert sum(detailed["genres"].values()) == pytest.approx(detailed["blocks"]["genres"])
-    assert sum(detailed["tags"].values()) == pytest.approx(detailed["blocks"]["taxonomy"])
-    assert detailed["tags"]["mechanics.crafting"] > 0
+    parts = {part["block"]: part for part in detailed["contributions"]}
+    assert detailed["score"] == pytest.approx(sum(part["value"] for part in parts.values()))
+    assert {"semantic", "mechanics"} <= parts.keys()
+    assert parts["mechanics"]["feature"]["id"] == "mechanics.crafting"
+    assert parts["mechanics"]["feature"]["value"] > 0
+    ablated, = engine.rank_details(profile, excluded, include_taxonomy=False)
+    assert {
+        part["block"] for part in ablated["contributions"]
+    } == parts.keys() - TAXONOMY_BLOCKS
+    assert detailed["score"] > ablated["score"]
 
 
 def test_mode_uses_model_tag_beyond_catalog_tags(client):
@@ -112,4 +130,5 @@ def test_mode_uses_model_tag_beyond_catalog_tags(client):
     client.put(path + "/mode", json={"kind": "spaces", "filters": {"spaces": "garden"}}).raise_for_status()
     game = client.get(path + "/next").json()
     assert game["game_id"] == "dev-011" and "сад" not in game["source_tags"]
-    assert "Игровые характеристики совпали с вашими интересами." in game["recommendation"]["reasons"]
+    assert "Подходит по выбору «Сад»." in game["recommendation"]["reasons"]
+    assert "Сад и участок" not in game["unknown_characteristics"]
