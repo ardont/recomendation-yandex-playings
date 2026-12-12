@@ -1,0 +1,249 @@
+{
+  "stage4": {
+    "commit": "dc66ede0d7cefe0c18fd9621ea4e8faed9367cbb",
+    "sha256": {
+      "catalog.json": "05756d248036aa97e46593c508b95584daf7b02f7f0826ed52132e51cb5eea71",
+      "profiles.json": "980318bb4d266a4ed3d2ec5991e65d5ad66538e17304ac9b47b831c332360ee7",
+      "splits.json": "a01222cddca265f7d4791901a044a7d5f8d2841bfd4de48772238830e2f41ddb"
+    },
+    "summary": {
+      "games": 120,
+      "genres": {
+        "adventure": 12,
+        "arcade": 9,
+        "cards": 3,
+        "casual": 10,
+        "economic": 4,
+        "educational": 7,
+        "horrors": 1,
+        "musical": 4,
+        "novels": 5,
+        "puzzles": 14,
+        "race": 4,
+        "role": 7,
+        "simulator": 17,
+        "sports": 6,
+        "strategy": 11,
+        "tabletop": 6
+      },
+      "splits": {
+        "feedback": 24,
+        "development": 32,
+        "holdout": 64
+      },
+      "profiles": {
+        "deduction": {
+          "development": {
+            "positives": 6,
+            "hard_negatives": 4
+          },
+          "holdout": {
+            "positives": 11,
+            "hard_negatives": 8
+          }
+        },
+        "logistics": {
+          "development": {
+            "positives": 7,
+            "hard_negatives": 4
+          },
+          "holdout": {
+            "positives": 11,
+            "hard_negatives": 6
+          }
+        },
+        "steering": {
+          "development": {
+            "positives": 6,
+            "hard_negatives": 4
+          },
+          "holdout": {
+            "positives": 10,
+            "hard_negatives": 6
+          }
+        },
+        "collection": {
+          "development": {
+            "positives": 6,
+            "hard_negatives": 4
+          },
+          "holdout": {
+            "positives": 9,
+            "hard_negatives": 6
+          }
+        },
+        "craft": {
+          "development": {
+            "positives": 8,
+            "hard_negatives": 4
+          },
+          "holdout": {
+            "positives": 9,
+            "hard_negatives": 6
+          }
+        },
+        "rhythm": {
+          "development": {
+            "positives": 6,
+            "hard_negatives": 4
+          },
+          "holdout": {
+            "positives": 9,
+            "hard_negatives": 6
+          }
+        },
+        "exploration": {
+          "development": {
+            "positives": 9,
+            "hard_negatives": 4
+          },
+          "holdout": {
+            "positives": 12,
+            "hard_negatives": 6
+          }
+        },
+        "cooperation": {
+          "development": {
+            "positives": 9,
+            "hard_negatives": 4
+          },
+          "holdout": {
+            "positives": 11,
+            "hard_negatives": 6
+          }
+        }
+      },
+      "contrasts": 7,
+      "scenarios": 5
+    },
+    "blind_review_items": 808,
+    "cross_split_text_matches": [],
+    "text_matches_within_splits": [
+      {
+        "left": {
+          "game_id": "ext-014",
+          "field": "description"
+        },
+        "right": {
+          "game_id": "ext-091",
+          "field": "description"
+        },
+        "exact": false,
+        "shared_4grams": 8,
+        "shorter_coverage": 0.4706
+      },
+      {
+        "left": {
+          "game_id": "ext-053",
+          "field": "how_to_play"
+        },
+        "right": {
+          "game_id": "ext-094",
+          "field": "how_to_play"
+        },
+        "exact": false,
+        "shared_4grams": 5,
+        "shorter_coverage": 0.4167
+      },
+      {
+        "left": {
+          "game_id": "ext-102",
+          "field": "description"
+        },
+        "right": {
+          "game_id": "ext-112",
+          "field": "description"
+        },
+        "exact": false,
+        "shared_4grams": 6,
+        "shorter_coverage": 0.4286
+      }
+    ],
+    "previous_unique_game_ids_checked": 84,
+    "cross_genre_scenarios": {
+      "race-to-steering": {
+        "eligible": 62,
+        "positive": 8,
+        "hard_negative": 6
+      },
+      "puzzles-to-investigation": {
+        "eligible": 56,
+        "positive": 6,
+        "hard_negative": 5
+      }
+    },
+    "published_query_log": {
+      "commit": "ddd35190a1a74ccf4cccde4410441a4896ed6fd9",
+      "path": "data/experiments/stage4/extended/exploration_results.json",
+      "sha256": "3a3b46e0d82e257d3bec3da3ffbb56ee29b137b33f19d49164d5e4a5b33ec496",
+      "active_steps_checked": 3200,
+      "fixed_rankings_checked": 224,
+      "out_of_pool_queries": 0
+    }
+  },
+  "overlap_method": {
+    "fields": [
+      "description",
+      "how_to_play"
+    ],
+    "normalization": "Unicode NFKC, casefold, ё→е, word tokenization",
+    "minimum_shared_word_4grams": 4,
+    "minimum_shorter_coverage": 0.3,
+    "exact_normalized_text_also_checked": true
+  },
+  "final": {
+    "dataset_id": "taxonomy-final-synthetic-v1",
+    "freeze_commit": "d35e528b8ccaef6387e3fb10788ac034cd375241",
+    "sha256": "10d65ffb69c1edec889bde6e4430935df716c9047c9a178527af9970eb964fe0",
+    "taxonomy": {
+      "commit": "ddd35190a1a74ccf4cccde4410441a4896ed6fd9",
+      "path": "data/fixtures/taxonomy_induction/taxonomy.json",
+      "sha256": "1df11247885d90bd9bc9313fa420da9c36bc667af079cdd8927192b11861560f",
+      "version": "0.2+73ab6ff64d55"
+    },
+    "previous_snapshots": {
+      "stage3_catalog": {
+        "commit": "6ddb67bf44463424af8bfd1c4995d7fc021e53c3",
+        "path": "data/fixtures/dev_catalog.json",
+        "sha256": "5c841e5d271655159c4772d09a4951289163827d07b03602a8a92607b2f8da8c",
+        "games": 32
+      },
+      "product_development": {
+        "commit": "f2b60ab90efd99e3d970a7537f5d8b0a2f4e5540",
+        "path": "data/fixtures/product_catalog.json",
+        "sha256": "38a3f57943fdb244aaf383d1991b15b632a5003c4e18ebcdeb440a90bad9a83d",
+        "games": 30
+      },
+      "taxonomy_stage3_holdout": {
+        "commit": "ddd35190a1a74ccf4cccde4410441a4896ed6fd9",
+        "path": "data/fixtures/taxonomy_stage3_holdout.json",
+        "sha256": "3d5a99fab2dc0e82e9d2e4f48886f6c22108b63b358c6b7a00feed2531ec20e5",
+        "games": 22
+      }
+    },
+    "previous_unique_game_ids_checked": 204,
+    "games": 24,
+    "reviewed_tags": 15,
+    "positive_by_tag": {
+      "mechanics.matching": 4,
+      "mechanics.resources": 4,
+      "mechanics.crafting": 3,
+      "skills.logic": 3,
+      "skills.timing": 4,
+      "motivation.progression": 3,
+      "motivation.collection": 4,
+      "actions.exploration": 4,
+      "actions.driving": 3,
+      "actions.assembly": 3,
+      "events.race": 3,
+      "spaces.outer_space": 3,
+      "spaces.city": 4,
+      "paces.fast": 3,
+      "sessions.short_round": 6
+    },
+    "positive_pairs": 54,
+    "negative_pairs": 306,
+    "documented_hard_negatives": 12,
+    "model_scored_in_audit": false
+  }
+}

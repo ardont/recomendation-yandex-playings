@@ -1,0 +1,281 @@
+{
+  "benchmark_id": "extended-synthetic-v1",
+  "synthetic": true,
+  "catalog_sha256": "05756d248036aa97e46593c508b95584daf7b02f7f0826ed52132e51cb5eea71",
+  "splits": {
+    "feedback": [
+      "ext-003",
+      "ext-007",
+      "ext-008",
+      "ext-012",
+      "ext-019",
+      "ext-026",
+      "ext-028",
+      "ext-029",
+      "ext-045",
+      "ext-057",
+      "ext-063",
+      "ext-065",
+      "ext-069",
+      "ext-070",
+      "ext-071",
+      "ext-087",
+      "ext-089",
+      "ext-090",
+      "ext-096",
+      "ext-101",
+      "ext-103",
+      "ext-105",
+      "ext-113",
+      "ext-120"
+    ],
+    "development": [
+      "ext-009",
+      "ext-010",
+      "ext-011",
+      "ext-016",
+      "ext-017",
+      "ext-020",
+      "ext-024",
+      "ext-025",
+      "ext-030",
+      "ext-035",
+      "ext-042",
+      "ext-044",
+      "ext-047",
+      "ext-050",
+      "ext-051",
+      "ext-052",
+      "ext-060",
+      "ext-073",
+      "ext-075",
+      "ext-076",
+      "ext-080",
+      "ext-083",
+      "ext-084",
+      "ext-085",
+      "ext-093",
+      "ext-095",
+      "ext-097",
+      "ext-106",
+      "ext-107",
+      "ext-109",
+      "ext-115",
+      "ext-119"
+    ],
+    "holdout": [
+      "ext-001",
+      "ext-002",
+      "ext-004",
+      "ext-005",
+      "ext-006",
+      "ext-013",
+      "ext-014",
+      "ext-015",
+      "ext-018",
+      "ext-021",
+      "ext-022",
+      "ext-023",
+      "ext-027",
+      "ext-031",
+      "ext-032",
+      "ext-033",
+      "ext-034",
+      "ext-036",
+      "ext-037",
+      "ext-038",
+      "ext-039",
+      "ext-040",
+      "ext-041",
+      "ext-043",
+      "ext-046",
+      "ext-048",
+      "ext-049",
+      "ext-053",
+      "ext-054",
+      "ext-055",
+      "ext-056",
+      "ext-058",
+      "ext-059",
+      "ext-061",
+      "ext-062",
+      "ext-064",
+      "ext-066",
+      "ext-067",
+      "ext-068",
+      "ext-072",
+      "ext-074",
+      "ext-077",
+      "ext-078",
+      "ext-079",
+      "ext-081",
+      "ext-082",
+      "ext-086",
+      "ext-088",
+      "ext-091",
+      "ext-092",
+      "ext-094",
+      "ext-098",
+      "ext-099",
+      "ext-100",
+      "ext-102",
+      "ext-104",
+      "ext-108",
+      "ext-110",
+      "ext-111",
+      "ext-112",
+      "ext-114",
+      "ext-116",
+      "ext-117",
+      "ext-118"
+    ]
+  },
+  "contrast_cases": [
+    {
+      "id": "theatre-signs",
+      "kind": "same_genre_distinct_mechanics",
+      "game_ids": [
+        "ext-023",
+        "ext-082"
+      ],
+      "shared": "Обе карточки используют жанр puzzles и знаки как основной предмет на экране.",
+      "difference": "В первой игре исключают невозможные варианты по уликам. Во второй повторяют показанные действия в такт."
+    },
+    {
+      "id": "side-drift",
+      "kind": "cross_genre_shared_mechanic",
+      "game_ids": [
+        "ext-081",
+        "ext-072"
+      ],
+      "shared": "Непрерывно менять направление и тягу, гасить боковой снос встречной поправкой.",
+      "difference": "Кольцевой заезд на карте относится к race, калибровка тяжёлой тележки относится к simulator."
+    },
+    {
+      "id": "polar-shift",
+      "kind": "similar_description_distinct_actions",
+      "game_ids": [
+        "ext-091",
+        "ext-014"
+      ],
+      "shared": "Одинаковое начало описания про дорогу на северную станцию и похожий контекст смены.",
+      "difference": "Диспетчер распределяет часы и горючее между бригадами. Водитель управляет тягой и скольжением снегохода."
+    },
+    {
+      "id": "herbarium",
+      "kind": "similar_description_distinct_actions",
+      "game_ids": [
+        "ext-112",
+        "ext-102"
+      ],
+      "shared": "Одинаковое начало описания про лоджию и листья для городского гербария.",
+      "difference": "В гербарии пополняют постоянные серии. В ритмическом раунде нажимают на силуэты в повторяющиеся доли."
+    },
+    {
+      "id": "working-assemblies",
+      "kind": "distinct_description_shared_experience",
+      "game_ids": [
+        "ext-077",
+        "ext-117"
+      ],
+      "shared": "Подобрать совместимые детали, собрать рабочий механизм, испытать его и исправить узел.",
+      "difference": "В одном случае описана театральная тень, в другом распределение нагретой воды на глубокой ферме."
+    },
+    {
+      "id": "port-seven-lanterns",
+      "kind": "same_setting_distinct_skills",
+      "game_ids": [
+        "ext-048",
+        "ext-099"
+      ],
+      "shared": "Обе игры происходят в порту Семи Фонарей около мест швартовки.",
+      "difference": "В первой нужен вывод по квитанциям и времени отливов. Во второй нужны непрерывные точные поправки курса и тяги."
+    },
+    {
+      "id": "bells-tempo",
+      "kind": "same_mechanic_distinct_pace",
+      "game_ids": [
+        "ext-053",
+        "ext-094"
+      ],
+      "shared": "Один и тот же цикл нажатий под повторяющимся световым рисунком.",
+      "difference": "В медленной версии 60 ударов в минуту и есть паузы. В быстрой версии 150 ударов в минуту и непрерывная обязательная серия."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "cold-guest",
+      "kind": "cold_start",
+      "split": "holdout",
+      "profile_id": null,
+      "genres": [],
+      "feedback_prefix": 0,
+      "check": "stable_order_and_unique_ids"
+    },
+    {
+      "id": "cold-stated-genre",
+      "kind": "cold_start",
+      "split": "holdout",
+      "profile_id": "deduction",
+      "genres": [
+        "puzzles"
+      ],
+      "feedback_prefix": 0,
+      "check": "precision_at_5"
+    },
+    {
+      "id": "race-to-steering",
+      "kind": "cross_genre",
+      "split": "holdout",
+      "profile_id": "steering",
+      "feedback_prefix": 5,
+      "exclude_genres": [
+        "race"
+      ],
+      "minimum_relevant": 5,
+      "check": "precision_at_5"
+    },
+    {
+      "id": "puzzles-to-investigation",
+      "kind": "cross_genre",
+      "split": "holdout",
+      "profile_id": "deduction",
+      "feedback_prefix": 5,
+      "exclude_genres": [
+        "puzzles"
+      ],
+      "minimum_relevant": 5,
+      "check": "precision_at_5"
+    },
+    {
+      "id": "rhythm-to-quiet-collection",
+      "kind": "session_shift",
+      "split": "holdout",
+      "check": "precision_at_5_per_phase",
+      "context": {
+        "goal": "Собрать несколько недостающих предметов в спокойной игре",
+        "mood": "calm"
+      },
+      "phases": [
+        {
+          "phase": "before",
+          "scope": "long_term",
+          "profile_id": "rhythm",
+          "feedback_prefix": 5
+        },
+        {
+          "phase": "during",
+          "scope": "session",
+          "profile_id": "collection",
+          "feedback_prefix": 3
+        },
+        {
+          "phase": "after",
+          "scope": "long_term",
+          "profile_id": "rhythm",
+          "feedback_prefix": 5
+        }
+      ]
+    }
+  ]
+}
