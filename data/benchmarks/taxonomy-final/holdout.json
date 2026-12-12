@@ -1,0 +1,890 @@
+{
+  "dataset_id": "taxonomy-final-synthetic-v1",
+  "synthetic": true,
+  "split": "test",
+  "label_status": "editorial_single_pass",
+  "reviewed_tags": [
+    "mechanics.matching",
+    "mechanics.resources",
+    "mechanics.crafting",
+    "skills.logic",
+    "skills.timing",
+    "motivation.progression",
+    "motivation.collection",
+    "actions.exploration",
+    "actions.driving",
+    "actions.assembly",
+    "events.race",
+    "spaces.outer_space",
+    "spaces.city",
+    "paces.fast",
+    "sessions.short_round"
+  ],
+  "games": [
+    {
+      "game_id": "tax-final-01",
+      "title": "Сцепка под уклоном",
+      "description": "На учебном полигоне машины с сочленённой рамой проходят заезд от стартовой линии до финиша. В каждом сорокасекундном заезде створы сужаются всё быстрее.",
+      "genres": [
+        "race"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-01",
+      "image_url": null,
+      "how_to_play": "Ведите машину газом и рулём. Кратко нажимайте сцепление в момент вспышки у ворот, иначе створ не засчитается.",
+      "source_tags": [
+        "катки",
+        "слалом",
+        "наклон"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-01",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "actions.driving",
+        "events.race",
+        "skills.timing",
+        "paces.fast",
+        "sessions.short_round"
+      ],
+      "evidence": {
+        "actions.driving": {
+          "field": "how_to_play",
+          "quote": "Ведите машину газом и рулём."
+        },
+        "events.race": {
+          "field": "description",
+          "quote": "проходят заезд от стартовой линии до финиша"
+        },
+        "skills.timing": {
+          "field": "how_to_play",
+          "quote": "в момент вспышки у ворот"
+        },
+        "paces.fast": {
+          "field": "description",
+          "quote": "створы сужаются всё быстрее"
+        },
+        "sessions.short_round": {
+          "field": "description",
+          "quote": "В каждом сорокасекундном заезде"
+        }
+      },
+      "hard_negatives": {}
+    },
+    {
+      "game_id": "tax-final-02",
+      "title": "Дорожная смена на арках",
+      "description": "Ночная гонка проходит по городским улицам и путепроводам. После успешного двухминутного заезда открывается другой район с новой трассой.",
+      "genres": [
+        "race"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-02",
+      "image_url": null,
+      "how_to_play": "Со старта до финиша управляйте тяговым скутером рулём и тормозом. Между попытками возвращайтесь в гараж.",
+      "source_tags": [
+        "мокрый асфальт",
+        "номер заезда",
+        "ворота"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-02",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "actions.driving",
+        "events.race",
+        "spaces.city",
+        "motivation.progression",
+        "sessions.short_round"
+      ],
+      "evidence": {
+        "actions.driving": {
+          "field": "how_to_play",
+          "quote": "управляйте тяговым скутером рулём и тормозом"
+        },
+        "events.race": {
+          "field": "how_to_play",
+          "quote": "Со старта до финиша"
+        },
+        "spaces.city": {
+          "field": "description",
+          "quote": "по городским улицам и путепроводам"
+        },
+        "motivation.progression": {
+          "field": "description",
+          "quote": "открывается другой район с новой трассой"
+        },
+        "sessions.short_round": {
+          "field": "description",
+          "quote": "После успешного двухминутного заезда"
+        }
+      },
+      "hard_negatives": {}
+    },
+    {
+      "game_id": "tax-final-03",
+      "title": "Шлифовщик дворового льда",
+      "description": "В городских дворах комья льда мешают открыть ворота. У уборочной машины тяжёлый задний ход. Возле узкого прохода приходится снижать скорость.",
+      "genres": [
+        "simulator"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-03",
+      "image_url": null,
+      "how_to_play": "Поворачивайте руль и меняйте тягу машины, пока выравниваете её вдоль бордюра. Соскоблите лёд у каждого въезда в своём темпе.",
+      "source_tags": [
+        "ледорез",
+        "дворы",
+        "снегоуборка"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-03",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "actions.driving",
+        "spaces.city"
+      ],
+      "evidence": {
+        "actions.driving": {
+          "field": "how_to_play",
+          "quote": "Поворачивайте руль и меняйте тягу машины"
+        },
+        "spaces.city": {
+          "field": "description",
+          "quote": "В городских дворах"
+        }
+      },
+      "hard_negatives": {
+        "events.race": "Уборка дворов продолжается в своём темпе. Старт, финиш и заезд отсутствуют."
+      }
+    },
+    {
+      "game_id": "tax-final-04",
+      "title": "Поток между спутниками",
+      "description": "На орбите внешней планеты идут шестидесятисекундные заезды световых капсул. Мимо капсулы всё быстрее проходят мигающие створы.",
+      "genres": [
+        "arcade"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-04",
+      "image_url": null,
+      "how_to_play": "Запустите капсулу со стартовой дуги. У каждого створа на мгновение загорается белый сектор. Нажмите импульс в этот момент и дотяните капсулу до финиша.",
+      "source_tags": [
+        "фотореле",
+        "орбита",
+        "импульсы"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-04",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "events.race",
+        "skills.timing",
+        "paces.fast",
+        "sessions.short_round",
+        "spaces.outer_space"
+      ],
+      "evidence": {
+        "events.race": {
+          "field": "description",
+          "quote": "идут шестидесятисекундные заезды световых капсул"
+        },
+        "skills.timing": {
+          "field": "how_to_play",
+          "quote": "Нажмите импульс в этот момент"
+        },
+        "paces.fast": {
+          "field": "description",
+          "quote": "всё быстрее проходят мигающие створы"
+        },
+        "sessions.short_round": {
+          "field": "description",
+          "quote": "шестидесятисекундные заезды световых капсул"
+        },
+        "spaces.outer_space": {
+          "field": "description",
+          "quote": "На орбите внешней планеты"
+        }
+      },
+      "hard_negatives": {
+        "actions.driving": "Капсула получает импульсы на орбите. Игрок не ведёт наземный транспорт."
+      }
+    },
+    {
+      "game_id": "tax-final-05",
+      "title": "Между двумя конечными",
+      "description": "В городских кварталах два маршрута трамвая используют общий ремонтный бокс. Несколько вагонов приходится снимать с линий по очереди.",
+      "genres": [
+        "strategy"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-05",
+      "image_url": null,
+      "how_to_play": "Разделите ограниченный запас подвижного состава и ремонтных мест между двумя линиями. Выпуск лишнего вагона на одной линии увеличивает ожидание другой.",
+      "source_tags": [
+        "вагоны",
+        "ремонт",
+        "смены"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-05",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "mechanics.resources",
+        "spaces.city"
+      ],
+      "evidence": {
+        "mechanics.resources": {
+          "field": "how_to_play",
+          "quote": "Разделите ограниченный запас подвижного состава и ремонтных мест между двумя линиями."
+        },
+        "spaces.city": {
+          "field": "description",
+          "quote": "В городских кварталах"
+        }
+      },
+      "hard_negatives": {
+        "actions.driving": "Нужно назначать вагоны на линии, а не управлять движением вагона.",
+        "skills.timing": "Ожидание линии следует из распределения вагонов, краткого окна ввода нет."
+      }
+    },
+    {
+      "game_id": "tax-final-06",
+      "title": "Зольные очаги",
+      "description": "В долине три посёлка одновременно просят подвоза топливных мешков. Склад больше не принимает заявки, когда запас заканчивается.",
+      "genres": [
+        "economic"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-06",
+      "image_url": null,
+      "how_to_play": "Разделите общий запас топлива и грузчиков между тремя посёлками. После выдачи первой партии решите, какие работы отложить ради отопления остальных.",
+      "source_tags": [
+        "бюджет",
+        "резерв",
+        "обогрев"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-06",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "mechanics.resources"
+      ],
+      "evidence": {
+        "mechanics.resources": {
+          "field": "how_to_play",
+          "quote": "Разделите общий запас топлива и грузчиков между тремя посёлками."
+        }
+      },
+      "hard_negatives": {}
+    },
+    {
+      "game_id": "tax-final-07",
+      "title": "Пробоприёмник Тритона",
+      "description": "В орбитальной лаборатории над Тритоном три контейнера без маркировки. Журнал температуры и контрольные метки сужают круг возможных назначений.",
+      "genres": [
+        "puzzles"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-07",
+      "image_url": null,
+      "how_to_play": "По обоим журналам исключите невозможные назначения. Вставьте капсулу в приёмник совместимой формы. Один раунд длится две минуты.",
+      "source_tags": [
+        "капсулы",
+        "допуски",
+        "показания"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-07",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "skills.logic",
+        "mechanics.matching",
+        "sessions.short_round",
+        "spaces.outer_space"
+      ],
+      "evidence": {
+        "skills.logic": {
+          "field": "how_to_play",
+          "quote": "По обоим журналам исключите невозможные назначения."
+        },
+        "mechanics.matching": {
+          "field": "how_to_play",
+          "quote": "Вставьте капсулу в приёмник совместимой формы."
+        },
+        "sessions.short_round": {
+          "field": "how_to_play",
+          "quote": "Один раунд длится две минуты."
+        },
+        "spaces.outer_space": {
+          "field": "description",
+          "quote": "В орбитальной лаборатории над Тритоном"
+        }
+      },
+      "hard_negatives": {}
+    },
+    {
+      "game_id": "tax-final-08",
+      "title": "Ошибка в карточке хранителя",
+      "description": "В зимнем хранилище обнаружился лишний подписанный журнал. Подпись выглядит убедительно, но в журналах выдачи есть два несовпадающих времени.",
+      "genres": [
+        "novels"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-08",
+      "image_url": null,
+      "how_to_play": "Сопоставьте времена выдачи и доступные ключи. Исключайте версию каждого свидетеля, которая противоречит записям, пока не найдёте один возможный подлог.",
+      "source_tags": [
+        "свидетельства",
+        "печати",
+        "порядок"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-08",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "skills.logic"
+      ],
+      "evidence": {
+        "skills.logic": {
+          "field": "how_to_play",
+          "quote": "Сопоставьте времена выдачи и доступные ключи. Исключайте версию каждого свидетеля, которая противоречит записям"
+        }
+      },
+      "hard_negatives": {}
+    },
+    {
+      "game_id": "tax-final-09",
+      "title": "Мостик на тыльной стороне",
+      "description": "В прогулочном заливе вымытые камешки выкладывают на узкую доску. Их выбирают за один заметный признак, рисунок виден сразу.",
+      "genres": [
+        "casual"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-09",
+      "image_url": null,
+      "how_to_play": "Соединяйте уже видимые пары камней с одинаковым рисунком. Подходящая пара исчезает, а правила не меняются.",
+      "source_tags": [
+        "цветовые пятна",
+        "камешки",
+        "пары"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-09",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "mechanics.matching"
+      ],
+      "evidence": {
+        "mechanics.matching": {
+          "field": "how_to_play",
+          "quote": "Соединяйте уже видимые пары камней с одинаковым рисунком."
+        }
+      },
+      "hard_negatives": {
+        "skills.logic": "Совпадение по одному видимому рисунку не требует выводить правило из нескольких ограничений.",
+        "motivation.progression": "Пары исчезают. Следующее правило или область не открывается."
+      }
+    },
+    {
+      "game_id": "tax-final-10",
+      "title": "Отливки северных крепостей",
+      "description": "Во дворе хранятся старые отливки с разными знаками. В постоянном альбоме у каждой крепости своя серия фигурных гнёзд.",
+      "genres": [
+        "cards"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-10",
+      "image_url": null,
+      "how_to_play": "Сопоставляйте рельеф отливки с контуром ячейки. Заполняйте пропуски в сериях и меняйте дубли. Альбом со всеми найденными знаками сохраняется.",
+      "source_tags": [
+        "серии",
+        "геральдика",
+        "альбом"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-10",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "mechanics.matching",
+        "motivation.collection"
+      ],
+      "evidence": {
+        "mechanics.matching": {
+          "field": "how_to_play",
+          "quote": "Сопоставляйте рельеф отливки с контуром ячейки."
+        },
+        "motivation.collection": {
+          "field": "how_to_play",
+          "quote": "Альбом со всеми найденными знаками сохраняется."
+        }
+      },
+      "hard_negatives": {
+        "actions.assembly": "Игрок помещает готовые отливки в альбом. Рабочее устройство не собирается."
+      }
+    },
+    {
+      "game_id": "tax-final-11",
+      "title": "Прожилки глиняного свистка",
+      "description": "Для ремонта печного свистка есть несколько кусков сырой глины и стержни. Новый свисток получается после обжига тонкостенной заготовки.",
+      "genres": [
+        "simulator"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-11",
+      "image_url": null,
+      "how_to_play": "Смешайте глину и песок по записанному рецепту, обожгите свисток, затем установите мундштук и клапан в их посадочные места.",
+      "source_tags": [
+        "заготовка",
+        "канал",
+        "мастерская"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-11",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "mechanics.crafting",
+        "actions.assembly"
+      ],
+      "evidence": {
+        "mechanics.crafting": {
+          "field": "how_to_play",
+          "quote": "Смешайте глину и песок по записанному рецепту, обожгите свисток"
+        },
+        "actions.assembly": {
+          "field": "how_to_play",
+          "quote": "установите мундштук и клапан в их посадочные места"
+        }
+      },
+      "hard_negatives": {}
+    },
+    {
+      "game_id": "tax-final-12",
+      "title": "Порошок на чашечке весов",
+      "description": "У гончаров остался один мерный пакет порошка. Для трёх цехов нужны растворы разной силы, а дополнительная партия задерживается.",
+      "genres": [
+        "economic"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-12",
+      "image_url": null,
+      "how_to_play": "Распределите ограниченный запас порошка между запросами цехов. По рецепту разведите и смешайте состав в нужных пропорциях, чтобы получить рабочий нейтрализатор.",
+      "source_tags": [
+        "доли",
+        "нейтрализация",
+        "заявки"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-12",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "mechanics.resources",
+        "mechanics.crafting"
+      ],
+      "evidence": {
+        "mechanics.resources": {
+          "field": "how_to_play",
+          "quote": "Распределите ограниченный запас порошка между запросами цехов."
+        },
+        "mechanics.crafting": {
+          "field": "how_to_play",
+          "quote": "По рецепту разведите и смешайте состав в нужных пропорциях, чтобы получить рабочий нейтрализатор."
+        }
+      },
+      "hard_negatives": {}
+    },
+    {
+      "game_id": "tax-final-13",
+      "title": "Грунтовка с шершавой крышкой",
+      "description": "Подмастерье получает один простой заказ на грунт. В книге указаны пропорции связующего и наполнителя, а другие заявки заперты до сдачи первой.",
+      "genres": [
+        "role"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-13",
+      "image_url": null,
+      "how_to_play": "Смешайте материалы по рецепту и дождитесь появления готовой грунтовки. За сданный заказ откроются следующие виды покрытия.",
+      "source_tags": [
+        "покрытия",
+        "наборы заказов",
+        "материалы"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-13",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "mechanics.crafting",
+        "motivation.progression"
+      ],
+      "evidence": {
+        "mechanics.crafting": {
+          "field": "how_to_play",
+          "quote": "Смешайте материалы по рецепту и дождитесь появления готовой грунтовки."
+        },
+        "motivation.progression": {
+          "field": "how_to_play",
+          "quote": "За сданный заказ откроются следующие виды покрытия."
+        }
+      },
+      "hard_negatives": {}
+    },
+    {
+      "game_id": "tax-final-14",
+      "title": "Резонатор у внешнего иллюминатора",
+      "description": "Бортовая мастерская дрейфует у спутника Сатурна. Разъёмы волноводов отличаются профилем, потерянный резонатор можно собрать из целых модулей.",
+      "genres": [
+        "puzzles"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-14",
+      "image_url": null,
+      "how_to_play": "Подберите волноводы с совпадающими разъёмами. Вставьте модули в монтажные направляющие и закрепите составной резонатор.",
+      "source_tags": [
+        "окантовка",
+        "волновод",
+        "закрепление"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-14",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "spaces.outer_space",
+        "mechanics.matching",
+        "actions.assembly"
+      ],
+      "evidence": {
+        "spaces.outer_space": {
+          "field": "description",
+          "quote": "Бортовая мастерская дрейфует у спутника Сатурна."
+        },
+        "mechanics.matching": {
+          "field": "how_to_play",
+          "quote": "Подберите волноводы с совпадающими разъёмами."
+        },
+        "actions.assembly": {
+          "field": "how_to_play",
+          "quote": "Вставьте модули в монтажные направляющие и закрепите составной резонатор."
+        }
+      },
+      "hard_negatives": {
+        "mechanics.crafting": "Готовые модули закрепляют друг с другом. Рецепт переработки материалов не описан."
+      }
+    },
+    {
+      "game_id": "tax-final-15",
+      "title": "Штифт между витками",
+      "description": "Пять штифтов лежат около разрезанного замка. В журнале разборки записан один запрет на глубину и два несовместимых порядка.",
+      "genres": [
+        "educational"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-15",
+      "image_url": null,
+      "how_to_play": "Вычеркните варианты размещения, которые нарушают хотя бы одно ограничение. Затем установите штифты и пружины в найденном порядке.",
+      "source_tags": [
+        "стенд",
+        "ограничения",
+        "узел"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-15",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "skills.logic",
+        "actions.assembly"
+      ],
+      "evidence": {
+        "skills.logic": {
+          "field": "how_to_play",
+          "quote": "Вычеркните варианты размещения, которые нарушают хотя бы одно ограничение."
+        },
+        "actions.assembly": {
+          "field": "how_to_play",
+          "quote": "установите штифты и пружины в найденном порядке"
+        }
+      },
+      "hard_negatives": {}
+    },
+    {
+      "game_id": "tax-final-16",
+      "title": "Крыши пустых кварталов",
+      "description": "На окраине города полузакрытые дворы отделены крышами мастерских. Старые водоотводы иногда ведут к неизвестным лестницам.",
+      "genres": [
+        "adventure"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-16",
+      "image_url": null,
+      "how_to_play": "Выбирайте дворы и обследуйте чердаки, чтобы найти скрытые проходы. После изучения первого квартала откроется следующий.",
+      "source_tags": [
+        "водонапорные колонки",
+        "маршруты",
+        "чердаки"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-16",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "spaces.city",
+        "actions.exploration",
+        "motivation.progression"
+      ],
+      "evidence": {
+        "spaces.city": {
+          "field": "description",
+          "quote": "На окраине города полузакрытые дворы отделены крышами мастерских."
+        },
+        "actions.exploration": {
+          "field": "how_to_play",
+          "quote": "Выбирайте дворы и обследуйте чердаки, чтобы найти скрытые проходы."
+        },
+        "motivation.progression": {
+          "field": "how_to_play",
+          "quote": "После изучения первого квартала откроется следующий."
+        }
+      },
+      "hard_negatives": {}
+    },
+    {
+      "game_id": "tax-final-17",
+      "title": "Поле гусиного стекла",
+      "description": "По реке выносит разные осколки старого жёлтого стекла. Лучшие места поиска скрыты за мелиоративными коробами.",
+      "genres": [
+        "adventure"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-17",
+      "image_url": null,
+      "how_to_play": "Выбирайте очередные участки и обследуйте скрытые карманы берега. Найденные виды осколков остаются в коллекции, пробелы отмечены в каталоге.",
+      "source_tags": [
+        "отмели",
+        "образцы",
+        "картотека"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-17",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "actions.exploration",
+        "motivation.collection"
+      ],
+      "evidence": {
+        "actions.exploration": {
+          "field": "how_to_play",
+          "quote": "Выбирайте очередные участки и обследуйте скрытые карманы берега."
+        },
+        "motivation.collection": {
+          "field": "how_to_play",
+          "quote": "Найденные виды осколков остаются в коллекции, пробелы отмечены в каталоге."
+        }
+      },
+      "hard_negatives": {}
+    },
+    {
+      "game_id": "tax-final-18",
+      "title": "Свисток из боковых долин",
+      "description": "По пустым долинам идёт разное эхо. По звуку трудно отличить знакомую расщелину от ещё не обследованной.",
+      "genres": [
+        "horrors"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-18",
+      "image_url": null,
+      "how_to_play": "Решайте, по какому ущелью пройти дальше. Осмотрите найденный лагерь, прежде чем выбрать следующий незнакомый участок.",
+      "source_tags": [
+        "эхо",
+        "два прохода",
+        "пустые лагеря"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-18",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "actions.exploration"
+      ],
+      "evidence": {
+        "actions.exploration": {
+          "field": "how_to_play",
+          "quote": "Осмотрите найденный лагерь, прежде чем выбрать следующий незнакомый участок."
+        }
+      },
+      "hard_negatives": {}
+    },
+    {
+      "game_id": "tax-final-19",
+      "title": "Следы сухой кисти",
+      "description": "В коробку кладут по одному оттиску с передвижной выставки. Издатель иногда повторяет старые изображения.",
+      "genres": [
+        "casual"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-19",
+      "image_url": null,
+      "how_to_play": "Обменивайте повторные оттиски и оставляйте разные рисунки в постоянной витрине. Когда собраны все оттиски одной серии, отметьте её в списке.",
+      "source_tags": [
+        "картины",
+        "печатные серии",
+        "постоянная витрина"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-19",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "motivation.collection"
+      ],
+      "evidence": {
+        "motivation.collection": {
+          "field": "how_to_play",
+          "quote": "оставляйте разные рисунки в постоянной витрине"
+        }
+      },
+      "hard_negatives": {}
+    },
+    {
+      "game_id": "tax-final-20",
+      "title": "Нижний ящик переплётчика",
+      "description": "Покупатели оставляют переплётчику старые образцы обложек. В ящике уже лежат несколько экземпляров, а каталог переплётов можно листать сколько угодно.",
+      "genres": [
+        "cards"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-20",
+      "image_url": null,
+      "how_to_play": "Добавляйте разные обложки в коллекцию, которая сохраняется между заходами. Посмотрите, из каких серий всё ещё не хватает образцов.",
+      "source_tags": [
+        "обложки",
+        "пробелы",
+        "наборы"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-20",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "motivation.collection"
+      ],
+      "evidence": {
+        "motivation.collection": {
+          "field": "how_to_play",
+          "quote": "Добавляйте разные обложки в коллекцию, которая сохраняется между заходами."
+        }
+      },
+      "hard_negatives": {}
+    },
+    {
+      "game_id": "tax-final-21",
+      "title": "Лопасти на сорока секундах",
+      "description": "Пружинный автомат выбрасывает полоски всё быстрее. Каждый сорокасекундный раунд начинается с пустой коробки.",
+      "genres": [
+        "arcade"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-21",
+      "image_url": null,
+      "how_to_play": "Защёлкивайте лопасть точно в момент её прохода под рамкой. С ростом скорости приходится нажимать всё чаще. Очки сбрасываются между раундами.",
+      "source_tags": [
+        "реакция",
+        "короткий счёт",
+        "пресс"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-21",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "paces.fast",
+        "skills.timing",
+        "sessions.short_round"
+      ],
+      "evidence": {
+        "paces.fast": {
+          "field": "how_to_play",
+          "quote": "С ростом скорости приходится нажимать всё чаще."
+        },
+        "skills.timing": {
+          "field": "how_to_play",
+          "quote": "точно в момент её прохода под рамкой"
+        },
+        "sessions.short_round": {
+          "field": "description",
+          "quote": "Каждый сорокасекундный раунд"
+        }
+      },
+      "hard_negatives": {
+        "motivation.progression": "Очки сбрасываются. Нет открываемого уровня или нового действия."
+      }
+    },
+    {
+      "game_id": "tax-final-22",
+      "title": "Опускание тонкой струны",
+      "description": "Установка записывает колебание одной струны в коротком минутном упражнении. Перед каждым повтором можно ждать сколько угодно.",
+      "genres": [
+        "musical"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-22",
+      "image_url": null,
+      "how_to_play": "Дождитесь пика на графике и нажмите в маленькое окно, чтобы записать ноту. Затем спокойно решите, запускать ли следующий повтор.",
+      "source_tags": [
+        "паузы",
+        "сигнал",
+        "укол"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-22",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "skills.timing",
+        "sessions.short_round"
+      ],
+      "evidence": {
+        "skills.timing": {
+          "field": "how_to_play",
+          "quote": "Дождитесь пика на графике и нажмите в маленькое окно"
+        },
+        "sessions.short_round": {
+          "field": "description",
+          "quote": "в коротком минутном упражнении"
+        }
+      },
+      "hard_negatives": {
+        "paces.fast": "Для записи нужен точный момент. Между повторами игрок ждёт сколько угодно."
+      }
+    },
+    {
+      "game_id": "tax-final-23",
+      "title": "Отряд у ступенчатого плато",
+      "description": "Между выступами плато есть неизвестные углубления, куда ещё не ходили геологи. Набор дыхательных баллонов общий для всех групп.",
+      "genres": [
+        "strategy"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-23",
+      "image_url": null,
+      "how_to_play": "Выбирайте неизведанные участки и обследуйте новые укрытия. Разделите ограниченные баллоны между вылазками и резервом для возвращения.",
+      "source_tags": [
+        "разведка",
+        "кислород",
+        "укрытия"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-23",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [
+        "actions.exploration",
+        "mechanics.resources"
+      ],
+      "evidence": {
+        "actions.exploration": {
+          "field": "how_to_play",
+          "quote": "Выбирайте неизведанные участки и обследуйте новые укрытия."
+        },
+        "mechanics.resources": {
+          "field": "how_to_play",
+          "quote": "Разделите ограниченные баллоны между вылазками и резервом для возвращения."
+        }
+      },
+      "hard_negatives": {}
+    },
+    {
+      "game_id": "tax-final-24",
+      "title": "Дальний зал про космос",
+      "description": "В степном выставочном зале рассказывают об орбитах. На экране виден Юпитер, а играть можно только за наземной стойкой с одним проектором.",
+      "genres": [
+        "educational"
+      ],
+      "launch_url": "https://play.example.invalid/taxonomy-final/tax-final-24",
+      "image_url": null,
+      "how_to_play": "Нажмите кнопку, чтобы запустить один и тот же ролик. После просмотра вернитесь к заставке. Других действий и открываемых материалов нет.",
+      "source_tags": [
+        "маятник",
+        "степной зал",
+        "лекция"
+      ],
+      "source_url": "https://catalog.example.invalid/taxonomy-final/tax-final-24",
+      "collected_at": "2026-12-12",
+      "synthetic": true,
+      "gold": [],
+      "evidence": {},
+      "hard_negatives": {
+        "spaces.outer_space": "Орбиты и планета показаны в ролике. Действие происходит у наземной стойки.",
+        "motivation.progression": "Нажатие всегда запускает тот же ролик. Других открываемых материалов нет."
+      }
+    }
+  ]
+}
