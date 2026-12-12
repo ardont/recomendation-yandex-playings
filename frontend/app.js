@@ -267,7 +267,19 @@ function openGameInfo(game, item, feed, saved) {
   reasons.replaceChildren();
   for (const part of (item.contributions || []).filter(p => p.value > 0).sort((a,b) => b.value-a.value).slice(0,3)) {
     const li = document.createElement("li");
-    li.textContent = part.label + (part.feature?.title ? ": " + part.feature.title : "");
+    const friendly = {
+      semantic: "По смыслу близка к вашим игровым интересам.",
+      tfidf: "В описании есть совпадения с вашими предпочтениями.",
+      genres: "Жанр совпадает с вашими интересами.",
+      source_tags: "Знакомые игровые особенности",
+      theme: "Подходит тематике подборки",
+      bridge: "Связана со знакомыми игровыми механиками.",
+      novelty: "Жанр за пределами привычных интересов.",
+      time_fit: "Подходит по известной длительности."
+    };
+    const block = part.block.replace(/^session\./, "");
+    const text = friendly[block] || part.label;
+    li.textContent = text + (part.feature?.title && !["semantic","tfidf","genres"].includes(block) ? ": " + part.feature.title : "");
     reasons.append(li);
   }
   if (!saved && !reasons.children.length) {
@@ -275,7 +287,8 @@ function openGameInfo(game, item, feed, saved) {
   }
   byId("info-launch").hidden = !saved;
   byId("info-launch").textContent = game.synthetic && game.launch_url.startsWith("/demo?") ? "Демо-переход" : "Играть";
-  byId("info-limit").textContent = saved ? "" : "Пока новые карточки открываются через основной подбор. Прямой запуск из полки будет подключён после интеграции событий.";
+  byId("info-limit").hidden = saved;
+  byId("info-limit").textContent = saved ? "" : "Запуск этой игры из подборки пока недоступен.";
   if (!infoDialog.open) infoDialog.showModal();
 }
 byId("info-close").addEventListener("click", () => infoDialog.close());
@@ -311,8 +324,8 @@ function renderStorefront() {
   const savedRoot = byId("storefront-saved");
   savedRoot.replaceChildren();
   renderCatalogFilters();
-  byId("storefront-welcome").textContent = state.started ? "С возвращением!" : "Найдите следующую игру";
-  byId("storefront-hint").textContent = state.started ? "Продолжите подбор или откройте сохранённую игру." : "Начните подбор, чтобы рекомендации учитывали ваши ответы.";
+  byId("storefront-welcome").textContent = "Во что сыграть сегодня?";
+  byId("storefront-hint").textContent = state.started ? "Продолжите персональный подбор." : "Оцените игры, чтобы настроить рекомендации.";
   const status = byId("storefront-status");
   status.textContent = state.carousels === null ? "Загружаем подборки…" : !state.carousels.length ? "Новых подборок пока нет. Можно открыть сохранённые игры." : state.started ? "Подборки с учётом ваших интересов." : "Подборки без истории: оцените несколько игр для персонализации.";
   function row(title, items, saved = false, feed = null, featured = false) {
@@ -335,8 +348,6 @@ function renderStorefront() {
       const genres = document.createElement("ul");
       genres.className = "tags";
       renderTags(genres, game.genres);
-      const desc = document.createElement("p");
-      desc.textContent = game.description;
       const coverButton = document.createElement("button");
       coverButton.type = "button"; coverButton.className = "cover-button";
       coverButton.setAttribute("aria-label", "Об игре «" + game.title + "»");
@@ -361,6 +372,7 @@ function renderStorefront() {
     const updateArrows = () => { const end = track.scrollWidth - track.clientWidth; controls.hidden = end <= 2; controls.children[0].disabled = track.scrollLeft <= 2; controls.children[1].disabled = track.scrollLeft >= end - 2; };
     track.addEventListener("scroll", updateArrows, {passive:true});
     requestAnimationFrame(updateArrows);
+    if (typeof ResizeObserver !== "undefined") { const observer = new ResizeObserver(() => { if (!track.isConnected) { observer.disconnect(); return; } updateArrows(); }); observer.observe(track); }
   }
   row("Мои игры", state.saved.slice(0, 12), true);
   for (const [index, feed] of (state.carousels ?? []).entries()) row(feed.title, feed.items, false, feed, index === 0);

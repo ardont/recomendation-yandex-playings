@@ -462,3 +462,28 @@ dialog::backdrop { background: #100d18bf; }
 #info-limit { font-size:.85rem; color:var(--subtle); }
 @media(max-width:850px) { .catalog-sidebar { display:none; } .player-page .main { margin-left:0; padding-inline:14px; } .storefront-track { grid-auto-columns:minmax(140px,48%); } .featured-shelf .storefront-track { grid-auto-columns:minmax(130px,42%); } .info-columns { grid-template-columns:1fr; gap:16px; } }
 @media(max-width:480px) { .game-info-dialog { padding:16px; } .info-top { grid-template-columns:76px minmax(0,1fr) auto; gap:10px; } .info-heading h2 { font-size:1.2rem; } .compact-shelf .storefront-track { grid-auto-columns:72px; } }
+
+/* Screenshot review: align media to top, compact the first viewport. */
+.storefront-track { align-items:start; }
+.player-page .storefront-card { align-self:start; justify-content:flex-start; }
+.storefront-card .cover-button { margin:0; flex:none; display:block; }
+.storefront-card h3 { margin:0; min-height:2.6em; line-height:1.3; }
+.compact-shelf .storefront-card h3 { min-height:0; }
+.player-page .main { padding-top:10px; }
+.player-page .catalog-label { font-size:.75rem; margin-bottom:8px; }
+.compact-shelf { margin-bottom:12px; }
+.compact-shelf .storefront-track { grid-auto-columns:72px; gap:10px; }
+.compact-shelf .shelf-header { margin-bottom:6px; }
+.player-page .storefront-hero { padding:9px 14px; gap:8px; }
+.storefront-hero h2 { font-size:1.1rem; }
+.storefront-hero p { margin:3px 0 0; font-size:.82rem; }
+.storefront-hero .button { min-height:38px; padding:7px 12px; }
+.storefront-row { margin-top:16px; }
+.compact-shelf { margin-top:0; }
+.featured-shelf .storefront-card .game-cover img,.featured-shelf .storefront-card .cover-placeholder { aspect-ratio: 3/4; }
+#storefront-status { margin:8px 0; }
+@media(min-width:851px) { .storefront-filters { display:none; } }
+.game-info-dialog { width:min(940px,calc(100vw - 40px)); padding:24px; }
+.info-top { grid-template-columns:104px minmax(0,1fr) auto; gap:16px; padding-bottom:16px; }
+.info-reasons li { margin-bottom:8px; }
+@media(max-width:480px) { .game-info-dialog { width:calc(100vw - 24px); padding:14px; } .info-top { grid-template-columns:72px minmax(0,1fr) auto; gap:8px; } }
