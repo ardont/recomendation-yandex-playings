@@ -88,7 +88,7 @@ FALLBACK_DEFINITIONS = (
                {"skills": .44, "mechanics": .20, "tfidf": .20, "genres": .12, "source_tags": .04}),
     Definition("reflex", "На реакцию", "global", "В характеристиках есть скорость, реакция или тайминг.",
                {"pace_mood": .34, "source_tags": .28, "semantic": .18, "tfidf": .12, "skills": .08}),
-    Definition("bridge", "Знакомое в новом жанре", "personal", "Другие жанры с близкими механиками и описаниями.",
+    Definition("bridge", "Знакомое в новом жанре", "personal", "Игры за пределами знакомых жанров. При наличии реакций учитывается сходство.",
                {"mechanics": .38, "skills": .12, "semantic": .26, "tfidf": .20, "source_tags": .04}),
     Definition("calm", "Расслабиться", "global", "У игр есть признаки спокойного или размеренного темпа.",
                {"pace_mood": .52, "spaces": .14, "tfidf": .22, "semantic": .12}),

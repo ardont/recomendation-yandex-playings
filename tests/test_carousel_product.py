@@ -289,3 +289,30 @@ def test_release_calls_agent_b_and_recomputes_actual_agent_a_membership(client, 
     assert "today" not in previous_feeds and "today" in current_feeds
     today = next(row for row in final["games"][0]["memberships"] if row["feed_id"] == "today")
     assert today["score"] == pytest.approx(sum(part["value"] for part in today["contributions"]))
+
+
+def test_pilot_conditions_can_see_and_react_to_the_same_game(client):
+    path = create(client)
+    normal = session(client, path)
+    ordinary = fetch(client, path, "/carousels", normal)
+    single = session(client, path, {"goal": "solve"}, "pilot-single")
+    layout = fetch(client, path, "/carousels", single)
+    selected = choice(layout)
+    assert send(client, path, "click", single, **selected).is_success
+    card = fetch(client, path, "/carousel-card", single)
+    focus = {"layout": card, "feed": card["feed"]["feed_id"], "game": card["item"]["game_id"]}
+    assert send(client, path, "game_impression", single, **focus).is_success
+    assert send(client, path, "feedback", single, **focus, reaction="like").is_success
+    assert card["item"]["game_id"] == selected["game"]
+
+    shelf = session(client, path, {"goal": "solve"}, "pilot-shelf")
+    second = fetch(client, path, "/carousels", shelf)
+    row = next(row for row in second["carousels"] if any(
+        item["game_id"] == selected["game"] for item in row["items"]
+    ))
+    assert send(client, path, "feedback", shelf, layout=second,
+                feed=row["feed_id"], game=selected["game"], reaction="dislike").is_success
+    assert fetch(client, path, "/carousel-research", single)["session_profile"]["likes"] == [selected["game"]]
+    assert fetch(client, path, "/carousel-research", shelf)["session_profile"]["dislikes"] == [selected["game"]]
+    assert not fetch(client, path, "/carousel-research", normal)["profile"]["likes"]
+    assert fingerprint(fetch(client, path, "/carousels", normal)) == fingerprint(ordinary)

@@ -40,7 +40,7 @@ python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 | `RECO_TAXONOMY_PATH` | Путь к таксономии. Для комплектного файла используется `data/fixtures/taxonomy_induction/taxonomy.json`. Для другого JSONL по умолчанию берётся соседний `taxonomy.json`. |
 | `RECO_SOURCE_TAGS_PATH` | Опциональный словарь исходных тегов в CSV или JSON с полями `tag_id` и `title`. По умолчанию берутся названия из подготовленного JSONL. |
 | `RECO_EVIDENCE_PATH` | Sidecar v1 с источниками признаков, версиями и необязательными характеристиками сессии. |
-| `RECO_SNAPSHOT_PATH` | Каталог одной ревизии обогащения. Подхватывает `catalog_ml.json`, `game_features.jsonl` и `game_evidence.jsonl`. |
+| `RECO_SNAPSHOT_PATH` | Каталог одной ревизии обогащения. Подхватывает `catalog_ml.json`, `game_features.jsonl` и `game_evidence.jsonl`. Для своей таксономии задайте `RECO_TAXONOMY_PATH`. |
 
 `RecommendationEngine` из `work/ml` оценивает совпадение по TF-IDF, семантике MiniLM, жанрам, исходным тегам и фасетам таксономии. При отсутствии JSONL остаются TF-IDF и жанры. Если блок неизвестен для одной игры, её балл складывается из остальных доступных вкладов. При старте проверяются ID, версии и формат признаков. Чтобы воспроизвести fallback, запустите сервис с `RECO_FEATURES_PATH=data/local/without-features.jsonl`, указав отсутствующий файл. [Общий контракт](docs/06_parallel_work.md#общий-контракт-v0-предложение-для-немедленного-согласования)
 

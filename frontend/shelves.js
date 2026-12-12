@@ -278,10 +278,12 @@ function renderBrowse(data) {
       else await refresh();
     }
   }, $("surprise"));
-  if ($("time").value && !rows.some((row) => row.scope === "session")) {
-    $("context-status").textContent = "Для запроса пока нет игр с подтверждённой длительностью.";
-  } else {
+  if (rows.some((row) => row.scope === "session")) {
     $("context-status").textContent = "Реакции в этой сессии учитываются до её завершения.";
+  } else {
+    $("context-status").textContent = $("time").value
+      ? "Для запроса пока нет игр с подтверждённой длительностью."
+      : "В каталоге пока нет игр, подходящих под заданные параметры.";
   }
   $("empty-shelves").hidden = rows.length > 0;
 }
@@ -426,7 +428,10 @@ async function findProfile() {
 async function init() {
   const [catalog, profile] = await Promise.all([request("/api/catalog"), findProfile()]);
   state.catalog = catalog;
-  $("pilot-form").hidden = !channel.startsWith("pilot-");
+  const isPilot = channel.startsWith("pilot-");
+  $("pilot-form").hidden = !isPilot;
+  $("context-form").hidden = isPilot;
+  $("onboarding").hidden = isPilot;
   await selectContext(channel.startsWith("pilot-") && !initialReturn ? { goal: "solve" } : null);
   $("onboarding").open = !localStorage.getItem(editorKey()) && !profile.genres?.length;
   if (initialReturn) switchView(initialReturn.view, true);

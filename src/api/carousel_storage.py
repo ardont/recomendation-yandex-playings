@@ -10,6 +10,8 @@ from fastapi import HTTPException
 
 from .carousel_ranking import Context
 
+PILOT_EXPERIMENT = "carousel-ux-pilot-v1"
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS carousel_settings (
     key TEXT PRIMARY KEY,
@@ -91,19 +93,41 @@ def profile_reactions(db, profile_id, session_id=None):
     rows = db.execute(
         """SELECT event_id, session_id, event_type, game_id, reaction, scope
            FROM carousel_effective_reactions WHERE profile_id = ? AND
-                (scope = 'profile' OR session_id = ?) ORDER BY sequence""",
-        (profile_id, session_id),
+                ((scope = 'profile' AND experiment_id IS NOT ?) OR session_id = ?) ORDER BY sequence""",
+        (profile_id, PILOT_EXPERIMENT, session_id),
     )
     return rows.fetchall()
 
 
-def consumed_games(db, profile_id):
+def consumed_games(db, profile_id, *, pilot_session_id=None):
+    if pilot_session_id is None:
+        scope = "experiment_id IS NOT ?"
+        value = PILOT_EXPERIMENT
+    else:
+        scope = "session_id = ?"
+        value = pilot_session_id
     return {row[0] for row in db.execute(
-        """SELECT game_id FROM carousel_effective_reactions WHERE profile_id = ?
-           UNION SELECT game_id FROM carousel_events
-               WHERE profile_id = ? AND event_type = 'game_impression' AND view = 'focus' AND simulated = 0""",
-        (profile_id, profile_id),
+        f"""SELECT game_id FROM carousel_effective_reactions WHERE profile_id = ? AND {scope}
+            UNION SELECT game_id FROM carousel_events
+                WHERE profile_id = ? AND event_type = 'game_impression' AND view = 'focus'
+                    AND simulated = 0 AND {scope}""",
+        (profile_id, value, profile_id, value),
     )}
+
+
+def has_reaction(db, session, game_id):
+    profile_id = session["profile_id"]
+    if session["experiment_id"] == PILOT_EXPERIMENT:
+        return db.execute(
+            "SELECT 1 FROM carousel_effective_reactions WHERE session_id = ? AND game_id = ?",
+            (session["session_id"], game_id),
+        ).fetchone() is not None
+    return db.execute(
+        """SELECT 1 FROM carousel_effective_reactions WHERE profile_id = ? AND game_id = ?
+               AND experiment_id IS NOT ?
+           UNION ALL SELECT 1 FROM events WHERE profile_id = ? AND game_id = ? AND kind = 'feedback'""",
+        (profile_id, game_id, PILOT_EXPERIMENT, profile_id, game_id),
+    ).fetchone() is not None
 
 
 def clear_focus(db, profile_id):
@@ -147,7 +171,7 @@ def touch_session(db, profile_id, channel, context, algorithm, synthetic):
         bucket = hashlib.sha256(f"{experiment}:{profile_id}".encode()).digest()[0] % 2
         variant = "personal" if bucket else "fixed"
     elif channel.startswith("pilot-"):
-        experiment, variant = "carousel-ux-pilot-v1", channel.removeprefix("pilot-")
+        experiment, variant = PILOT_EXPERIMENT, channel.removeprefix("pilot-")
     session_id = str(uuid4())
     db.execute(
         """INSERT INTO carousel_sessions
@@ -183,16 +207,17 @@ def pin(db, session_id, feed, card):
     return key
 
 
-def advance_if_current(db, session_id, game_id, *, profile_id):
+def advance_if_current(db, session, game_id):
     db.execute(
         """UPDATE carousel_focus SET card = NULL, request_id = NULL
            WHERE session_id = ? AND json_extract(card, '$.game_id') = ?""",
-        (session_id, game_id),
+        (session["session_id"], game_id),
     )
-    db.execute(
-        "UPDATE profiles SET current_game_id = NULL WHERE profile_id = ? AND current_game_id = ?",
-        (profile_id, game_id),
-    )
+    if session["experiment_id"] != PILOT_EXPERIMENT:
+        db.execute(
+            "UPDATE profiles SET current_game_id = NULL WHERE profile_id = ? AND current_game_id = ?",
+            (session["profile_id"], game_id),
+        )
 
 
 def pack_layout(secret, layout):

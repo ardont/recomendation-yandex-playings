@@ -110,13 +110,16 @@ class Carousels:
             "experiment_id": session["experiment_id"], "variant": session["variant"],
         }
 
-    def inputs(self, db, profile_id, session_id):
+    def inputs(self, db, profile_id, session):
         row = self.store.profile_row(db, profile_id)
         state = self.store.ranking_state(db, profile_id, row, self.catalog.games)
         local = empty_profile()
+        session_id = session["session_id"] if session else None
         for event in history.profile_reactions(db, profile_id, session_id):
             if event["scope"] == "session" and event["reaction"] and event["game_id"] in self.catalog.games:
                 local["likes" if event["reaction"] == "like" else "dislikes"].append(event["game_id"])
+        if session and session["experiment_id"] == history.PILOT_EXPERIMENT:
+            state.excluded.update(history.consumed_games(db, profile_id, pilot_session_id=session_id))
         return state.profile, local, state.excluded
 
     def rows(self, profile, local, excluded, context, session, *, wide=False):
@@ -184,7 +187,7 @@ class Carousels:
                     "SELECT * FROM carousel_sessions WHERE profile_id = ? AND channel = 'main' AND ended_at IS NULL",
                     (profile_id,),
                 ).fetchone()
-            profile, local, excluded = self.inputs(db, profile_id, session["session_id"] if session else None)
+            profile, local, excluded = self.inputs(db, profile_id, session)
             context = Context.model_validate_json(session["context"]) if session else Context()
             rows = self.rows(profile, local, excluded, context, session)
             surprise = None
@@ -244,7 +247,7 @@ class Carousels:
         }
 
     def feed_candidates(self, db, session, feed):
-        profile, local, excluded = self.inputs(db, session["profile_id"], session["session_id"])
+        profile, local, excluded = self.inputs(db, session["profile_id"], session)
         context = Context.model_validate_json(session["context"])
         if feed["feed_id"] == "pilot-general" and session["channel"] == "pilot-single":
             rows = self.rows(profile, local, excluded, context, session, wide=True)
@@ -319,12 +322,14 @@ class Carousels:
                 visible = history.bound_impression(db, event.session_id, attributes, kind)
                 attributes["impression_id"] = visible["event_id"] if visible else None
                 context = Context.model_validate_json(session["context"])
-                attributes["scope"] = "session" if context.active or row["scope"] == "session" else "profile"
+                temporary = (context.active or row["scope"] == "session"
+                             or session["experiment_id"] == history.PILOT_EXPERIMENT)
+                attributes["scope"] = "session" if temporary else "profile"
                 if kind in {"click", "feed_open"}:
                     self.select_focus(db, session, row, event.game_id)
                 elif kind in {"feedback", "skip"}:
                     self.validate_reaction(db, session, event, layout)
-                    history.advance_if_current(db, event.session_id, event.game_id, profile_id=profile_id)
+                    history.advance_if_current(db, session, event.game_id)
             if event.parent_event_id:
                 attributes.update(self.parent_attributes(db, session, event))
             history.append(db, session, event.event_id, kind, **attributes)
@@ -336,12 +341,7 @@ class Carousels:
             focus = history.focus_row(db, event.session_id)
             if focus is None or focus[2] != layout["request_id"]:
                 raise HTTPException(409, "Карточка уже сменилась. Обновите подбор.")
-        previous = db.execute(
-            """SELECT 1 FROM carousel_effective_reactions WHERE profile_id = ? AND game_id = ?
-               UNION ALL SELECT 1 FROM events WHERE profile_id = ? AND game_id = ? AND kind = 'feedback'""",
-            (session["profile_id"], event.game_id, session["profile_id"], event.game_id),
-        ).fetchone()
-        if previous is not None:
+        if history.has_reaction(db, session, event.game_id):
             raise HTTPException(409, "Реакция на эту игру уже сохранена.")
 
     @staticmethod
@@ -368,7 +368,7 @@ class Carousels:
         with self.store.connect() as db:
             db.execute("BEGIN")
             session = history.session_row(db, profile_id, session_id)
-            profile, local, excluded = self.inputs(db, profile_id, session_id)
+            profile, local, excluded = self.inputs(db, profile_id, session)
             feedback = db.execute(
                 """SELECT * FROM carousel_effective_reactions WHERE session_id = ?
                    AND event_type = 'feedback' ORDER BY sequence DESC LIMIT 1""", (session_id,),
@@ -379,7 +379,8 @@ class Carousels:
             target = feedback["game_id"]
             excluded.add(target)
             baseline = local if feedback["scope"] == "session" else profile
-            comparison = {key: [item for item in values if item != target] for key, values in baseline.items()}
+            key = "likes" if feedback["reaction"] == "like" else "dislikes"
+            comparison = {**baseline, key: [item for item in baseline[key] if item != target]}
             if feedback["scope"] == "session":
                 before_local = comparison
             else:
@@ -451,7 +452,7 @@ class PilotNote(BaseModel):
 def pilot_note(profile_id: str, note: PilotNote, shelves: Shelf):
     with shelves.store.connect(write=True) as db:
         session = history.session_row(db, profile_id, note.session_id)
-        if session["experiment_id"] != "carousel-ux-pilot-v1":
+        if session["experiment_id"] != history.PILOT_EXPERIMENT:
             raise HTTPException(422, "Форма доступна в пилотном режиме.")
         db.execute(
             """INSERT INTO carousel_pilot_notes (session_id, ease, obstacle) VALUES (?, ?, ?)
