@@ -1,0 +1,42 @@
+[
+  {
+    "feed_id": "for-you", "version": "1", "title": "Для вас", "scope": "personal",
+    "objective": "personal_relevance", "filters": {}, "strategy": "relevance", "lifecycle": "active",
+    "weights": {"genres": 0.30, "semantic": 0.24, "tfidf": 0.12, "source_tags": 0.10, "mechanics": 0.08, "skills": 0.06, "motivation": 0.05, "spaces": 0.03, "pace_mood": 0.02}
+  },
+  {
+    "feed_id": "familiar-mechanics", "version": "1", "title": "Знакомые механики — новые жанры", "scope": "personal",
+    "objective": "cross_genre_mechanics", "filters": {"cross_genre": true, "min_bridge": 0.08}, "strategy": "relevance", "lifecycle": "active",
+    "weights": {"bridge": 0.45, "mechanics": 0.18, "actions": 0.10, "skills": 0.13, "semantic": 0.08, "source_tags": 0.06}
+  },
+  {
+    "feed_id": "think", "version": "1", "title": "Подумать", "scope": "global",
+    "objective": "deduction", "filters": {"topic": "think"}, "strategy": "relevance", "lifecycle": "global",
+    "weights": {"theme": 0.46, "skills": 0.18, "mechanics": 0.12, "semantic": 0.09, "source_tags": 0.10, "tfidf": 0.05}
+  },
+  {
+    "feed_id": "reaction", "version": "1", "title": "На реакцию", "scope": "global",
+    "objective": "timing_and_control", "filters": {"topic": "reaction"}, "strategy": "relevance", "lifecycle": "global",
+    "weights": {"theme": 0.44, "pace_mood": 0.16, "actions": 0.12, "skills": 0.13, "events": 0.07, "source_tags": 0.08}
+  },
+  {
+    "feed_id": "relax", "version": "1", "title": "Расслабиться", "scope": "global",
+    "objective": "calm_play", "filters": {"topic": "relax"}, "strategy": "relevance", "lifecycle": "global",
+    "weights": {"theme": 0.57, "pace_mood": 0.17, "motivation": 0.11, "spaces": 0.06, "semantic": 0.09}
+  },
+  {
+    "feed_id": "collection", "version": "1", "title": "Собрать коллекцию", "scope": "global",
+    "objective": "collection", "filters": {"topic": "collection"}, "strategy": "relevance", "lifecycle": "global",
+    "weights": {"theme": 0.49, "motivation": 0.24, "source_tags": 0.12, "semantic": 0.08, "tfidf": 0.07}
+  },
+  {
+    "feed_id": "today", "version": "1", "title": "Сегодня", "scope": "session",
+    "objective": "current_intent", "filters": {"require_context": true}, "strategy": "relevance", "lifecycle": "active",
+    "weights": {"theme": 0.45, "time_fit": 0.12, "motivation": 0.10, "pace_mood": 0.10, "skills": 0.07, "semantic": 0.10, "source_tags": 0.06}
+  },
+  {
+    "feed_id": "surprise", "version": "1", "title": "Удиви меня", "scope": "personal",
+    "objective": "discovery", "filters": {"cross_genre": true, "min_bridge": 0.12}, "strategy": "relevance", "lifecycle": "active",
+    "weights": {"novelty": 0.27, "bridge": 0.28, "semantic": 0.12, "source_tags": 0.09, "spaces": 0.12, "motivation": 0.12}
+  }
+]

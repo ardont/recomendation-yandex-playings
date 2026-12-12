@@ -8,6 +8,7 @@ from uuid import uuid4
 
 from fastapi import HTTPException
 
+from . import carousel_storage
 from .modes import ModeRecommender, ModeSelection, ModeState, valid_mode
 from .ranking import Explanation, Profile, RecentFeedback
 
@@ -54,6 +55,7 @@ CREATE TABLE IF NOT EXISTS recommendation_explanations (
     impression_sequence INTEGER PRIMARY KEY REFERENCES events(sequence) ON DELETE CASCADE,
     explanation TEXT NOT NULL
 );
+""" + carousel_storage.SCHEMA + """
 COMMIT;
 """
 
@@ -117,6 +119,7 @@ class Store:
                 "UPDATE profiles SET current_game_id = NULL WHERE profile_id = ?",
                 (profile_id,),
             )
+            carousel_storage.clear_focus(db, profile_id)
         return genres
 
     def mode(self, profile_id: str, recommender: ModeRecommender) -> ModeState:
@@ -222,6 +225,13 @@ class Store:
                 if session_id == row["mode_session_id"]:
                     feedback = RecentFeedback(game_id, reaction, selection.temporary)
                     just_rated = True
+        excluded.update(carousel_storage.consumed_games(db, profile_id))
+        for event in carousel_storage.profile_reactions(db, profile_id):
+            if event["scope"] != "profile" or event["reaction"] is None or event["game_id"] not in game_ids:
+                continue
+            key = "likes" if event["reaction"] == "like" else "dislikes"
+            if event["game_id"] not in profile[key]:
+                profile[key].append(event["game_id"])
         return RankingState(selection, profile, session, excluded, feedback, just_rated)
 
     def feedback(
@@ -258,8 +268,18 @@ class Store:
             return [
                 row["game_id"]
                 for row in db.execute(
-                    "SELECT game_id FROM saved_games WHERE profile_id = ? ORDER BY feedback_sequence DESC",
-                    (profile_id,),
+                    """SELECT game_id FROM (
+                           SELECT saved_games.game_id, created_at AS ts FROM saved_games
+                           JOIN events ON events.sequence = feedback_sequence
+                           WHERE saved_games.profile_id = ?
+                           UNION ALL
+                           SELECT game_id, ts FROM carousel_events
+                           WHERE profile_id = ? AND event_type = 'save' AND simulated = 0
+                           UNION ALL
+                           SELECT game_id, ts FROM carousel_effective_reactions
+                           WHERE profile_id = ? AND reaction = 'like'
+                       ) GROUP BY game_id ORDER BY max(ts) DESC, game_id""",
+                    (profile_id, profile_id, profile_id),
                 )
             ]
 
@@ -267,9 +287,20 @@ class Store:
         with self.connect() as db:
             self.profile_row(db, profile_id)
             return db.execute(
-                """SELECT event_id, kind, game_id, reaction, created_at FROM events
-                   WHERE profile_id = ? ORDER BY sequence DESC""",
-                (profile_id,),
+                """SELECT event_id, kind, game_id, reaction, created_at FROM (
+                       SELECT event_id, kind, game_id, reaction, created_at, sequence FROM events
+                       WHERE profile_id = ?
+                       UNION ALL
+                       SELECT e.event_id,
+                           CASE e.event_type WHEN 'game_impression' THEN 'impression' ELSE e.event_type END,
+                           coalesce(e.game_id, parent.game_id), e.reaction, e.ts, e.sequence
+                       FROM carousel_events AS e
+                       LEFT JOIN carousel_events AS parent
+                           ON parent.profile_id = e.profile_id AND parent.event_id = e.parent_event_id
+                       WHERE e.profile_id = ? AND e.simulated = 0 AND e.event_type IN
+                           ('game_impression', 'feedback', 'skip', 'undo', 'save', 'launch')
+                   ) ORDER BY created_at DESC, sequence DESC""",
+                (profile_id, profile_id),
             ).fetchall()
 
     def launch(self, profile_id: str, game_id: str, event_id: str | None) -> None:
@@ -278,8 +309,14 @@ class Store:
             if self.repeated_event(db, profile_id, event_id, "launch", game_id):
                 return
             shown = db.execute(
-                "SELECT 1 FROM events WHERE profile_id = ? AND game_id = ? AND kind = 'impression'",
-                (profile_id, game_id),
+                """SELECT 1 FROM events WHERE profile_id = ? AND game_id = ? AND kind = 'impression'
+                   UNION ALL
+                   SELECT 1 FROM carousel_events WHERE profile_id = ? AND game_id = ? AND simulated = 0
+                       AND event_type IN ('game_impression', 'save')
+                   UNION ALL
+                   SELECT 1 FROM carousel_effective_reactions WHERE profile_id = ? AND game_id = ?
+                       AND reaction = 'like'""",
+                (profile_id, game_id, profile_id, game_id, profile_id, game_id),
             ).fetchone()
             if shown is None:
                 raise HTTPException(409, "Сначала откройте карточку этой игры.")
@@ -288,6 +325,7 @@ class Store:
     def reset(self, profile_id: str) -> None:
         with self.connect(write=True) as db:
             self.profile_row(db, profile_id)
+            db.execute("DELETE FROM carousel_sessions WHERE profile_id = ?", (profile_id,))
             db.execute("DELETE FROM events WHERE profile_id = ?", (profile_id,))
             db.execute("DELETE FROM active_modes WHERE profile_id = ?", (profile_id,))
             db.execute("UPDATE preferences SET genres = '[]' WHERE profile_id = ?", (profile_id,))

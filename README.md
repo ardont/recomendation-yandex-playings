@@ -7,16 +7,16 @@
 
 ## Быстрый старт на CPU
 
-Сборка для сдачи помечена тегом `submission-v1.0.0`. Эталон предыдущего этапа доступен под тегом `demo-v1.0.0`.
+Главная страница Stage 6 — персональная витрина. Одиночный подбор доступен по `/pick`. Для запуска с обогащением и CarouselRanker используйте интеграционную ветку `work/stage6-integration`. Сборки предыдущих этапов доступны по тегам `submission-v1.0.0` и `demo-v1.0.0`. [Интеграционный PR](https://github.com/ardont/recomendation-yandex-playings/pull/31)
 
 ### Linux-контейнер
 
-Из корня репозитория соберите образ и запустите его на локальном порту 8000. Том `reco-stage5-state` сохраняет профили между запусками.
+Из корня репозитория соберите образ и запустите его на локальном порту 8000. Том `reco-stage6-state` сохраняет профили между запусками.
 
 ```bash
-docker build -t reco-stage5:cpu .
-docker run --rm --network none reco-stage5:cpu python -m scripts.smoke_cpu
-docker run --rm -p 127.0.0.1:8000:8000 -v reco-stage5-state:/state reco-stage5:cpu
+docker build --platform linux/amd64 -t reco-stage6:cpu .
+docker run --rm --platform linux/amd64 --network none reco-stage6:cpu python -m scripts.smoke_cpu
+docker run --rm --platform linux/amd64 -p 127.0.0.1:8000:8000 -v reco-stage6-state:/state reco-stage6:cpu
 ```
 
 ### Запуск из Python
@@ -30,7 +30,7 @@ python -m pip install -r requirements-cpu.lock
 python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-После установки пакетов сервис запускается локально с готовыми векторами MiniLM. Базовый образ закреплён по digest, зависимости Python — в `requirements-cpu.lock`. [Подбор игр](http://127.0.0.1:8000/) · [Исследование ML](http://127.0.0.1:8000/research) · [Эксперименты Stage 3–4](http://127.0.0.1:8000/research/benchmarks) · [OpenAPI](http://127.0.0.1:8000/openapi.json)
+После установки пакетов сервис запускается локально с готовыми векторами MiniLM. Базовый образ закреплён по digest, зависимости Python — в `requirements-cpu.lock`. [Витрина](http://127.0.0.1:8000/) · [Одна карточка](http://127.0.0.1:8000/pick) · [Игровой профиль](http://127.0.0.1:8000/research/carousels) · [Аналитика витрины](http://127.0.0.1:8000/research/analytics) · [Исследование ML](http://127.0.0.1:8000/research) · [Эксперименты Stage 3–4](http://127.0.0.1:8000/research/benchmarks) · [OpenAPI](http://127.0.0.1:8000/openapi.json)
 
 | Переменная | Назначение и значение по умолчанию |
 |---|---|
@@ -39,6 +39,8 @@ python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 | `RECO_FEATURES_PATH` | Путь к JSONL с игровыми признаками. Приоритет у `data/processed/game_features.jsonl`. Для комплектного каталога по умолчанию загружается `data/fixtures/recommendation_demo/game_features.jsonl`. |
 | `RECO_TAXONOMY_PATH` | Путь к таксономии. Для комплектного файла используется `data/fixtures/taxonomy_induction/taxonomy.json`. Для другого JSONL по умолчанию берётся соседний `taxonomy.json`. |
 | `RECO_SOURCE_TAGS_PATH` | Опциональный словарь исходных тегов в CSV или JSON с полями `tag_id` и `title`. По умолчанию берутся названия из подготовленного JSONL. |
+| `RECO_EVIDENCE_PATH` | Sidecar v1 с источниками признаков, версиями и необязательными характеристиками сессии. |
+| `RECO_SNAPSHOT_PATH` | Каталог одной ревизии обогащения. Подхватывает `catalog_ml.json`, `game_features.jsonl` и `game_evidence.jsonl`. Для своей таксономии задайте `RECO_TAXONOMY_PATH`. |
 
 `RecommendationEngine` из `work/ml` оценивает совпадение по TF-IDF, семантике MiniLM, жанрам, исходным тегам и фасетам таксономии. При отсутствии JSONL остаются TF-IDF и жанры. Если блок неизвестен для одной игры, её балл складывается из остальных доступных вкладов. При старте проверяются ID, версии и формат признаков. Чтобы воспроизвести fallback, запустите сервис с `RECO_FEATURES_PATH=data/local/without-features.jsonl`, указав отсутствующий файл. [Общий контракт](docs/06_parallel_work.md#общий-контракт-v0-предложение-для-немедленного-согласования)
 
@@ -58,12 +60,12 @@ python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 В Docker передайте каталог через том только для чтения и используйте отдельное хранилище профилей.
 
 ```bash
-docker run --rm -p 127.0.0.1:8000:8000 \
+docker run --rm --platform linux/amd64 -p 127.0.0.1:8000:8000 \
   -v reco-approved-state:/state \
   --mount "type=bind,src=$PWD/data/raw/imported,dst=/feed,readonly" \
   -e RECO_CATALOG_PATH=/feed/catalog.json \
   -e RECO_FEATURES_PATH=/feed/absent.jsonl \
-  reco-stage5:cpu
+  reco-stage6:cpu
 ```
 
 ### Сценарий жюри
@@ -98,6 +100,14 @@ docker run --rm -p 127.0.0.1:8000:8000 \
 
 `GET /api/profiles/{id}/mode` возвращает выбор и доступные параметры. В `PUT /api/profiles/{id}/mode` можно передать `{"kind":"mechanics","filters":{"mechanics":"timing","mood":"dynamic"},"time_minutes":15}`. Блок `recommendation` в ответе `next` даёт короткие причины, вклады жанров и механик и изменение позиции после реакции.
 
+### Как работает витрина Stage 6
+
+Выберите жанры или пропустите настройку. Витрина ранжирует игры независимо для каждой темы и переупорядочивает сами ленты. Карточка объясняет выбор, выдерживает перезагрузку и поддерживает пропуск, сохранение, запуск и отмену оценки. Настроение, цель и новый жанр открывают временную сессию. Из неё можно вернуться к долгосрочной подборке.
+
+[Продукт и архитектура](docs/19_carousel_product.md) · [События, A/B и добровольцы](docs/20_carousel_analytics.md) · [Защита на 4–5 минут](docs/21_stage6_demo.md) · [Отчёт интеграции](docs/22_stage6_integration_report.md)
+
+Исследовательская оценка Stage 6 воспроизводится командой `bash scripts/run_carousel_experiments.sh` после установки зависимостей эксперимента. Таблицы содержат восемь синтетических профилей и 64 holdout-игры из ранее использованного набора. Продукт запускается с базовой стратегией релевантности. [Протокол и зависимости](docs/18_carousel_experiments.md)
+
 ### Исследование ML
 
 Откройте «Исследование ML» в боковой панели подбора. Экран показывает текущий долгосрочный и сессионный профиль, численные сигналы по пространствам, сравнение до и после последней реакции, позиции с таксономией и без неё и рекомендации по новым жанрам. Экран читает тот же профиль через `GET /api/profiles/{id}/research` без записи показов. [Сценарий защиты на 4 минуты](docs/12_demo_script.md)
@@ -110,6 +120,8 @@ docker run --rm -p 127.0.0.1:8000:8000 \
 python -m pip install -r requirements-cpu.lock -r requirements-dev.txt
 python -m playwright install chromium
 python -m pytest -q
+python -m scripts.smoke_cpu
+python -m scripts.evaluate_product
 ```
 
 Playwright проверяет три чистых профиля, шесть режимов, оба исследовательских экрана, повторный визит, смену жанра, исчерпание, переход к игре и сброс. В синтетическом holdout Stage 3 после пяти реакций средний Precision@5 составил 0,267 для фиксированного порядка, 0,667 для TF-IDF и жанров и 0,800 для M3–M6. [Проверки Stage 5](docs/15_submission_report.md) · [Протокол Stage 3](docs/09_recommendation_experiments.md)
