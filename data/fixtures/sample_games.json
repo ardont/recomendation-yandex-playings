@@ -1,0 +1,336 @@
+{
+  "observed_on": "2026-12-12",
+  "locale": "ru",
+  "listing_context": {
+    "device": "desktop",
+    "signed_in": false,
+    "region": null
+  },
+  "scope": "field_availability_and_public_source_references",
+  "review_ui_documentation": "https://yandex.ru/dev/games/doc/ru/console/reviews",
+  "games": [
+    {
+      "game_id": 460820,
+      "title": "Шерлок: Поиск скрытых предметов и три в ряд",
+      "source_url": "https://yandex.ru/games/app/sherlok-poisk-skrytykh-predmetov-i-tri-v-riad-460820",
+      "launch_url": "https://yandex.ru/games/app/sherlok-poisk-skrytykh-predmetov-i-tri-v-riad-460820",
+      "genres": [
+        "puzzles",
+        "casual"
+      ],
+      "source_tags": [
+        "na_poisk_predmetov_795",
+        "detektivnye_579",
+        "top_igry_856"
+      ],
+      "description": null,
+      "how_to_play": null,
+      "image_url": null,
+      "rating": null,
+      "rating_count": null,
+      "card_check": "browser",
+      "field_availability": {
+        "description": "visible",
+        "how_to_play": "visible",
+        "tags": "visible",
+        "platform_rating": "visible",
+        "player_rating": "visible",
+        "rating_count": "not_seen",
+        "review_count": "json_ld_review_count",
+        "public_review_text": "not_checked",
+        "image": "public_link"
+      },
+      "list_observations": [
+        {
+          "category_id": "editors_choice",
+          "source_url": "https://yandex.ru/games/category/editors_choice",
+          "rank": 2,
+          "rank_basis": "observed_list_position",
+          "observed_on": "2026-12-12"
+        }
+      ],
+      "collected_at": "2026-12-12"
+    },
+    {
+      "game_id": 457893,
+      "title": "Клондайк: Пропавшая Экспедиция",
+      "source_url": "https://yandex.ru/games/app/klondaik-propavshaia-ekspeditsiia-457893",
+      "launch_url": "https://yandex.ru/games/app/klondaik-propavshaia-ekspeditsiia-457893",
+      "genres": [
+        "casual",
+        "economic"
+      ],
+      "source_tags": [
+        "top_igry_856"
+      ],
+      "description": null,
+      "how_to_play": null,
+      "image_url": null,
+      "rating": null,
+      "rating_count": null,
+      "card_check": "browser",
+      "field_availability": {
+        "description": "visible",
+        "how_to_play": "visible",
+        "tags": "visible",
+        "platform_rating": "visible",
+        "player_rating": "visible",
+        "rating_count": "not_seen",
+        "review_count": "json_ld_review_count",
+        "public_review_text": "not_checked",
+        "image": "public_link"
+      },
+      "list_observations": [
+        {
+          "category_id": "editors_choice",
+          "source_url": "https://yandex.ru/games/category/editors_choice",
+          "rank": 3,
+          "rank_basis": "observed_list_position",
+          "observed_on": "2026-12-12"
+        }
+      ],
+      "collected_at": "2026-12-12"
+    },
+    {
+      "game_id": 423744,
+      "title": "Firestone - кликер idle онлайн RPG",
+      "source_url": "https://yandex.ru/games/app/firestone-kliker-idle-onlain-rpg-423744",
+      "launch_url": "https://yandex.ru/games/app/firestone-kliker-idle-onlain-rpg-423744",
+      "genres": [
+        "role",
+        "midcore"
+      ],
+      "source_tags": [
+        "idle_546",
+        "top_igry_856"
+      ],
+      "description": null,
+      "how_to_play": null,
+      "image_url": null,
+      "rating": null,
+      "rating_count": null,
+      "card_check": "indexed_public_card",
+      "field_availability": {
+        "description": "visible",
+        "how_to_play": "visible",
+        "tags": "visible",
+        "platform_rating": "visible",
+        "player_rating": "visible",
+        "rating_count": "not_checked",
+        "review_count": "not_checked",
+        "public_review_text": "not_checked",
+        "image": "public_link"
+      },
+      "list_observations": [
+        {
+          "category_id": "editors_choice",
+          "source_url": "https://yandex.ru/games/category/editors_choice",
+          "rank": 6,
+          "rank_basis": "observed_list_position",
+          "observed_on": "2026-12-12"
+        }
+      ],
+      "collected_at": "2026-12-12"
+    },
+    {
+      "game_id": 522792,
+      "title": "Легенда Футбола",
+      "source_url": "https://yandex.ru/games/app/legenda-futbola-522792",
+      "launch_url": "https://yandex.ru/games/app/legenda-futbola-522792",
+      "genres": [
+        "simulator",
+        "strategy"
+      ],
+      "source_tags": [
+        "futbol_294"
+      ],
+      "description": null,
+      "how_to_play": null,
+      "image_url": null,
+      "rating": null,
+      "rating_count": null,
+      "card_check": "indexed_public_card",
+      "field_availability": {
+        "description": "visible",
+        "how_to_play": "visible",
+        "tags": "visible",
+        "platform_rating": "visible",
+        "player_rating": "visible",
+        "rating_count": "not_checked",
+        "review_count": "not_checked",
+        "public_review_text": "not_checked",
+        "image": "public_link"
+      },
+      "list_observations": [
+        {
+          "category_id": "editors_choice",
+          "source_url": "https://yandex.ru/games/category/editors_choice",
+          "rank": 10,
+          "rank_basis": "observed_list_position",
+          "observed_on": "2026-12-12"
+        }
+      ],
+      "collected_at": "2026-12-12"
+    },
+    {
+      "game_id": 663217,
+      "title": "SWAT: Тактика Отряда",
+      "source_url": "https://yandex.ru/games/app/swat-taktika-otriada-663217",
+      "launch_url": "https://yandex.ru/games/app/swat-taktika-otriada-663217",
+      "genres": [
+        "action",
+        "casual"
+      ],
+      "source_tags": [],
+      "description": null,
+      "how_to_play": null,
+      "image_url": null,
+      "rating": null,
+      "rating_count": null,
+      "card_check": "browser",
+      "field_availability": {
+        "description": "visible",
+        "how_to_play": "visible",
+        "tags": "not_seen",
+        "platform_rating": "not_seen",
+        "player_rating": "not_seen",
+        "rating_count": "not_seen",
+        "review_count": "not_seen",
+        "public_review_text": "not_checked",
+        "image": "public_link"
+      },
+      "list_observations": [
+        {
+          "category_id": "new",
+          "source_url": "https://yandex.ru/games/category/new",
+          "rank": 2,
+          "rank_basis": "observed_list_position",
+          "observed_on": "2026-12-12"
+        }
+      ],
+      "collected_at": "2026-12-12"
+    },
+    {
+      "game_id": 620560,
+      "title": "Сортировка в пробке",
+      "source_url": "https://yandex.ru/games/app/sortirovka-v-probke-620560",
+      "launch_url": "https://yandex.ru/games/app/sortirovka-v-probke-620560",
+      "genres": [
+        "puzzles",
+        "casual"
+      ],
+      "source_tags": [
+        "avtomobili_47"
+      ],
+      "description": null,
+      "how_to_play": null,
+      "image_url": null,
+      "rating": null,
+      "rating_count": null,
+      "card_check": "browser",
+      "field_availability": {
+        "description": "visible",
+        "how_to_play": "visible",
+        "tags": "visible",
+        "platform_rating": "not_seen",
+        "player_rating": "not_seen",
+        "rating_count": "not_seen",
+        "review_count": "not_seen",
+        "public_review_text": "not_checked",
+        "image": "public_link"
+      },
+      "list_observations": [
+        {
+          "category_id": "new",
+          "source_url": "https://yandex.ru/games/category/new",
+          "rank": 6,
+          "rank_basis": "observed_list_position",
+          "observed_on": "2026-12-12"
+        }
+      ],
+      "collected_at": "2026-12-12"
+    },
+    {
+      "game_id": 449371,
+      "title": "NSR: Уличные гонки",
+      "source_url": "https://yandex.ru/games/app/nsr-ulichnye-gonki-449371",
+      "launch_url": "https://yandex.ru/games/app/nsr-ulichnye-gonki-449371",
+      "genres": [
+        "race",
+        "simulator"
+      ],
+      "source_tags": [
+        "avtomobili_47",
+        "drift_104"
+      ],
+      "description": null,
+      "how_to_play": null,
+      "image_url": null,
+      "rating": null,
+      "rating_count": null,
+      "card_check": "indexed_public_card",
+      "field_availability": {
+        "description": "visible",
+        "how_to_play": "visible",
+        "tags": "visible",
+        "platform_rating": "visible",
+        "player_rating": "visible",
+        "rating_count": "not_checked",
+        "review_count": "not_checked",
+        "public_review_text": "not_checked",
+        "image": "public_link"
+      },
+      "list_observations": [
+        {
+          "category_id": "recommended",
+          "source_url": "https://yandex.ru/games/catalog",
+          "rank": 2,
+          "rank_basis": "observed_list_position",
+          "observed_on": "2026-12-12"
+        }
+      ],
+      "collected_at": "2026-12-12"
+    },
+    {
+      "game_id": 209464,
+      "title": "Реальная Рыбалка",
+      "source_url": "https://yandex.ru/games/app/realnaia-rybalka-209464",
+      "launch_url": "https://yandex.ru/games/app/realnaia-rybalka-209464",
+      "genres": [
+        "simulator",
+        "for_boys"
+      ],
+      "source_tags": [
+        "rybalka_246",
+        "top_igry_856"
+      ],
+      "description": null,
+      "how_to_play": null,
+      "image_url": null,
+      "rating": null,
+      "rating_count": null,
+      "card_check": "indexed_public_card",
+      "field_availability": {
+        "description": "visible",
+        "how_to_play": "visible",
+        "tags": "visible",
+        "platform_rating": "visible",
+        "player_rating": "visible",
+        "rating_count": "not_checked",
+        "review_count": "not_checked",
+        "public_review_text": "not_checked",
+        "image": "public_link"
+      },
+      "list_observations": [
+        {
+          "category_id": "recommended",
+          "source_url": "https://yandex.ru/games/catalog",
+          "rank": 16,
+          "rank_basis": "observed_list_position",
+          "observed_on": "2026-12-12"
+        }
+      ],
+      "collected_at": "2026-12-12"
+    }
+  ]
+}

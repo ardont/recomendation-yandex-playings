@@ -1,0 +1,271 @@
+{
+  "observed_on": "2026-12-12",
+  "locale": "ru",
+  "device": "desktop",
+  "region": null,
+  "indexes": {
+    "home": "https://yandex.ru/games/",
+    "catalog": "https://yandex.ru/games/catalog",
+    "all_games": "https://yandex.ru/games/all-games",
+    "genres": "https://yandex.ru/games/categories",
+    "tags": "https://yandex.ru/games/tags"
+  },
+  "coverage": {
+    "genre_links_observed": 27,
+    "genre_scope": "visible_public_genre_index",
+    "tag_links_observed": 570,
+    "tag_scope": "unique_links_in_public_tag_index",
+    "tag_references_saved": 8,
+    "collection_scope": "observed_surfaces"
+  },
+  "categories": [
+    {
+      "category_id": "arcade",
+      "title": "Аркады",
+      "source_url": "https://yandex.ru/games/category/arcade",
+      "kind": "genre"
+    },
+    {
+      "category_id": "action",
+      "title": "Боевики",
+      "source_url": "https://yandex.ru/games/category/action",
+      "kind": "genre"
+    },
+    {
+      "category_id": "quiz",
+      "title": "Викторины",
+      "source_url": "https://yandex.ru/games/category/quiz",
+      "kind": "genre"
+    },
+    {
+      "category_id": "puzzles",
+      "title": "Головоломки",
+      "source_url": "https://yandex.ru/games/category/puzzles",
+      "kind": "genre"
+    },
+    {
+      "category_id": "race",
+      "title": "Гоночные игры",
+      "source_url": "https://yandex.ru/games/category/race",
+      "kind": "genre"
+    },
+    {
+      "category_id": "kids",
+      "title": "Детские",
+      "source_url": "https://yandex.ru/games/category/kids",
+      "kind": "genre"
+    },
+    {
+      "category_id": "for_girls",
+      "title": "Для девочек",
+      "source_url": "https://yandex.ru/games/category/for_girls",
+      "kind": "genre"
+    },
+    {
+      "category_id": "for_two_persons",
+      "title": "Для двоих",
+      "source_url": "https://yandex.ru/games/category/for_two_persons",
+      "kind": "genre"
+    },
+    {
+      "category_id": "for_boys",
+      "title": "Для мальчиков",
+      "source_url": "https://yandex.ru/games/category/for_boys",
+      "kind": "genre"
+    },
+    {
+      "category_id": "for_babies",
+      "title": "Для малышей",
+      "source_url": "https://yandex.ru/games/category/for_babies",
+      "kind": "genre"
+    },
+    {
+      "category_id": "games_io",
+      "title": "Игры .io",
+      "source_url": "https://yandex.ru/games/category/games_io",
+      "kind": "genre"
+    },
+    {
+      "category_id": "casino",
+      "title": "Казино",
+      "source_url": "https://yandex.ru/games/category/casino",
+      "kind": "genre"
+    },
+    {
+      "category_id": "casual",
+      "title": "Казуальные",
+      "source_url": "https://yandex.ru/games/category/casual",
+      "kind": "genre"
+    },
+    {
+      "category_id": "cards",
+      "title": "Карточные",
+      "source_url": "https://yandex.ru/games/category/cards",
+      "kind": "genre"
+    },
+    {
+      "category_id": "midcore",
+      "title": "Мидкорные",
+      "source_url": "https://yandex.ru/games/category/midcore",
+      "kind": "genre"
+    },
+    {
+      "category_id": "tabletop",
+      "title": "Настольные",
+      "source_url": "https://yandex.ru/games/category/tabletop",
+      "kind": "genre"
+    },
+    {
+      "category_id": "novels",
+      "title": "Новеллы",
+      "source_url": "https://yandex.ru/games/category/novels",
+      "kind": "genre"
+    },
+    {
+      "category_id": "educational",
+      "title": "Обучающие",
+      "source_url": "https://yandex.ru/games/category/educational",
+      "kind": "genre"
+    },
+    {
+      "category_id": "adventure",
+      "title": "Приключения",
+      "source_url": "https://yandex.ru/games/category/adventure",
+      "kind": "genre"
+    },
+    {
+      "category_id": "role",
+      "title": "Ролевые",
+      "source_url": "https://yandex.ru/games/category/role",
+      "kind": "genre"
+    },
+    {
+      "category_id": "simulator",
+      "title": "Симуляторы",
+      "source_url": "https://yandex.ru/games/category/simulator",
+      "kind": "genre"
+    },
+    {
+      "category_id": "sports",
+      "title": "Спорт",
+      "source_url": "https://yandex.ru/games/category/sports",
+      "kind": "genre"
+    },
+    {
+      "category_id": "strategy",
+      "title": "Стратегии",
+      "source_url": "https://yandex.ru/games/category/strategy",
+      "kind": "genre"
+    },
+    {
+      "category_id": "match3",
+      "title": "Три в ряд",
+      "source_url": "https://yandex.ru/games/category/match3",
+      "kind": "genre"
+    },
+    {
+      "category_id": "horrors",
+      "title": "Хорроры",
+      "source_url": "https://yandex.ru/games/category/horrors",
+      "kind": "genre"
+    },
+    {
+      "category_id": "balloons",
+      "title": "Шарики",
+      "source_url": "https://yandex.ru/games/category/balloons",
+      "kind": "genre"
+    },
+    {
+      "category_id": "economic",
+      "title": "Экономические",
+      "source_url": "https://yandex.ru/games/category/economic",
+      "kind": "genre"
+    },
+    {
+      "category_id": "editors_choice",
+      "title": "Популярные",
+      "source_url": "https://yandex.ru/games/category/editors_choice",
+      "kind": "collection",
+      "selection": "editorial"
+    },
+    {
+      "category_id": "new",
+      "title": "Новые",
+      "source_url": "https://yandex.ru/games/category/new",
+      "kind": "collection",
+      "selection": "recently_published"
+    },
+    {
+      "category_id": "promos",
+      "title": "Скидки и акции",
+      "source_url": "https://yandex.ru/games/promos",
+      "kind": "collection",
+      "selection": "active_offers"
+    },
+    {
+      "category_id": "recommended",
+      "title": "Рекомендованные игры",
+      "source_url": "https://yandex.ru/games/catalog",
+      "kind": "collection",
+      "selection": "contextual_feed"
+    },
+    {
+      "category_id": "na_poisk_predmetov_795",
+      "title": "на поиск предметов",
+      "source_url": "https://yandex.ru/games/tag/na_poisk_predmetov_795",
+      "kind": "tag"
+    },
+    {
+      "category_id": "idle_546",
+      "title": "idle",
+      "source_url": "https://yandex.ru/games/tag/idle_546",
+      "kind": "tag"
+    },
+    {
+      "category_id": "futbol_294",
+      "title": "футбол",
+      "source_url": "https://yandex.ru/games/tag/futbol_294",
+      "kind": "tag"
+    },
+    {
+      "category_id": "drift_104",
+      "title": "дрифт",
+      "source_url": "https://yandex.ru/games/tag/drift_104",
+      "kind": "tag"
+    },
+    {
+      "category_id": "rybalka_246",
+      "title": "рыбалка",
+      "source_url": "https://yandex.ru/games/tag/rybalka_246",
+      "kind": "tag"
+    },
+    {
+      "category_id": "avtomobili_47",
+      "title": "автомобили",
+      "source_url": "https://yandex.ru/games/tag/avtomobili_47",
+      "kind": "tag"
+    },
+    {
+      "category_id": "detektivnye_579",
+      "title": "детективные",
+      "source_url": "https://yandex.ru/games/tag/detektivnye_579",
+      "kind": "tag"
+    },
+    {
+      "category_id": "top_igry_856",
+      "title": "Топ-игры",
+      "source_url": "https://yandex.ru/games/tag/top_igry_856",
+      "kind": "tag"
+    }
+  ],
+  "matrix_column_ids": [
+    "editors_choice",
+    "new",
+    "na_poisk_predmetov_795",
+    "idle_546",
+    "futbol_294",
+    "drift_104",
+    "rybalka_246",
+    "avtomobili_47"
+  ]
+}
