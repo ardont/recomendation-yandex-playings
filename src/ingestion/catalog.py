@@ -19,6 +19,7 @@ class ImportResult:
     memberships: list[dict]
     matrix: list[dict]
     report: dict
+    source_tags: list[dict] | None = None
 
 
 def _read_rows(path: Path) -> list:

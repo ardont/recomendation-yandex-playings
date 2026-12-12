@@ -66,7 +66,7 @@ def _publish(staging: Path, output_dir: Path, filenames: tuple[str, ...]) -> Non
 
 
 def export_catalog(result: ImportResult, output_dir: Path) -> None:
-    filenames = ("catalog.json", "memberships.csv", "matrix.csv")
+    filenames = ["catalog.json", "memberships.csv", "matrix.csv"]
     output_dir.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".catalog-", dir=output_dir) as temporary:
         staging = Path(temporary)
@@ -80,6 +80,9 @@ def export_catalog(result: ImportResult, output_dir: Path) -> None:
                 for cell in result.matrix
             ),
         )
+        if result.source_tags is not None:
+            _write_json(staging / "source_tags.json", result.source_tags)
+            filenames.append("source_tags.json")
         hashes = {name: sha256((staging / name).read_bytes()).hexdigest() for name in filenames}
         _write_json(staging / "quality_report.json", {**result.report, "sha256": hashes})
         _publish(staging, output_dir, (*filenames, "quality_report.json"))
