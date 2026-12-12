@@ -21,6 +21,7 @@ from .storage import Store
 
 FRONTEND = ROOT / "frontend"
 DEFAULT_DB = ROOT / "data" / "local" / "product.sqlite3"
+BENCHMARK_SNAPSHOT = ROOT / "data" / "experiments" / "stage5" / "benchmark_snapshot.json"
 
 
 class Genres(BaseModel):
@@ -131,6 +132,11 @@ def get_research(product: ProductContext, profile_id: str) -> ResearchReport:
     return research_report(product.modes, state)
 
 
+@router.get("/research/benchmarks", response_class=FileResponse, include_in_schema=False)
+def get_benchmarks():
+    return FileResponse(BENCHMARK_SNAPSHOT, media_type="application/json")
+
+
 @router.put("/profiles/{profile_id}/mode", status_code=204)
 def set_mode(product: ProductContext, profile_id: str, selection: ModeSelection) -> None:
     product.store.set_mode(profile_id, selection, product.modes)
@@ -203,6 +209,10 @@ def create_app(
     @app.get("/research", include_in_schema=False)
     def research():
         return FileResponse(FRONTEND / "research.html")
+
+    @app.get("/research/benchmarks", include_in_schema=False)
+    def benchmarks():
+        return FileResponse(FRONTEND / "benchmarks.html")
 
     @app.get("/demo", response_class=HTMLResponse, include_in_schema=False)
     def demo(game_id: str, product: ProductContext) -> str:

@@ -285,6 +285,17 @@ dialog::backdrop { background: #100d18bf; }
 .research-panel details p, .research-panel details ul { margin-block: 5px; font-size: .86rem; }
 .research-cross { padding-left: 20px; }
 .research-cross > li { margin-top: 8px; }
+.benchmark-nav, .benchmark-sources { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.benchmark-header { flex-wrap: wrap; padding-block: 8px; }
+.benchmark-controls { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-block: 12px; }
+.benchmark-field { display: grid; gap: 4px; max-width: 100%; color: var(--subtle); font-size: .875rem; }
+.benchmark-controls select { padding: 5px 8px; color: #f6f1fc; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.benchmark-sources a { font-size: .875rem; }
+.benchmark-detail, .benchmark-transition { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+.benchmark-transition h3, .replay-card h3 { margin: 0 0 6px; font-size: 1rem; }
+.benchmark-transition p, .replay-card p { margin: 5px 0; }
+.benchmark-transition ul, .replay-card ul { margin-block: 7px; padding-left: 19px; }
+.replay-card { border: 1px solid var(--line); padding: 12px; border-radius: 8px; font-size: .9rem; }
 
 @media (max-width: 740px) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 13px; }

@@ -269,3 +269,53 @@ def test_research_page_matches_live_profile_without_changing_history(browser, ur
         expect(page.locator("#research-feedback")).to_contain_text("«Неинтересно»")
         expect(page.locator("#research-profile")).to_contain_text("Лазурный поворот")
         assert not errors
+
+
+def test_benchmark_replay_is_opt_in_and_keeps_live_card(browser, url, journal):
+    with browser.new_context(viewport={"width": 390, "height": 844}) as context:
+        page = context.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(error))
+        page.goto(url + "/research/benchmarks")
+        expect(page.get_by_text("Синтетические каталоги · реакции симулированы")).to_be_visible()
+        expect(page.locator("#stage3-models").get_by_role("row")).to_have_count(7)
+        expect(page.locator("#transition-positions")).to_contain_text("7 → 4")
+        expect(page.locator("#transition-contributions")).to_contain_text("«ветер»")
+        assert page.evaluate("localStorage.getItem('reco.product.profile')") is None
+
+        page.get_by_role("link", name="К подбору").click()
+        page.get_by_role("checkbox", name="Гонки").check()
+        page.get_by_role("button", name="Начать подбор").click()
+        title = page.locator("#game-title")
+        expect(title).to_have_text("Ветряная трасса")
+        profile_id = page.evaluate("localStorage.getItem('reco.product.profile')")
+        events = journal(profile_id)
+        page.get_by_role("link", name="Исследование ML").click()
+        page.get_by_role("link", name="Эксперименты").click()
+
+        expect(page.locator("#stage4-sample")).to_contain_text("120 игр")
+        policies = page.locator("#stage4-policies")
+        uncertainty = policies.get_by_role("row").filter(has_text="Uncertainty")
+        expect(uncertainty.get_by_role("cell").first).to_have_text("0,843")
+        page.get_by_label("Симулированных реакций").select_option("5")
+        expect(uncertainty.get_by_role("cell").first).to_have_text("0,716")
+        expect(page.locator("#replay-card")).to_be_hidden()
+        page.get_by_text("Воспроизвести Diversity или Uncertainty").click()
+        expect(page.locator("#replay-game")).to_contain_text("Реверс в меловой шахте")
+        expect(page.locator("#replay-selection")).to_contain_text("Расстояние")
+        replay = page.locator("#benchmark-replay")
+        replay.get_by_label("Стратегия", exact=True).select_option("uncertainty")
+        expect(page.locator("#replay-game")).to_contain_text("Каркас над пешеходами")
+        expect(page.locator("#replay-feedback")).to_contain_text("«Неинтересно»")
+        expect(page.locator("#replay-selection")).to_contain_text("Расхождение комитета")
+        page.get_by_label("Выборка", exact=True).select_option("stage3_locked_holdout")
+        expect(page.locator("#stage4-sample")).to_contain_text("32 игр")
+        expect(page.locator("#replay-game")).to_contain_text("Картотека приливов")
+        replay.get_by_label("Шаг", exact=True).select_option("1")
+        expect(page.locator("#replay-selection")).to_contain_text("Первый лайк общий")
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+
+        page.get_by_role("link", name="К подбору").click()
+        expect(title).to_have_text("Ветряная трасса")
+        assert journal(profile_id) == events
+        assert not errors

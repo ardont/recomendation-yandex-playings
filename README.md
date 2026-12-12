@@ -7,7 +7,21 @@
 
 ## Быстрый старт на CPU
 
-Из корня репозитория с Python 3.13. Стабильный срез для защиты помечен тегом `demo-v1.0.0`.
+Сборка для сдачи помечена тегом `submission-v1.0.0`. Эталон предыдущего этапа доступен под тегом `demo-v1.0.0`.
+
+### Linux-контейнер
+
+Из корня репозитория соберите образ и запустите его на локальном порту 8000. Том `reco-stage5-state` сохраняет профили между запусками.
+
+```bash
+docker build -t reco-stage5:cpu .
+docker run --rm --network none reco-stage5:cpu python -m scripts.smoke_cpu
+docker run --rm -p 127.0.0.1:8000:8000 -v reco-stage5-state:/state reco-stage5:cpu
+```
+
+### Запуск из Python
+
+Из корня репозитория с Python 3.13.
 
 ```bash
 python3.13 -m venv .venv
@@ -16,11 +30,11 @@ python -m pip install -r requirements-cpu.lock
 python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-После установки пакетов сервис запускается локально из готовых артефактов. Векторы MiniLM уже рассчитаны и входят в репозиторий. На Apple M4 проверены Python 3.13.5, SQLite 3.49.1, FastAPI 0.135.3, Uvicorn 0.42.0 и scikit-learn 1.10.0. После запуска и HTTP-проверки RSS составляла около 131 МиБ. [Подбор игр](http://127.0.0.1:8000/) · [Исследование ML](http://127.0.0.1:8000/research) · [OpenAPI](http://127.0.0.1:8000/openapi.json)
+После установки пакетов сервис запускается локально с готовыми векторами MiniLM. Базовый образ закреплён по digest, зависимости Python — в `requirements-cpu.lock`. [Подбор игр](http://127.0.0.1:8000/) · [Исследование ML](http://127.0.0.1:8000/research) · [Эксперименты Stage 3–4](http://127.0.0.1:8000/research/benchmarks) · [OpenAPI](http://127.0.0.1:8000/openapi.json)
 
 | Переменная | Назначение и значение по умолчанию |
 |---|---|
-| `RECO_DB_PATH` | Файл SQLite. По умолчанию `data/local/product.sqlite3`. |
+| `RECO_DB_PATH` | Файл SQLite. По умолчанию `data/local/product.sqlite3`, в контейнере `/state/product.sqlite3`. |
 | `RECO_CATALOG_PATH` | Путь к JSON-каталогу v0. Сервис выбирает первый существующий файл из `data/processed/catalog.json`, `data/fixtures/dev_catalog.json` и `data/fixtures/product_catalog.json`. |
 | `RECO_FEATURES_PATH` | Путь к JSONL с игровыми признаками. Приоритет у `data/processed/game_features.jsonl`. Для комплектного каталога по умолчанию загружается `data/fixtures/recommendation_demo/game_features.jsonl`. |
 | `RECO_TAXONOMY_PATH` | Путь к таксономии. Для комплектного файла используется `data/fixtures/taxonomy_induction/taxonomy.json`. Для другого JSONL по умолчанию берётся соседний `taxonomy.json`. |
@@ -29,6 +43,28 @@ python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 `RecommendationEngine` из `work/ml` оценивает совпадение по TF-IDF, семантике MiniLM, жанрам, исходным тегам и фасетам таксономии. При отсутствии JSONL остаются TF-IDF и жанры. Если блок неизвестен для одной игры, её балл складывается из остальных доступных вкладов. При старте проверяются ID, версии и формат признаков. Чтобы воспроизвести fallback, запустите сервис с `RECO_FEATURES_PATH=data/local/without-features.jsonl`, указав отсутствующий файл. [Общий контракт](docs/06_parallel_work.md#общий-контракт-v0-предложение-для-немедленного-согласования)
 
 В каталоге 32 синтетические игры. У всех 32 есть векторы MiniLM размерности 384 и исходные теги. У 25 игр есть хотя бы одна оценка таксономии. Адреса `.invalid` открывают локальные демостраницы. При загрузке разрешённого каталога сервис открывает его рабочий `launch_url` напрямую. [Каталог](data/processed/catalog.json) · [Готовый JSONL](data/fixtures/recommendation_demo/game_features.jsonl) · [Воспроизведение разметки](docs/taxonomy_induction.md)
+
+### Подключение разрешённого каталога
+
+Подготовьте `catalog.json` по контракту v0 с исходными ID и адресами запуска. Для каталога без ML-признаков задайте `RECO_CATALOG_PATH` и направьте `RECO_FEATURES_PATH` на отсутствующий файл. Это запускает TF-IDF и жанры. Для полного ранжирования укажите JSONL с теми же ID, его таксономию и словарь исходных тегов при наличии. [Импорт каталога](docs/08_catalog_intake.md)
+
+```bash
+RECO_CATALOG_PATH=data/raw/imported/catalog.json \
+RECO_FEATURES_PATH=data/raw/imported/absent.jsonl \
+RECO_DB_PATH=data/local/approved-catalog.sqlite3 \
+python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
+```
+
+В Docker передайте каталог через том только для чтения и используйте отдельное хранилище профилей.
+
+```bash
+docker run --rm -p 127.0.0.1:8000:8000 \
+  -v reco-approved-state:/state \
+  --mount "type=bind,src=$PWD/data/raw/imported,dst=/feed,readonly" \
+  -e RECO_CATALOG_PATH=/feed/catalog.json \
+  -e RECO_FEATURES_PATH=/feed/absent.jsonl \
+  reco-stage5:cpu
+```
 
 ### Сценарий жюри
 
@@ -66,6 +102,8 @@ python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 
 Откройте «Исследование ML» в боковой панели подбора. Экран показывает текущий долгосрочный и сессионный профиль, численные сигналы по пространствам, сравнение до и после последней реакции, позиции с таксономией и без неё и рекомендации по новым жанрам. Экран читает тот же профиль через `GET /api/profiles/{id}/research` без записи показов. [Сценарий защиты на 4 минуты](docs/12_demo_script.md)
 
+Ссылка «Эксперименты» открывает сравнение моделей и стратегий по опубликованным JSON и CSV. Для Stage 4 можно выбрать синтетический набор на 32 или 120 игр и число симулированных реакций. Блок Diversity и Uncertainty воспроизводит сохранённый прогон с seed 11 и показывает ответ симулятора и факторы выбора. Этот экран работает независимо от гостевого профиля. Метрики описывают ранжирование на holdout. Данных об удержании игроков в эксперименте нет. [Снимок экспериментов](data/experiments/stage5/benchmark_snapshot.json) · [Проверки Stage 5](docs/15_submission_report.md)
+
 ### Проверки
 
 ```bash
@@ -74,7 +112,7 @@ python -m playwright install chromium
 python -m pytest -q
 ```
 
-Playwright проверяет три чистых профиля в Chromium 145.0.7632.6, шесть режимов, исследовательский экран, повторный визит, исчерпание, переход к игре и сброс. В синтетическом holdout после пяти реакций средний Precision@5 составил 0,267 для фиксированного порядка, 0,667 для TF-IDF и жанров и 0,800 для M3–M6. Оценка относится к синтетической выборке. [Интеграционное тестирование](docs/14_integration_report.md) · [Протокол и результаты ML](docs/09_recommendation_experiments.md)
+Playwright проверяет три чистых профиля, шесть режимов, оба исследовательских экрана, повторный визит, смену жанра, исчерпание, переход к игре и сброс. В синтетическом holdout Stage 3 после пяти реакций средний Precision@5 составил 0,267 для фиксированного порядка, 0,667 для TF-IDF и жанров и 0,800 для M3–M6. [Проверки Stage 5](docs/15_submission_report.md) · [Протокол Stage 3](docs/09_recommendation_experiments.md)
 
 ## Планируемая структура
 ```
@@ -106,6 +144,7 @@ scripts/          # команды сбора, разметки, оценки
 - [Приём разрешённого каталога и словарь исходных тегов](docs/08_catalog_intake.md)
 - [Выгрузка для ML и статистика](docs/08_catalog_intake.md#передача-в-ml)
 - [Финальная архитектура](docs/13_final_architecture.md)
+- [Сборка для сдачи и доказательства проверки](docs/15_submission_report.md)
 
 ## Данные для разработки
 
