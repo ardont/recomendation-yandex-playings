@@ -1,0 +1,69 @@
+{
+  "mendeley-steam-2020-24": {
+    "priority": "P1",
+    "landing": "https://data.mendeley.com/datasets/jxy85cr3th/2",
+    "license": "CC BY 4.0 (dataset page; confirm applicability to selected files and use)",
+    "purpose": "aspect vocabulary, review sample, weak labels",
+    "method": "manual_file_selection",
+    "note": "Inspect files at DOI 10.17632/jxy85cr3th.2; select games.json and bounded individual review CSVs. Do not fetch full archive by default."
+  },
+  "steam-metadata": {
+    "priority": "P1",
+    "landing": "https://www.kaggle.com/datasets/fronkongames/steam-games-dataset",
+    "license": "verify on Kaggle",
+    "purpose": "tags, descriptions, metadata; no user transfer",
+    "method": "kaggle",
+    "slug": "fronkongames/steam-games-dataset"
+  },
+  "steam-interactions": {
+    "priority": "P2",
+    "landing": "https://www.kaggle.com/datasets/antonkozyriev/game-recommendations-on-steam",
+    "license": "verify on Kaggle",
+    "purpose": "separate temporal recommender research",
+    "method": "kaggle",
+    "slug": "antonkozyriev/game-recommendations-on-steam"
+  },
+  "ucsd-bundles": {
+    "priority": "P1",
+    "landing": "https://mcauleylab.ucsd.edu/public_datasets/data/datasets.html#steam_data",
+    "license": "verify research use and redistribution",
+    "purpose": "bundle co-occurrence and discovery",
+    "method": "https",
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/steam/bundle_data.json.gz",
+    "file": "bundle_data.json.gz"
+  },
+  "ucsd-games": {
+    "priority": "P1",
+    "landing": "https://mcauleylab.ucsd.edu/public_datasets/data/datasets.html",
+    "license": "verify research use and redistribution",
+    "purpose": "game metadata and vocabulary",
+    "method": "https",
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/steam/steam_games.json.gz",
+    "file": "steam_games.json.gz"
+  },
+  "ucsd-reviews": {
+    "priority": "P2",
+    "landing": "https://mcauleylab.ucsd.edu/public_datasets/data/datasets.html",
+    "license": "verify research use and redistribution",
+    "purpose": "separate text and behavioral research; raw identities stay local",
+    "method": "https",
+    "url": "https://mcauleylab.ucsd.edu/public_datasets/data/steam/australian_user_reviews.json.gz",
+    "file": "australian_user_reviews.json.gz"
+  },
+  "yambda": {
+    "priority": "P2",
+    "landing": "https://huggingface.co/datasets/yandex/yambda",
+    "license": "Apache 2.0; dataset card states scientific/research purpose",
+    "purpose": "temporal interaction and explicit feedback only, not game ranking labels",
+    "method": "hf",
+    "repo_id": "yandex/yambda",
+    "file": "sequential/50m/likes.parquet"
+  },
+  "recsys-2025": {
+    "priority": "P2",
+    "landing": "https://www.recsyschallenge.com/2025/",
+    "license": "CC BY-NC 4.0 for challenge data",
+    "purpose": "methodology for behavioral profiles, not game data",
+    "method": "manual_file_selection"
+  }
+}
