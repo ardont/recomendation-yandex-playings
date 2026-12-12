@@ -12,7 +12,7 @@ from pydantic import BaseModel
 
 from src.recommender.io import read_source_tags
 
-from .artifacts import load_artifacts
+from .artifacts import BUNDLED_ARTIFACTS, load_artifacts
 from .carousel_analytics import router as carousel_analytics_router
 from .carousels import Carousels, router as carousel_router
 from .catalog import ROOT, Catalog, Game, NonEmpty, default_catalog_path
@@ -191,6 +191,9 @@ def create_app(
         catalog = Catalog(selected_catalog)
         features_path = os.environ.get("RECO_FEATURES_PATH") or (snapshot / "game_features.jsonl" if snapshot else None)
         taxonomy_path = os.environ.get("RECO_TAXONOMY_PATH")
+        if snapshot and taxonomy_path is None:
+            snapshot_taxonomy = snapshot / "taxonomy.json"
+            taxonomy_path = snapshot_taxonomy if snapshot_taxonomy.is_file() else BUNDLED_ARTIFACTS / "taxonomy.json"
         artifacts = load_artifacts(
             catalog,
             Path(features_path) if features_path else None,
