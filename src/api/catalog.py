@@ -48,13 +48,21 @@ def default_catalog_path() -> Path:
 class Catalog:
     def __init__(self, path: Path):
         rows = json.loads(path.read_text(encoding="utf-8"))
+        self._load(rows, path.resolve().is_relative_to(FIXTURES), path)
+
+    @classmethod
+    def from_rows(cls, rows):
+        catalog = cls.__new__(cls)
+        catalog._load(rows, False, "каталог витрины")
+        return catalog
+
+    def _load(self, rows, fixture, label):
         games = TypeAdapter(list[Game]).validate_python(rows)
-        fixture = path.resolve().is_relative_to(FIXTURES)
         self.games: dict[str, Game] = {}
         self.rows: list[dict] = []
         for row, game in zip(rows, games, strict=True):
             if game.game_id in self.games:
-                raise ValueError(f"{path}: повторяется game_id {game.game_id!r}")
+                raise ValueError(f"{label}: повторяется game_id {game.game_id!r}")
             game.synthetic = fixture or game.synthetic
             self.rows.append({**row, **game.model_dump()})
             launch_host = urlsplit(game.launch_url).hostname or ""

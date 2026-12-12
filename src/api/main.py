@@ -13,6 +13,8 @@ from pydantic import BaseModel
 from src.recommender.io import read_source_tags
 
 from .artifacts import load_artifacts
+from .carousel_analytics import router as carousel_analytics_router
+from .carousels import Carousels, router as carousel_router
 from .catalog import ROOT, Catalog, Game, NonEmpty, default_catalog_path
 from .modes import ModeRecommender, ModeSelection, ModeState
 from .ranking import Explanation
@@ -60,7 +62,7 @@ class RecommendedGame(Game):
 
 class ProfileEvent(BaseModel):
     event_id: str
-    kind: Literal["impression", "feedback", "launch"]
+    kind: Literal["impression", "feedback", "launch", "skip", "undo", "save"]
     game_id: str
     reaction: Literal["like", "dislike"] | None
     created_at: str
@@ -180,11 +182,14 @@ def create_app(
 ) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
+        snapshot_setting = os.environ.get("RECO_SNAPSHOT_PATH")
+        snapshot = Path(snapshot_setting).resolve(strict=True) if snapshot_setting else None
+        snapshot_catalog = snapshot / "catalog_ml.json" if snapshot else None
         selected_catalog = catalog_path or Path(
-            os.environ.get("RECO_CATALOG_PATH") or default_catalog_path()
+            os.environ.get("RECO_CATALOG_PATH") or snapshot_catalog or default_catalog_path()
         )
         catalog = Catalog(selected_catalog)
-        features_path = os.environ.get("RECO_FEATURES_PATH")
+        features_path = os.environ.get("RECO_FEATURES_PATH") or (snapshot / "game_features.jsonl" if snapshot else None)
         taxonomy_path = os.environ.get("RECO_TAXONOMY_PATH")
         artifacts = load_artifacts(
             catalog,
@@ -196,30 +201,54 @@ def create_app(
         app.state.product = Product(
             catalog, store, ModeRecommender(catalog, artifacts, read_source_tags(source_tags) if source_tags else None)
         )
+        evidence_path = os.environ.get("RECO_EVIDENCE_PATH") or (snapshot / "game_evidence.jsonl" if snapshot else None)
+        app.state.shelves = Carousels(
+            store, app.state.product.modes, Path(evidence_path) if evidence_path else None,
+        )
         yield
 
     app = FastAPI(title="Во что сыграть дальше?", lifespan=lifespan)
     app.include_router(router)
+    app.include_router(carousel_router)
+    app.include_router(carousel_analytics_router)
     app.mount("/assets", StaticFiles(directory=FRONTEND), name="assets")
 
     @app.get("/", include_in_schema=False)
     def home():
+        return FileResponse(FRONTEND / "shelves.html")
+
+    @app.get("/pick", include_in_schema=False)
+    def pick():
         return FileResponse(FRONTEND / "index.html")
+
+    @app.get("/research/carousels", include_in_schema=False)
+    def carousel_research():
+        return FileResponse(FRONTEND / "carousel-research.html")
 
     @app.get("/research", include_in_schema=False)
     def research():
         return FileResponse(FRONTEND / "research.html")
+
+    @app.get("/api/research/enrichment-demo")
+    def enrichment_demo(request: Request):
+        demo = request.app.state.shelves.demo
+        return {"synthetic": True, "snapshots": demo.snapshots, "trace": demo.trace}
+
+    @app.get("/research/analytics", include_in_schema=False)
+    def analytics():
+        return FileResponse(FRONTEND / "carousel-analytics.html")
 
     @app.get("/research/benchmarks", include_in_schema=False)
     def benchmarks():
         return FileResponse(FRONTEND / "benchmarks.html")
 
     @app.get("/demo", response_class=HTMLResponse, include_in_schema=False)
-    def demo(game_id: str, product: ProductContext) -> str:
+    def demo(game_id: str, product: ProductContext, surface: Literal["shelf", "pick"] = "pick") -> str:
         game = product.game(game_id)
         if not game.synthetic:
             raise HTTPException(404)
         title = escape(game.title)
+        return_path = "/?resume=1" if surface == "shelf" else "/pick"
         return f"""<!doctype html>
 <html lang="ru">
 <head>
@@ -233,7 +262,7 @@ def create_app(
     <p class="catalog-label"><span></span>Синтетическая запись</p>
     <h1>{title}</h1>
     <p>Демонстрационная страница перехода к игре.</p>
-    <a class="button button-primary" href="/">Вернуться к подбору</a>
+    <a class="button button-primary" href="{return_path}">Вернуться к подбору</a>
   </main>
 </body>
 </html>"""

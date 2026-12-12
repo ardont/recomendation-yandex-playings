@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Игротека — аналитика</title>
+  <link rel="stylesheet" href="/assets/shelves.css">
+  <link rel="stylesheet" href="/assets/carousel-research.css">
+  <script type="module" src="/assets/carousel-analytics.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <div class="view-heading">
+      <a class="quiet-link" href="/">← К подборкам</a>
+      <h1>Аналитика подбора</h1>
+    </div>
+    <div class="actions">
+      <label>Источник <select id="metric-source"><option value="observed">Наблюдаемые действия</option><option value="simulated">Симуляция</option></select></label>
+      <a id="export-csv" class="button secondary" href="/api/research/carousel-analytics/export">Экспорт CSV</a>
+      <a id="export-json" class="button secondary" href="/api/research/carousel-analytics/export?format=json">Экспорт JSON</a>
+    </div>
+    <p id="analytics-status" class="notice" role="status"></p>
+    <section class="study-panel">
+      <h2>Выбор игры</h2>
+      <p>Переход фиксирует открытие ссылки. Подтверждённый выбор — отдельный ответ «Да».</p>
+      <div id="journeys"></div>
+    </section>
+    <section class="study-panel">
+      <h2>Ленты и позиции</h2>
+      <p>В долях учитываются действия, связанные с видимым показом. Порог для публикации доли — пять показов или сессий.</p>
+      <div id="feed-metrics"></div>
+    </section>
+    <section class="study-panel">
+      <h2>Эксперименты</h2>
+      <p>Доли рассчитаны для сессий с видимым показом или действием. Продолжительность игры и удержание здесь не измеряются.</p>
+      <div id="variants"></div>
+      <div class="actions">
+        <a class="button secondary" href="/?study=1">Открыть витрину A/B</a>
+        <a class="quiet-link" href="/?pilot=single">Пилот · одна карточка</a>
+        <a class="quiet-link" href="/?pilot=shelf">Пилот · ленты</a>
+        <a class="quiet-link" href="/api/research/carousel-analytics/pilot-export">Оценки пилота CSV</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -7,6 +7,7 @@ import sys
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from uuid import uuid4
 from tempfile import TemporaryDirectory
 from threading import Thread
 from time import monotonic, sleep
@@ -59,7 +60,9 @@ def profile(base):
 
 def bundled_demo(directory):
     with application(directory / "demo.sqlite3") as base:
-        assert b'id="game-card"' in fetch(base, raw=True)
+        assert b'id="rows"' in fetch(base, raw=True)
+        assert b'id="game-card"' in fetch(base + "/pick", raw=True)
+        carousel_flow(base)
         assert b'id="stage4-policies"' in fetch(base + "/research/benchmarks", raw=True)
         assert fetch(base + "/api/catalog")["synthetic"] is True
         guest = profile(base)
@@ -71,6 +74,34 @@ def bundled_demo(directory):
         assert benchmark["synthetic"] and benchmark["simulated_reactions"]
         assert [data["game_count"] for data in benchmark["stage4"]] == [32, 120]
         assert [event["kind"] for event in fetch(guest + "/events")] == ["impression"]
+
+
+def carousel_flow(base):
+    guest = profile(base)
+    session = fetch(guest + "/carousel-session", "POST", {})
+    query = "?session_id=" + session["session_id"]
+    layout = fetch(guest + "/carousels" + query)
+    assert 4 <= len(layout["carousels"]) <= 6
+    row = layout["carousels"][0]
+    game = row["items"][0]
+    assert fetch(guest + "/events") == []
+    attrs = {"session_id": session["session_id"], "layout_token": layout["layout_token"],
+             "feed_id": row["feed_id"], "game_id": game["game_id"]}
+    for kind in ("game_impression", "launch", "feedback"):
+        fields = {"reaction": "like"} if kind == "feedback" else {}
+        event = {"event_id": str(uuid4()), "event_type": kind, **attrs, **fields}
+        first = fetch(guest + "/events", "POST", event)
+        assert first == fetch(guest + "/events", "POST", event)
+    assert fetch(guest + "/saved")[0]["game_id"] == game["game_id"]
+    fetch(guest + "/events", "POST", {
+        "event_id": str(uuid4()), "event_type": "undo", "session_id": session["session_id"],
+        "parent_event_id": first["event_id"],
+    })
+    assert fetch(guest + "/saved") == []
+    report = fetch(base + "/api/research/carousel-analytics")
+    assert report["counts"]["game_impression"] == 1 and report["discovery"]["launch"]["count"] == 1
+    fetch(guest + "/reset", "POST")
+    assert fetch(guest + "/events") == []
 
 
 class FixtureGame(BaseHTTPRequestHandler):
@@ -127,7 +158,7 @@ def main():
         bundled_demo(directory)
         catalog_switch(directory)
     print(f"{platform.system()}/{platform.machine()} Python {platform.python_version()}")
-    print("Bundled MiniLM demo and configured v0 catalog with TF-IDF fallback passed.")
+    print("Carousel product, MiniLM demo and configured v0 catalog with TF-IDF fallback passed.")
 
 
 if __name__ == "__main__":

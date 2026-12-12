@@ -46,7 +46,7 @@ def test_jury_profile(browser, url, journal, genre, first_title, width):
         page = context.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(error))
-        page.goto(url)
+        page.goto(url + '/pick')
         expect(page.get_by_text("Синтетический каталог")).to_be_visible()
         card_title = page.locator("#game-title")
         expect(card_title).to_be_hidden()
@@ -166,7 +166,7 @@ def test_additional_modes_in_browser(browser, url, journal):
         page = context.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(error))
-        page.goto(url)
+        page.goto(url + '/pick')
         page.get_by_role("checkbox", name="Ролевые").check()
         page.get_by_role("button", name="Начать подбор").click()
         title = page.locator("#game-title")
@@ -231,7 +231,7 @@ def test_research_page_matches_live_profile_without_changing_history(browser, ur
         page = context.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(error))
-        page.goto(url)
+        page.goto(url + '/pick')
         page.get_by_role("checkbox", name="Гонки").check()
         page.get_by_role("button", name="Начать подбор").click()
         title = page.locator("#game-title")
@@ -318,4 +318,71 @@ def test_benchmark_replay_is_opt_in_and_keeps_live_card(browser, url, journal):
         page.get_by_role("link", name="К подбору").click()
         expect(title).to_have_text("Ветряная трасса")
         assert journal(profile_id) == events
+        assert not errors
+
+
+def test_carousel_visibility_focus_and_session_mobile(browser, url):
+    with browser.new_context(viewport={"width": 390, "height": 844}) as context:
+        page = context.new_page()
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(url)
+        expect(page.get_by_role("heading", name="Во что сыграем?")).to_be_visible()
+        expect(page.get_by_text("Синтетический каталог")).to_be_visible()
+        page.get_by_role("button", name="Пропустить настройку").click()
+        rows = page.locator(".shelf")
+        assert 4 <= rows.count() <= 6
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+
+        before = page.request.get(url + "/api/research/carousel-analytics").json()
+        assert before["counts"].get("carousel_impression", 0) < rows.count()
+        first = rows.first
+        first.scroll_into_view_if_needed()
+        first_id = first.get_attribute("data-feed-id")
+        analytics = url + "/api/research/carousel-analytics"
+        deadline = monotonic() + 7
+        while monotonic() < deadline:
+            data = page.request.get(analytics).json()
+            visible = next((row for row in data["feeds"] if row["feed_id"] == first_id), {})
+            if visible.get("events", {}).get("carousel_impression"):
+                break
+            sleep(.12)
+        else:
+            pytest.fail("The row stayed visible without an impression")
+        assert len(visible["item_positions"]) < first.locator(".tile").count()
+        assert not any(row["feed_id"] == rows.last.get_attribute("data-feed-id") for row in data["feeds"])
+
+        first.get_by_role("button", name="Открыть ленту").click()
+        focus = page.locator(".focus-card")
+        expect(focus).to_be_visible()
+        game = focus.locator("h2").inner_text()
+        expect(focus.get_by_text("Без обложки")).to_be_visible()
+        page.reload()
+        expect(focus.locator("h2")).to_have_text(game)
+        focus.get_by_role("button", name="Сохранить").click()
+        expect(page.get_by_role("status").first).to_have_text("Игра сохранена.")
+        focus.get_by_role("button", name="Пропустить", exact=True).click()
+        expect(focus.locator("h2")).not_to_have_text(game)
+        page.get_by_role("button", name="Отменить последнюю реакцию").click()
+
+        page.get_by_role("link", name="К подборкам").click()
+        expect(page.get_by_role("heading", name="Во что сыграем?")).to_be_visible()
+        page.get_by_label("Цель").select_option("solve")
+        page.get_by_role("button", name="Подобрать на сейчас").click()
+        expect(page.get_by_role("heading", name="Сегодня", exact=True)).to_be_visible()
+        page.get_by_role("button", name="Завершить сессию").click()
+        expect(page.get_by_role("heading", name="Сегодня", exact=True)).to_have_count(0)
+        page.get_by_role("link", name="Избранное").click()
+        expect(page.get_by_role("heading", name=game, exact=True)).to_be_visible()
+        page.get_by_role("button", name="К игре").click()
+        expect(page.get_by_text("Синтетическая запись")).to_be_visible()
+        page.get_by_role("link", name="Вернуться к подбору").click()
+        expect(page.get_by_role("heading", name="Нашли то, что искали?")).to_be_visible()
+        page.get_by_role("button", name="Да", exact=True).click()
+        expect(page.get_by_role("status").first).to_have_text("Ответ сохранён.")
+        page.get_by_role("link", name="История", exact=True).click()
+        expect(page.get_by_text("Отмена реакции", exact=True)).to_be_visible()
+        page.get_by_text("Сбросить профиль", exact=True).click()
+        page.get_by_role("button", name="Подтвердить полный сброс").click()
+        expect(page.get_by_role("status").first).to_have_text("Профиль очищен.")
         assert not errors
