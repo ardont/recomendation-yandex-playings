@@ -163,6 +163,15 @@ class Store:
                 )
             ]
 
+    def events(self, profile_id: str) -> list[sqlite3.Row]:
+        with self.connect() as db:
+            self.profile_row(db, profile_id)
+            return db.execute(
+                """SELECT event_id, kind, game_id, reaction, created_at FROM events
+                   WHERE profile_id = ? ORDER BY sequence DESC""",
+                (profile_id,),
+            ).fetchall()
+
     def launch(self, profile_id: str, game_id: str, event_id: str | None) -> None:
         with self.connect(write=True) as db:
             self.profile_row(db, profile_id)

@@ -134,6 +134,25 @@ def test_missing_data_and_invalid_actions(client, journal):
     assert journal(profile_id) == []
 
 
+def test_history_is_local_to_profile_and_reset(client):
+    _, path = new_profile(client)
+    _, other = new_profile(client)
+    game = client.get(path + "/next").json()
+    game_id = game["game_id"]
+    client.post(path + "/launch", json={"game_id": game_id}).raise_for_status()
+    client.post(path + "/feedback", json={"game_id": game_id, "reaction": "dislike"}).raise_for_status()
+    events = client.get(path + "/events").json()
+    assert [row["kind"] for row in events] == ["feedback", "launch", "impression"]
+    assert [row["reaction"] for row in events] == ["dislike", None, None]
+    assert all(row["game_id"] == game_id and row["title"] == game["title"] for row in events)
+    assert all(row["created_at"].endswith("Z") for row in events)
+    assert len({row["event_id"] for row in events}) == 3
+    assert client.get(other + "/events").json() == []
+    assert client.get("/api/profiles/nonexistent/events").status_code == 404
+    client.post(path + "/reset").raise_for_status()
+    assert client.get(path + "/events").json() == []
+
+
 def test_empty_catalog(tmp_path, database_path, journal):
     empty = tmp_path / "empty.json"
     empty.write_text("[]")

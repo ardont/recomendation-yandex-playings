@@ -103,12 +103,20 @@ h1, h2 { margin: 0; overflow-wrap: anywhere; }
 .panel-state p { margin: 0; color: var(--subtle); }
 .state-mark { width: 40px; height: 40px; border-radius: 11px; margin-bottom: 3px; }
 .game-card { overflow: hidden; }
-.game-image {
+.game-cover { background: #302d35; }
+.game-cover img {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 8;
   object-fit: cover;
-  background: #2e263a;
+}
+.cover-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: clamp(6.5rem, 14vw, 11rem);
+  color: #d3ced8;
+  font-size: .865rem;
+  text-align: center;
 }
 .game-body { padding: clamp(19px, 4vw, 29px); }
 .game-body h2 { font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1.13; }
@@ -204,6 +212,21 @@ h1, h2 { margin: 0; overflow-wrap: anywhere; }
 .saved-item h2 { margin-bottom: 8px; font-size: 1.15rem; }
 .saved-item .tags, .saved-item .record-label { margin-bottom: 0; }
 .saved-item button { flex-shrink: 0; }
+.saved-summary { display: flex; align-items: center; min-width: 0; gap: 12px; }
+.saved-summary .game-cover { width: 78px; flex-shrink: 0; border-radius: 7px; overflow: hidden; }
+.saved-summary .cover-placeholder { min-height: 48px; padding: 3px; font-size: .72rem; }
+.saved-summary .game-cover img { aspect-ratio: 78 / 48; }
+
+.history-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.history-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, auto) auto;
+  gap: 12px;
+  padding: 12px 16px;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+}
+.history-item time { color: var(--subtle); font-size: .9rem; }
 
 .notice { border-radius: 10px; padding: 8px 12px; margin: 0 0 12px; }
 .notice-info { color: var(--accent); background: #293121; }
@@ -234,8 +257,12 @@ dialog::backdrop { background: #100d18bf; }
 @media (max-width: 400px) {
   .brand { font-size: 0; }
   .brand-mark { font-size: 1rem; }
-  .tabs a { padding-inline: 8px; }
+  .tabs { gap: 3px; }
+  .tabs a { padding-inline: 6px; gap: 5px; font-size: .875rem; }
   .game-actions { display: grid; grid-template-columns: 1fr 1fr; }
   .game-actions #launch { grid-column: 1 / -1; margin: 0; }
   .saved-item { padding-inline: 12px; }
+  .saved-summary .game-cover { width: 50px; }
+  .history-item { grid-template-columns: 1fr auto; }
+  .history-item strong { grid-column: 1 / -1; }
 }

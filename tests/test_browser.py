@@ -7,6 +7,14 @@ import pytest
 import uvicorn
 from playwright.sync_api import expect, sync_playwright
 
+from src.api.main import create_app
+
+
+@pytest.fixture
+def app(database_path, monkeypatch):
+    monkeypatch.delenv("RECO_CATALOG_PATH", raising=False)
+    return create_app(database_path=database_path)
+
 
 @pytest.fixture(scope="module")
 def browser():
@@ -36,9 +44,9 @@ def url(app):
 @pytest.mark.parametrize(
     ("genre", "first_title", "width"),
     [
-        ("", "Почта туманных островов", 1280),
-        ("Головоломки", "Фонарный квартал", 1280),
-        ("Гонки", "Неоновый вираж", 390),
+        ("", "Разгон на льду", 1280),
+        ("Головоломки", "Световые швы", 1280),
+        ("Гонки", "Ветряная трасса", 390),
     ],
     ids=["cold-start", "puzzles", "racing-mobile"],
 )
@@ -55,6 +63,8 @@ def test_jury_profile(browser, url, journal, genre, first_title, width):
             page.get_by_role("checkbox", name=genre).check()
         page.get_by_role("button", name="Начать подбор").click()
         expect(card_title).to_have_text(first_title)
+        expect(page.locator("#game-cover").get_by_text("Без обложки")).to_be_visible()
+        expect(page.locator("#game-cover img")).to_have_count(0)
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
 
         profile_id = page.evaluate("localStorage.getItem('reco.product.profile')")
@@ -77,7 +87,7 @@ def test_jury_profile(browser, url, journal, genre, first_title, width):
         expect(page.get_by_text("Добавлено в сохранённое.")).to_be_visible()
         expect(card_title).not_to_have_text(first_title)
         if not genre:
-            expect(card_title).to_have_text("Сад под стеклом")
+            expect(card_title).to_have_text("Ветряная трасса")
         saved = page.get_by_role("link", name=re.compile("Сохранённое"))
         saved.click()
         expect(page.get_by_role("heading", name=first_title)).to_be_visible()
@@ -91,6 +101,14 @@ def test_jury_profile(browser, url, journal, genre, first_title, width):
         assert [row[0] for row in journal(profile_id)] == [
             "impression", "launch", "feedback", "impression", "launch"
         ]
+        history = page.get_by_role("link", name="История")
+        history.click()
+        events = page.locator("#history-events")
+        expect(events.get_by_role("listitem")).to_have_count(5)
+        expect(events.get_by_text("Переход к игре")).to_have_count(2)
+        expect(events.get_by_text("Интересно", exact=True)).to_be_visible()
+        page.reload()
+        expect(events.get_by_role("listitem")).to_have_count(5)
 
         page.get_by_role("link", name="Подбор", exact=True).click()
         expect(card_title).to_be_visible()
@@ -109,7 +127,7 @@ def test_jury_profile(browser, url, journal, genre, first_title, width):
         expect(page.get_by_role("checkbox", name=updated_genre)).to_be_checked()
         expect(card_title).to_have_text(updated_title)
 
-        rounds = 28 if not genre else 1
+        rounds = 30 if not genre else 1
         for index in range(rounds):
             current_title = card_title.text_content()
             page.get_by_role("button", name="Неинтересно").click()
@@ -120,7 +138,7 @@ def test_jury_profile(browser, url, journal, genre, first_title, width):
         if not genre:
             expect(page.get_by_role("heading", name="Каталог просмотрен")).to_be_visible()
             ids = [row[1] for row in journal(profile_id) if row[0] == "impression"]
-            assert len(ids) == len(set(ids)) == 30
+            assert len(ids) == len(set(ids)) == 32
 
         page.get_by_role("button", name="Сбросить профиль").click()
         page.get_by_role("button", name="Сбросить", exact=True).click()
@@ -130,7 +148,9 @@ def test_jury_profile(browser, url, journal, genre, first_title, width):
         expect(card_title).to_be_hidden()
         saved.click()
         expect(page.get_by_role("heading", name="Здесь пока пусто")).to_be_visible()
-        page.get_by_role("link", name="К подбору").click()
+        history.click()
+        expect(page.get_by_role("heading", name="Событий пока нет")).to_be_visible()
+        page.get_by_role("link", name="К подбору", exact=True).click()
         page.get_by_role("button", name="Начать подбор").click()
-        expect(card_title).to_have_text("Почта туманных островов")
+        expect(card_title).to_have_text("Разгон на льду")
         assert not errors

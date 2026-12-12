@@ -18,14 +18,17 @@ const state = {
   genres: [],
   game: undefined,
   saved: [],
+  history: null,
   busy: false,
   retry: null,
 };
 
-const isSavedView = () => location.hash === "#saved";
+const views = ["pick", "saved", "history"];
+const currentView = () => views.find((view) => location.hash === "#" + view) ?? "pick";
 const profileApi = () => "/profiles/" + encodeURIComponent(state.profileId);
 const genreOptions = byId("genre-options");
-const gameImage = byId("game-image");
+const eventLabels = { impression: "Показ", launch: "Переход к игре" };
+const eventTime = new Intl.DateTimeFormat("ru", { dateStyle: "short", timeStyle: "short" });
 
 function rememberProfile(profileId) {
   state.profileId = profileId;
@@ -104,14 +107,34 @@ function browserUrl(value) {
   return url.href;
 }
 
+function gameCover(game) {
+  const cover = document.createElement("div");
+  cover.className = "game-cover";
+  const placeholder = document.createElement("span");
+  placeholder.className = "cover-placeholder";
+  placeholder.textContent = "Без обложки";
+  cover.append(placeholder);
+  if (game.image_url) {
+    const image = document.createElement("img");
+    image.alt = "";
+    image.referrerPolicy = "no-referrer";
+    image.hidden = true;
+    image.addEventListener("load", () => {
+      image.hidden = false;
+      placeholder.hidden = true;
+    });
+    image.src = browserUrl(game.image_url);
+    cover.append(image);
+  }
+  return cover;
+}
+
 function renderGame(game) {
   byId("game-title").textContent = game.title;
   byId("game-description").textContent = game.description;
   byId("game-synthetic").hidden = !game.synthetic || state.catalog.synthetic;
   renderTags(byId("game-genres"), game.genres);
-  gameImage.hidden = !game.image_url;
-  if (game.image_url) gameImage.src = browserUrl(game.image_url);
-  else gameImage.removeAttribute("src");
+  byId("game-cover").replaceChildren(gameCover(game));
   const instructions = byId("game-instructions");
   instructions.hidden = !game.how_to_play;
   instructions.open = false;
@@ -124,6 +147,8 @@ function renderSaved() {
   for (const game of state.saved) {
     const item = document.createElement("li");
     item.className = "panel saved-item";
+    const summary = document.createElement("div");
+    summary.className = "saved-summary";
     const details = document.createElement("div");
     const title = document.createElement("h2");
     title.textContent = game.title;
@@ -144,20 +169,45 @@ function renderSaved() {
     open.textContent = "К игре";
     open.setAttribute("aria-label", "К игре «" + game.title + "»");
     open.addEventListener("click", () => launch(game));
-    item.append(details, open);
+    summary.append(gameCover(game), details);
+    item.append(summary, open);
     list.append(item);
   }
   byId("saved-count").textContent = state.saved.length;
   byId("saved-empty").hidden = state.saved.length > 0;
 }
 
+function renderHistory(events) {
+  const list = byId("history-events");
+  list.replaceChildren();
+  for (const event of events) {
+    const item = document.createElement("li");
+    item.className = "panel history-item";
+    const title = document.createElement("strong");
+    title.textContent = event.title ?? event.game_id;
+    const action = document.createElement("span");
+    action.textContent = eventLabels[event.kind] ?? (
+      event.reaction === "like" ? "Интересно" : "Неинтересно"
+    );
+    const time = document.createElement("time");
+    time.dateTime = event.created_at;
+    time.textContent = eventTime.format(new Date(event.created_at));
+    item.append(title, action, time);
+    list.append(item);
+  }
+}
+
 let renderedGame;
 function render() {
-  const saved = isSavedView();
-  byId("pick-view").hidden = saved;
-  byId("saved-view").hidden = !saved;
-  byId("pick-link").setAttribute("aria-current", saved ? "false" : "page");
-  byId("saved-link").setAttribute("aria-current", saved ? "page" : "false");
+  const view = currentView();
+  for (const name of views) {
+    byId(name + "-view").hidden = view !== name;
+    byId(name + "-link").setAttribute("aria-current", view === name ? "page" : "false");
+  }
+  const historyLoading = state.profileId && state.history === null;
+  byId("history-loading").hidden = !historyLoading;
+  byId("history-events").hidden = !state.history?.length;
+  byId("history-empty").hidden = Boolean(historyLoading || state.history?.length);
   byId("catalog-label").hidden = !state.catalog?.synthetic;
   byId("preferences").hidden = !state.catalog;
   byId("start-panel").hidden = !state.catalog || state.started;
@@ -192,15 +242,26 @@ async function perform(action) {
   } finally {
     state.busy = false;
     render();
-    if (!state.retry && state.started && state.game === undefined && !isSavedView()) {
-      perform(loadNext);
+    if (!state.retry && needsViewData()) {
+      perform(loadCurrentView);
     }
   }
 }
 
-async function loadNext() {
-  if (state.started && state.game === undefined && !isSavedView()) {
+function needsViewData() {
+  const view = currentView();
+  return (view === "pick" && state.started && state.game === undefined)
+    || (view === "history" && state.profileId && state.history === null);
+}
+
+async function loadCurrentView() {
+  if (!needsViewData()) return;
+  if (currentView() === "history") {
+    state.history = await request(profileApi() + "/events");
+    renderHistory(state.history);
+  } else {
     state.game = await request(profileApi() + "/next");
+    state.history = null;
   }
 }
 
@@ -223,13 +284,14 @@ async function hydrate() {
   state.genres = profile?.genres || [];
   state.started = profile?.started || false;
   state.game = undefined;
+  state.history = null;
   renderGenreOptions();
   if (profile) await loadSaved();
   else {
     state.saved = [];
     renderSaved();
   }
-  await loadNext();
+  await loadCurrentView();
 }
 
 function feedback(reaction) {
@@ -238,11 +300,12 @@ function feedback(reaction) {
   perform(async () => {
     await request(profileApi() + "/feedback", "POST", data);
     state.game = undefined;
+    state.history = null;
     await loadSaved();
-    await loadNext();
+    await loadCurrentView();
     byId("notice").textContent = reaction === "like" ? "Добавлено в сохранённое." : "Реакция учтена.";
   }).then(() => {
-    if (state.game && !isSavedView() && !state.retry) byId("game-title").focus();
+    if (state.game && currentView() === "pick" && !state.retry) byId("game-title").focus();
   });
 }
 
@@ -251,6 +314,7 @@ function launch(game) {
   const data = { game_id: game.game_id, event_id: crypto.randomUUID() };
   perform(async () => {
     const result = await request(profileApi() + "/launch", "POST", data);
+    state.history = null;
     location.assign(browserUrl(result.launch_url));
   });
 }
@@ -270,7 +334,7 @@ byId("genre-form").addEventListener("submit", (event) => {
     state.started = true;
     state.game = undefined;
     renderGenreOptions();
-    await loadNext();
+    await loadCurrentView();
     if (wasStarted) byId("notice").textContent = "Жанры сохранены.";
   });
 });
@@ -278,7 +342,6 @@ byId("genre-form").addEventListener("submit", (event) => {
 byId("dislike").addEventListener("click", () => feedback("dislike"));
 byId("like").addEventListener("click", () => feedback("like"));
 byId("launch").addEventListener("click", () => launch(state.game));
-gameImage.addEventListener("error", () => { gameImage.hidden = true; });
 byId("retry").addEventListener("click", () => {
   if (state.retry) perform(state.retry);
 });
@@ -296,6 +359,7 @@ resetDialog.addEventListener("close", () => {
     state.saved = [];
     state.game = undefined;
     state.started = false;
+    state.history = [];
     renderGenreOptions();
     renderSaved();
     byId("notice").textContent = "Профиль сброшен.";
@@ -304,7 +368,7 @@ resetDialog.addEventListener("close", () => {
 
 window.addEventListener("hashchange", () => {
   render();
-  if (!isSavedView() && state.started && state.game === undefined) perform(loadNext);
+  if (needsViewData()) perform(loadCurrentView);
 });
 window.addEventListener("pageshow", (event) => {
   if (event.persisted) perform(hydrate);

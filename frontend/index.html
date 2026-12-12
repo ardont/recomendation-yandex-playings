@@ -18,6 +18,7 @@
       <nav class="tabs" aria-label="Разделы">
         <a id="pick-link" href="#pick" aria-current="page">Подбор</a>
         <a id="saved-link" href="#saved">Сохранённое <span id="saved-count" class="count">0</span></a>
+        <a id="history-link" href="#history">История</a>
       </nav>
     </div>
   </header>
@@ -46,7 +47,7 @@
             <p>Выберите любимые жанры или начните без предпочтений.</p>
           </div>
           <article id="game-card" class="panel game-card" aria-labelledby="game-title" hidden>
-            <img id="game-image" class="game-image" alt="" referrerpolicy="no-referrer" hidden>
+            <div id="game-cover"></div>
             <div class="game-body">
               <p id="game-synthetic" class="record-label" hidden>Синтетическая запись</p>
               <ul id="game-genres" class="tags" aria-label="Жанры игры"></ul>
@@ -82,6 +83,18 @@
             <button id="reset-profile" type="button" class="button button-quiet">Сбросить профиль</button>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section id="history-view" aria-labelledby="history-title" hidden>
+      <header class="page-heading">
+        <h1 id="history-title">Журнал событий</h1>
+      </header>
+      <p id="history-loading" hidden>Загружаем историю…</p>
+      <ul id="history-events" class="history-list"></ul>
+      <div id="history-empty" class="panel panel-state">
+        <h2>Событий пока нет</h2>
+        <a class="button button-outline" href="#pick">К подбору</a>
       </div>
     </section>
 

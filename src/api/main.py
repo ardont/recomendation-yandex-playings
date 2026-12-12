@@ -47,6 +47,15 @@ class LaunchResult(BaseModel):
     launch_url: str
 
 
+class ProfileEvent(BaseModel):
+    event_id: str
+    kind: Literal["impression", "feedback", "launch"]
+    game_id: str
+    reaction: Literal["like", "dislike"] | None
+    created_at: str
+    title: str | None
+
+
 @dataclass
 class Product:
     catalog: Catalog
@@ -105,6 +114,15 @@ def submit_feedback(product: ProductContext, profile_id: str, feedback: Feedback
 def get_saved(product: ProductContext, profile_id: str) -> list[Game]:
     games = product.catalog.games
     return [games[game_id] for game_id in product.store.saved(profile_id) if game_id in games]
+
+
+@router.get("/profiles/{profile_id}/events")
+def get_events(product: ProductContext, profile_id: str) -> list[ProfileEvent]:
+    events = []
+    for row in product.store.events(profile_id):
+        game = product.catalog.games.get(row["game_id"])
+        events.append(ProfileEvent(**dict(row), title=game.title if game else None))
+    return events
 
 
 @router.post("/profiles/{profile_id}/launch")

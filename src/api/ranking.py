@@ -22,7 +22,8 @@ class Ranker(Protocol):
 
 
 class GenreStub:
-    def __init__(self, catalog: list[dict]):
+    def __init__(self, catalog: list[dict], features: list[dict] | None = None):
+        """Temporary engine for the shared contract. It uses catalog genres."""
         self.genres = {row["game_id"]: set(row["genres"]) for row in catalog}
 
     def rank(
@@ -33,6 +34,7 @@ class GenreStub:
         disliked = [
             self.genres[game_id] for game_id in profile["dislikes"] if game_id in self.genres
         ]
+        cold_start = not (preferred or liked or disliked or excluded_ids)
         ranked: list[RankedGame] = []
         for game_id, genres in self.genres.items():
             if game_id in excluded_ids:
@@ -41,6 +43,7 @@ class GenreStub:
                 ("Выбранные жанры", 2.0 * len(genres & preferred)),
                 ("Общие жанры с лайками", mean_overlap(genres, liked)),
                 ("Общие жанры с дизлайками", -0.75 * mean_overlap(genres, disliked)),
+                ("Разнообразный старт по числу жанров", float(len(genres)) if cold_start else 0.0),
             )
             reasons = [f"{label} {value:+.2f}" for label, value in contributions if value]
             ranked.append(
