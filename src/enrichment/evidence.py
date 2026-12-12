@@ -8,8 +8,9 @@ from src.taxonomy.scoring import DEFAULT_THRESHOLD, score_catalog
 
 _CONTRAST = re.compile(r";|,\s*(?:но|зато|однако)\s+", re.IGNORECASE)
 _TONE = re.compile(
-    r"\b(?P<negated>не\s+)?(?P<positive>понрав\w*|удобн\w*|отличн\w*|приятн\w*|классн\w*)\b"
-    r"|\b(?P<negative>раздраж\w*|бесит|неудобн\w*|скучн\w*|ужасн\w*)\b"
+    r"\b(?P<negated>не\s+)?(?:"
+    r"(?P<positive>понрав\w*|удобн\w*|отличн\w*|приятн\w*|классн\w*)"
+    r"|(?P<negative>раздраж\w*|бесит|неудобн\w*|скучн\w*|ужасн\w*))\b"
 )
 _DENIALS = {
     "sessions.pause_resume": (
@@ -17,10 +18,13 @@ _DENIALS = {
         r"|\b(?:нельзя|невозможно|не\s+могу)\s+(?:сохран\w*|продолж\w*|поставить\s+на\s+паузу)\b"
         r"|\bне\s+сохраня\w*\b"
     ),
-    "actions.driving": r"\b(?:нет|без)\s+(?:вождени\w*|машин\w*)\b|\bне\s+(?:вожу|водим)\b",
+    "actions.driving": r"\b(?:нет|без)\s+вождени\w*\b|\bне\s+(?:вожу|водим)\b",
+    "actions.navigation": r"\bбез\s+выбора\s+маршрута\b|\bнельзя\s+выбрать\s+маршрут\b",
     "actions.jumping": r"\b(?:нет|без)\s+прыжк\w*\b|\b(?:нельзя|не нужно)\s+прыгать\b",
     "mechanics.matching": r"\bнет\s+(?:пар|сопоставлени\w*)\b|\bне\s+нужно\s+(?:искать|собирать)\s+пары\b",
     "motivation.collection": r"\b(?:нет|без)\s+коллекци\w*\b|\bне\s+нужно\s+собирать\s+коллекци\w*\b",
+    "motivation.competition": r"\b(?:нет|без)\s+соревновани\w*\b",
+    "skills.logic": r"\b(?:нет|без)\s+логическ\w*\s+вывод\w*\b|\bне\s+нужно\s+искать\s+закономерност\w*\b",
 }
 _UNRESOLVED_DENIAL = re.compile(
     r"\b(?:нет|нельзя|невозможно|отсутствуют?|не\s+(?:нужно|надо|требуется|приходится))\b"
@@ -42,10 +46,12 @@ def _combine_tones(values):
 
 
 def _tone(text):
-    verdicts = [
-        "negative" if match["negative"] or match["negated"] else "positive"
-        for match in _TONE.finditer(text)
-    ]
+    verdicts = []
+    for match in _TONE.finditer(text):
+        if match["positive"]:
+            verdicts.append("negative" if match["negated"] else "positive")
+        elif not match["negated"]:
+            verdicts.append("negative")
     return _combine_tones(verdicts) or "neutral"
 
 

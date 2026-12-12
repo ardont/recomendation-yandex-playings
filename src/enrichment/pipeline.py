@@ -92,7 +92,7 @@ def _build_rows(changes, tags, taxonomy, encoder, evidence, versions):
         taxonomy_rows.append(features)
         last = evidence.get(game_id)
         evidence[game_id] = {
-            "game_id": game_id, "feature_version": revision["feature_version"],
+            "game_id": game_id,
             "taxonomy_version": taxonomy["version"], "synthetic": game["synthetic"],
             "updated_at": updated_at(game, inputs["reviews"], inputs["session_annotation"], last and last["updated_at"]),
             "aspects": aspects, "session_properties": session_properties(inputs["session_annotation"]),
@@ -136,7 +136,7 @@ def update_snapshot(
     taxonomy = read_json(taxonomy_path)
     validate_seed(taxonomy)
     configuration = {
-        "algorithm_version": ALGORITHM_VERSION, "model_version": MODEL_VERSION,
+        "revision_format": 1, "algorithm_version": ALGORITHM_VERSION, "model_version": MODEL_VERSION,
         "taxonomy_version": taxonomy["version"], "taxonomy_sha256": json_hash(taxonomy),
     }
     root = Path(root).resolve()
@@ -174,9 +174,8 @@ def update_snapshot(
             before = previous.get(game_id, {})
             if before.get("content_sha256") == content_hash:
                 continue
-            version = json_hash([configuration, game_id, content_hash, before.get("feature_version")])
             versions[game_id] = {
-                "game_id": game_id, "feature_version": f"{ALGORITHM_VERSION}+{version}",
+                "game_id": game_id,
                 "previous_feature_version": before.get("feature_version"),
                 "content_sha256": content_hash, "configuration": configuration, "inputs": inputs,
             }
@@ -188,7 +187,10 @@ def update_snapshot(
             for row in _build_rows(changes, tags, taxonomy, encoder, evidence, versions):
                 game_id = row["game_id"]
                 features[game_id] = row
-                versions[game_id]["feature_sha256"] = json_hash(row)
+                revision = versions[game_id]
+                revision["feature_sha256"] = json_hash(row)
+                digest = json_hash([revision, evidence[game_id]])
+                revision["feature_version"] = evidence[game_id]["feature_version"] = f"{ALGORITHM_VERSION}+{digest}"
             history.extend(versions.values())
 
         parent = current.name if current is not None else None

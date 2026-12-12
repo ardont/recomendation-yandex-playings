@@ -50,7 +50,7 @@ def review_updates(path, games, previous):
         details = _provenance(row)
         text = _text(row.get("text"), "review.text")
         tokens = WORDS.findall(unicodedata.normalize("NFKC", text).casefold().replace("ё", "е"))
-        if len(tokens) < 3 or len(set(tokens)) < 3 or len(text) > 4000:
+        if len(set(tokens)) < 2 or len(text) > 4000:
             ignored += 1
             continue
         sha = hashlib.sha256(" ".join(tokens).encode("utf-8")).hexdigest()
@@ -77,9 +77,11 @@ def session_updates(path, games, previous):
         for field in SESSION_FIELDS:
             value = row.get(field)
             if value is not None:
-                valid = type(value) is bool if field == "can_resume" else (
-                    type(value) in (int, float) and 0 < value < math.inf
-                )
+                if field == "can_resume":
+                    valid = type(value) is bool
+                else:
+                    valid = type(value) in (int, float) and 0 <= value < math.inf
+                    valid = valid and (field == "startup_minutes" or value > 0)
                 if not valid:
                     raise CatalogError(f"{game_id}: invalid session property {field}")
             properties[field] = value

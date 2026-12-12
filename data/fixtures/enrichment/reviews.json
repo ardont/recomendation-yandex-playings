@@ -1,0 +1,23 @@
+[
+  {
+    "game_id": "enrich-beacon-archive",
+    "source_ref": "https://stage6-demo.invalid/reviews/pause",
+    "timestamp": "2026-12-12T10:30:00Z",
+    "synthetic": true,
+    "text": "Мне понравилось, что можно поставить игру на паузу и после возвращения продолжить с сохранённого места."
+  },
+  {
+    "game_id": "enrich-beacon-archive",
+    "source_ref": "https://stage6-demo.invalid/reviews/navigation",
+    "timestamp": "2026-12-12T10:35:00Z",
+    "synthetic": true,
+    "text": "Удобно выбирать дорогу по карте через несколько развилок к маяку."
+  },
+  {
+    "game_id": "enrich-beacon-archive",
+    "source_ref": "https://stage6-demo.invalid/reviews/controls",
+    "timestamp": "2026-12-12T10:38:00Z",
+    "synthetic": true,
+    "text": "Сложное управление: малым движением нужно точно выровнять жетон по центру узкой зоны."
+  }
+]
