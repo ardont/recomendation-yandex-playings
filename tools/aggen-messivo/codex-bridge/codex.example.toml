@@ -1,0 +1,6 @@
+# Merge only this section into ~/.codex/config.toml; do not overwrite existing config.
+# Set absolute path to the copied bridge; npm ci in aggen-messivo first.
+[mcp_servers.aggen_bridge]
+command = "node"
+args = ["/ABSOLUTE/PATH/aggen-messivo/codex-bridge/server.mjs"]
+env_vars = ["OMNIROUTE_BASE_URL", "OMNIROUTE_API_KEY", "SWARM_SCOUT_MODEL", "SWARM_REVIEW_MODEL", "SWARM_DESIGN_MODEL", "SWARM_MAX_CALLS", "SWARM_MAX_INPUT_CHARS", "SWARM_MAX_OUTPUT_TOKENS", "SWARM_TIMEOUT_MS", "SWARM_WORKER_SSH", "SWARM_WORKER_REPO"]
