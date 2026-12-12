@@ -545,3 +545,5 @@ dialog::backdrop { background: #100d18bf; }
   .shelf-arrow { width:29px; height:29px; }
   .compact-shelf .storefront-track { grid-auto-columns:68px; }
 }
+
+.shelf-controls[hidden] { display:none; }

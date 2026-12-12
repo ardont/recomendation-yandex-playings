@@ -513,7 +513,10 @@ function renderStorefront() {
       }
     });
     const finishDrag = () => {
-      if (drag && drag.moved) track.dataset.dragged = "true";
+      if (drag && drag.moved) {
+        track.dataset.dragged = "true";
+        setTimeout(() => { delete track.dataset.dragged; }, 0);
+      }
       drag = null;
       track.classList.remove("is-dragging");
     };
