@@ -1,0 +1,8 @@
+# Stage 7 kit local verification
+
+Verified locally with Python and Node 22.16.0 using byte-identical copies of the published files. Blob hashes were checked against GitHub.
+- Collector: scripts/collect_public_yandex.py (d3fc3eb4ace5b6ef12db5715c6fb1f5f73d358d8) and tests/test_public_yandex_collector.py (0f5944a7d8110d6ac7c821eebe05935a2f211314). `python -m unittest discover -s tests -p test_public_yandex_collector.py -v`: 3/3 tests passed (synthetic HTML, mismatched game ID, URL restrictions and listing extraction). No live Yandex network calls.
+- Bridge: core.mjs (be9ae778617dd061f1165923a0867c0e6fe5100e) and core.test.mjs (7be7be53bf58b165c6648f0f910a6c9124f397e5). `node --check core.mjs`, `node --test core.test.mjs`: 5/5 passed (TLS/loopback validation, secret detection, approval/cache/call budget, 429 no retry, allowlisted pinned jobs).
+- Installer: install_config.py (4cd95b108174428390cd9f1ab64dae6b5f7a6e63), dry-run/apply/reapply on isolated temporary config with mock server file and blank env template. Preserved previous model and MCP entry, created private 0600 env and one backup, no second mutation on reapply. PASS.
+
+Not verified here: full Stage 6 regression suite (existing agent reports remain separate), actual Yandex live scrape or game launch, external downloads/CSV sampler on real corpus, actual Codex MCP handshake, real OmniRoute credentials/model availability or remote SSH execution. Do not claim those tested. No user key was sent or committed. aggen-messivo branch creation returned HTTP 403; staging code is in this repo until user grants access or copies it locally.
