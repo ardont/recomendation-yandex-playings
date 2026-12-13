@@ -45,5 +45,6 @@ def test_archived_carousel_benchmark_is_marked_synthetic(client):
     data = client.get("/api/research/carousel-benchmark").json()
     assert data["synthetic"] and data["holdout_previously_used"]
     assert data["profiles"] == 8
+    assert data["session_cases"] == 3
     means = {row["model"]: float(row["precision_at_5"]) for row in data["summary"]}
     assert means["M0"] == .15 and means["M3"] == .775 and means["M4"] == .6

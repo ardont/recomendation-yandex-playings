@@ -431,6 +431,7 @@ async function findProfile() {
   const profile = await request("/api/profiles", { method: "POST" });
   state.profileId = profile.profile_id;
   localStorage.setItem(profileKey, state.profileId);
+  window.dispatchEvent(new Event("igroteka:profile-ready"));
   return profile;
 }
 
@@ -442,7 +443,7 @@ async function init() {
   $("context-form").hidden = isPilot;
   $("onboarding").hidden = isPilot;
   await selectContext(channel.startsWith("pilot-") && !initialReturn ? { goal: "solve" } : null);
-  $("onboarding").open = !catalog.snapshot_id && !localStorage.getItem(editorKey()) && !profile.genres?.length;
+  $("onboarding").open = !isPilot && !localStorage.getItem(editorKey()) && !profile.genres?.length && !profile.started;
   if (initialReturn) switchView(initialReturn.view, true);
   await refresh();
   await restoreAfterLaunch();

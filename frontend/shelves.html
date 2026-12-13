@@ -6,6 +6,7 @@
   <title>Игротека — найдите игру по настроению</title>
   <link rel="stylesheet" href="/assets/shelves.css">
   <script type="module" src="/assets/shelves.js"></script>
+<link rel="stylesheet" href="/assets/profile-menu.css"><script type="module" src="/assets/profile-menu.js"></script>
 </head>
 <body>
   <header class="masthead">
@@ -16,7 +17,7 @@
         <a href="#saved" id="saved-link">Избранное</a>
         <a href="#history" id="history-link">История</a>
       </nav>
-      <a class="legacy-link" href="/pick">По одной игре ↗</a>
+      <a class="legacy-link" href="/pick">По одной игре ↗</a><div id="profile-menu"></div>
     </div>
   </header>
 
@@ -33,7 +34,7 @@
           <div class="actions">
             <button type="button" class="button primary" id="surprise">Удиви меня <span aria-hidden="true">✦</span></button>
             <a class="quiet-link" href="/profile">Мой профиль →</a>
-            <a class="quiet-link" href="/research/carousels" id="profile-link">Объяснения и исследование →</a>
+            <a class="quiet-link" href="/research/carousels" id="profile-link">Игровой профиль · исследование →</a>
           </div>
         </div>
         <form class="context" id="context-form">

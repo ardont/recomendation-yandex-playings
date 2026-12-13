@@ -42,6 +42,7 @@ function rememberProfile(profileId) {
   state.profileId = profileId;
   if (profileId) localStorage.setItem(profileKey, profileId);
   else localStorage.removeItem(profileKey);
+  window.dispatchEvent(new Event("igroteka:profile-ready"));
 }
 
 async function request(path, method = "GET", data = undefined) {
