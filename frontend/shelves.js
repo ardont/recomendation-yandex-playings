@@ -1,3 +1,4 @@
+import { beginVisit, telemetry, linkCore, finishVisit } from "./product-telemetry.js";
 import { genreLabel } from "./genres.js";
 import { byId as $, element as el, gameReasons, profileKey, request, sessionKey, uuid } from "./shelf-shared.js";
 
@@ -20,6 +21,7 @@ const editorKey = () => `reco.carousel.onboarding.${state.profileId}`;
 function status(message) { $("app-status").textContent = message; }
 
 function showError(error) {
+  telemetry("ui_error");
   $("app-error").hidden = false;
   $("app-error").textContent = error.message;
 }
@@ -43,13 +45,14 @@ const labels = {
 };
 
 function event(kind, fields = {}, layout = null, eventId = uuid()) {
+  const visitContext = {profileId:state.profileId, sessionId:state.session.session_id};
   return profileCall("/events", {
     method: "POST", keepalive: true,
     body: {
       event_type: kind, event_id: eventId, session_id: state.session.session_id,
       ...(layout ? { layout_token: layout.layout_token } : {}), ...fields,
     },
-  });
+  }).then(result=>{linkCore(visitContext,result.event_id);return result;});
 }
 
 const observed = new Map();
@@ -363,7 +366,9 @@ async function refresh() {
     else $(`${name}-link`).removeAttribute("aria-current");
   }
   if (target === "shelves") {
+    const started = performance.now();
     state.data = await profileCall(`/carousels?${query()}`);
+    telemetry("api_browse",{duration_ms:performance.now()-started});
     if (channel === "pilot-single" && state.data.carousels.length) {
       await openFeed(state.data.carousels[0], state.data);
       return;
@@ -377,6 +382,7 @@ async function refresh() {
   if (target === view()) {
     $(`${target}-view`).hidden = false;
     renderedView = target;
+    if (["shelves","focus"].includes(target) && document.querySelector(`#${target}-view .tile, #${target}-view .focus-card`)) requestAnimationFrame(()=>{if(document.visibilityState==="visible")telemetry("first_cards_ready",{},true);});
   }
 }
 
@@ -389,18 +395,22 @@ async function openFeed(row, layout, gameId = null) {
 }
 
 async function react(kind, fields, layout, reaction = null) {
+  const started=performance.now();
   await event(kind, { ...fields, ...(reaction ? { reaction } : {}) }, layout);
   status(kind === "skip" ? "Игра пропущена." : "Реакция учтена. Подбор обновлён.");
   await refresh();
+  telemetry("reaction_refresh",{duration_ms:performance.now()-started});
 }
 
 async function launch(fields, layout) {
+  const started=performance.now();
   const result = await event("launch", fields, layout);
   sessionStorage.setItem(returnKey, JSON.stringify({
     channel, view: view(), sessionId: state.session.session_id, eventId: result.event_id,
   }));
   const target = new URL(result.launch_url, location.href);
   if (target.origin === location.origin && target.pathname === "/demo") target.searchParams.set("surface", "shelf");
+  telemetry("launch_dispatch",{duration_ms:performance.now()-started});
   location.assign(target);
 }
 
@@ -416,6 +426,7 @@ async function restoreAfterLaunch() {
 
 async function selectContext(context = null) {
   state.session = await profileCall("/carousel-session", { method: "POST", body: { channel, context } });
+  if(context!==null)telemetry("context_change",{session_id:state.session.session_id});
   if (state.answerLaunch?.sessionId !== state.session.session_id) state.answerLaunch = null;
   sessionStorage.setItem(sessionKey, state.session.session_id);
 }
@@ -438,12 +449,14 @@ async function findProfile() {
 async function init() {
   const [catalog, profile] = await Promise.all([request("/api/catalog"), findProfile()]);
   state.catalog = catalog;
+  beginVisit(state.profileId,catalog.synthetic);
   const isPilot = channel.startsWith("pilot-");
   $("pilot-form").hidden = !isPilot;
   $("context-form").hidden = isPilot;
   $("onboarding").hidden = isPilot;
   await selectContext(channel.startsWith("pilot-") && !initialReturn ? { goal: "solve" } : null);
   $("onboarding").open = !isPilot && !localStorage.getItem(editorKey()) && !profile.genres?.length && !profile.started;
+  if ($("onboarding").open) telemetry("onboarding_start",{},true);
   if (initialReturn) switchView(initialReturn.view, true);
   await refresh();
   await restoreAfterLaunch();
@@ -464,6 +477,7 @@ $("genres-form").addEventListener("submit", (submit) => {
     await profileCall("/genres", { method: "PUT", body: { genres } });
     localStorage.setItem(editorKey(), "done");
     $("onboarding").open = false;
+    telemetry("onboarding_complete",{},true);
     status("Жанры сохранены.");
     await refresh();
   });
@@ -472,6 +486,7 @@ $("genres-form").addEventListener("submit", (submit) => {
 $("skip-onboarding").addEventListener("click", () => {
   localStorage.setItem(editorKey(), "done");
   $("onboarding").open = false;
+  telemetry("onboarding_skip",{},true);
 });
 
 $("context-form").addEventListener("submit", (submit) => {
@@ -523,6 +538,7 @@ for (const choice of $("question").querySelectorAll("[data-answer]")) {
 $("reset").addEventListener("click", () => interact(async () => {
   stopWatching();
   await profileCall("/reset", { method: "POST" });
+  finishVisit();beginVisit(state.profileId,state.catalog.synthetic);
   localStorage.removeItem(editorKey());
   sessionStorage.removeItem(returnKey);
   await selectContext();

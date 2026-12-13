@@ -55,6 +55,17 @@ CREATE TABLE IF NOT EXISTS recommendation_explanations (
     impression_sequence INTEGER PRIMARY KEY REFERENCES events(sequence) ON DELETE CASCADE,
     explanation TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS product_telemetry (
+ profile_id TEXT NOT NULL REFERENCES profiles(profile_id) ON DELETE CASCADE,
+ event_id TEXT NOT NULL, visit_id TEXT NOT NULL, kind TEXT NOT NULL,
+ elapsed_ms REAL, duration_ms REAL, core_event_id TEXT, session_id TEXT,
+ cohort TEXT NOT NULL, snapshot_id TEXT, algorithm_version TEXT NOT NULL,
+ synthetic INTEGER NOT NULL,
+ ts TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+ PRIMARY KEY(profile_id,event_id)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS product_core_once ON product_telemetry(profile_id,core_event_id) WHERE core_event_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS product_visit_idx ON product_telemetry(profile_id,visit_id);
 """ + carousel_storage.SCHEMA + """
 COMMIT;
 """

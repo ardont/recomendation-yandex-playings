@@ -223,6 +223,8 @@ def create_app(
     app.include_router(carousel_analytics_router)
     from .final_views import router as final_views_router
     app.include_router(final_views_router)
+    from .product_metrics import router as product_metrics_router
+    app.include_router(product_metrics_router)
     app.mount("/assets", StaticFiles(directory=FRONTEND), name="assets")
 
     @app.get("/", include_in_schema=False)
