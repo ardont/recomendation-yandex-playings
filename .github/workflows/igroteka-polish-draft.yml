@@ -21,20 +21,34 @@ jobs:
           gh api "repos/$GH_REPO/actions/runs/49086662641" > /tmp/ci.json
           jq -e --arg sha "$TARGET" '.head_sha==$sha and .conclusion=="success"' /tmp/ci.json
           gh api "repos/$GH_REPO/releases/480185762" > /tmp/release.json
-          jq -e '.draft==true and .published_at==null and (.tag_name=="v1.0.0-hackathon" or .tag_name=="untagged-4c18884989545589482c") and .target_commitish=="acc23650de7850ba0267d4c7133751054daffff4"' /tmp/release.json
+          jq -e '.draft==true and .published_at==null and .tag_name=="v1.0.0-hackathon" and .target_commitish=="11fb9a382047b9c9bdf1a13a1cf472862d93aa45"' /tmp/release.json
           if gh api "repos/$GH_REPO/git/ref/tags/v1.0.0-hackathon" > /tmp/tag.json 2>/tmp/tag.err; then
             echo "Tag exists; refuse"; exit 1
           fi
           grep -q '404' /tmp/tag.err
           cat > /tmp/notes.md <<'EOF'
-          # Draft — mandatory real acceptance blocked
-          Verified code candidate: 11fb9a382047b9c9bdf1a13a1cf472862d93aa45
-          Previous RC retained: 703e3a4760446f75c196d7c92c6d5c77a9fef39f
-          Synthetic CI: 125 passed, 8 skipped, 25 subtests passed; Node 2/2; CPU smoke and fixed-pool synthetic ML reproduced.
-          PR #47 latest verified candidate. CI run 49086662641: same-runner 32 synthetic games, 90 warm HTTP calls per build, p95 7.159 ms baseline / 7.223 ms candidate; not real-500 or browser latency. Historical synthetic P@5 0.333/0.600/0.600; added Recall/NDCG/MRR.
-          QUICKSTART.md, DATA_SOURCES.md, METRICS.md and DEMO.md at the target commit describe launch, provenance and limitations.
-          Mandatory blockers: real snapshot verification and browser checks at this SHA, live external links, approved jury delivery/access. No confirmed human pilot. No public raw catalog, personal DB, fabricated metric or stable tag.
+          # Игротека v1.0.0-hackathon — техническая приёмка пройдена, ожидается подтверждение доступа жюри
+          
+          **Кандидат:** 11fb9a382047b9c9bdf1a13a1cf472862d93aa45. PR #47. Исходный RC 703e3a4760446f75c196d7c92c6d5c77a9fef39f сохранён.
+          **Статус:** draft. Не публиковать до подтверждения разрешённой поставки и доступа жюри к коду и данным.
+          
+          ## Фактические проверки
+          - GitHub Actions 49086662641: 125 Python passed, 8 real skipped (нет поставки на runner), 25 subtests passed; Node 2/2; CPU smoke и ML.
+          - Локальная приёмка по предоставленному оператором summary.json от 2026-12-13T08:31:57Z: macOS ARM64, Python 3.13.5, 10 CPU, точный SHA, tracked_changes=false. verify_real_snapshot PASS, 500 games / 500 embeddings; regression 125 passed, CPU smoke PASS, offline ML PASS, real_browser 8 passed. Ноль failed/errors/skips в обеих группах Python. Пройдены live links, rollout и replay в составе 8 сценариев.
+          - Node первоначально отсутствовал; отдельный повтор на MacBook: Node v22.24.0, npm 10.9.9, demo profiles tests 2 passed / 0 failed / 0 skipped. Локальный первоначальный summary остаётся историческим BLOCKED; отдельный повтор устраняет единственный зафиксированный технический блокер. Источник локальных результатов — отчёт и терминальный вывод оператора, не повторный запуск агентом.
+          - Snapshot ID: 0133fc274f6b2780db7b3a9b3f1fbf719c991a2956ae11c4a069bb3397dd752c
+          - Manifest SHA256: d64b7919696eba377c635204d98235d2a337836fe36a71f8563b7c8fa86b21d3
+          
+          ## ML и производительность
+          Исторический синтетический reused holdout, 3 профиля, одинаковый пул кандидатов. Fixed / TF-IDF / enriched: P@5 0.333333 / 0.600000 / 0.600000; Recall@5 0.555556 / 0.866667 / 0.866667; NDCG@5 0.461216 / 0.830420 / 0.899738; MRR@5 0.444444 / 0.833333 / 1.000000. Не независимая пользовательская оценка.
+          Same-runner synthetic 32: 90 warm HTTP calls per build, p95 7.159 → 7.223 ms. Real-500 latency comparison not run. Human pilot not verified; no claim of retention.
+          
+          ## Запуск
+          QUICKSTART.md, DATA_SOURCES.md, METRICS.md, DEMO.md в закреплённом коммите. Строгий launcher: python -m scripts.run_stage7_release --snapshot "$STAGE7_SNAPSHOT" --db data/local/defense-demo.sqlite3 --port 8008. Без разрешённой поставки полного snapshot запуск останавливается; синтетический fallback запрещён. Локальная админка /admin, профиль /profile, последовательный подбор /pick, демо-профили /assets/demo-profiles.html.
+          
+          ## До публикации
+          Подтвердить разрешённый доступ жюри к приватному репозиторию/релизу и полный snapshot, без публичной выкладки raw/SQLite. Не двигать старые теги. Пилот и замер real-500 не обязательны для стабильного релиза; указать ограничения. Не публиковать автоматически.
           EOF
-          gh api -X PATCH "repos/$GH_REPO/releases/480185762" -f tag_name="v1.0.0-hackathon" -f target_commitish="$TARGET" -f name="Игротека — проверенный кандидат, реальная приёмка ожидается" -f body="$(cat /tmp/notes.md)" -F draft=true > /tmp/updated.json
+          gh api -X PATCH "repos/$GH_REPO/releases/480185762" -f tag_name="v1.0.0-hackathon" -f target_commitish="$TARGET" -f name="Игротека v1.0.0 — техническая приёмка пройдена, доступ жюри ожидается" -f body="$(cat /tmp/notes.md)" -F draft=true > /tmp/updated.json
           jq -e --arg sha "$TARGET" '.draft==true and .published_at==null and .target_commitish==$sha' /tmp/updated.json
           jq '{html_url,target_commitish,draft,published_at}' /tmp/updated.json
