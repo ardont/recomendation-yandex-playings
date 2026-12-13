@@ -1,5 +1,7 @@
 """Read-only final jury views; no changes to ranking or event storage."""
 from collections import Counter
+import csv
+from pathlib import Path
 import hashlib
 import hmac
 from math import isfinite
@@ -62,6 +64,7 @@ def profile_dashboard(profile_id: str, shelves: Shelf):
             temporary, current = None, None
     rows = {row.game_id: row for row in shelves.modes.artifacts.rows}
     return {"snapshot_id": shelves.snapshot_id, "synthetic": shelves.catalog.synthetic,
+            "profile_label": pseudo(shelves.secret, profile_id),
             "algorithm_version": shelves.algorithm_version, "genres": profile["genres"],
             "permanent_counts": {key: len(set(profile[key])) for key in ("likes","dislikes")},
             "session_counts": {key: len(set(temporary[key])) for key in ("likes","dislikes")} if temporary is not None else None,
@@ -105,3 +108,14 @@ def final_overview(shelves: Shelf):
             "embedding_dimensions": dimensions, "aspect_games": sum(bool(r["aspects"]) for r in shelves.evidence.values()),
             "profiles": profile_count, "counts": dict(counts), "recent": journal,
             "source": "local_observed_unclassified", "human_pilot": None}
+
+@router.get("/research/carousel-benchmark")
+def carousel_benchmark():
+    directory = Path(__file__).resolve().parents[2] / "data" / "experiments" / "stage6"
+    with (directory / "summary.csv").open(encoding="utf-8", newline="") as stream:
+        summary = list(csv.DictReader(stream))
+    with (directory / "by_profile.csv").open(encoding="utf-8", newline="") as stream:
+        by_profile = list(csv.DictReader(stream))
+    return {"source": "historical_synthetic_stage6", "synthetic": True,
+            "holdout_previously_used": True, "profiles": len({r["case"] for r in by_profile}),
+            "summary": summary, "by_profile": by_profile}

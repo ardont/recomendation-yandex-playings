@@ -39,3 +39,11 @@ def test_dashboard_and_admin_read_without_creating_events(client):
     assert all(e["profile_id"] != profile for e in before["recent"])
     assert client.get(base + "/dashboard").json()["permanent_counts"]["likes"] == 1
     assert client.get("/api/research/final-overview").json()["counts"] == before["counts"]
+
+
+def test_archived_carousel_benchmark_is_marked_synthetic(client):
+    data = client.get("/api/research/carousel-benchmark").json()
+    assert data["synthetic"] and data["holdout_previously_used"]
+    assert data["profiles"] == 8
+    means = {row["model"]: float(row["precision_at_5"]) for row in data["summary"]}
+    assert means["M0"] == .15 and means["M3"] == .775 and means["M4"] == .6
