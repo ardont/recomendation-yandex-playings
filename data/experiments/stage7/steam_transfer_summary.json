@@ -1,0 +1,55 @@
+{
+  "namespace": "steam",
+  "metadata_apps_distinct": 2955,
+  "review_records_distinct": 640,
+  "considered_bundles": 608,
+  "bundles_with_mapped_aspects": 59,
+  "aspect_pairs_seen": 3,
+  "largest_aspect_pair_support": 1,
+  "prepared_manifest_sha256": "b2b18faf72f68a6e2dd6de6f4ba2f0fdf0d15c875f0193e91e9a8f27745ea6d4",
+  "prepared_vocabulary_rows": 430,
+  "vocabulary_sha256": "a7c9e76fd0dfc3e2d9dded939fed183b57f1287ef1c3d068e0873a58265369d6",
+  "weak_labels_only": true,
+  "mapped_metadata_terms": [
+    {
+      "term": "driving",
+      "games": 33,
+      "reviewed_mapping": "actions.driving"
+    },
+    {
+      "term": "resource management",
+      "games": 32,
+      "reviewed_mapping": "mechanics.resources"
+    },
+    {
+      "term": "base building",
+      "games": 23,
+      "reviewed_mapping": "mechanics.construction"
+    },
+    {
+      "term": "match 3",
+      "games": 17,
+      "reviewed_mapping": "mechanics.matching"
+    },
+    {
+      "term": "rhythm",
+      "games": 15,
+      "reviewed_mapping": "skills.timing"
+    },
+    {
+      "term": "city builder",
+      "games": 11,
+      "reviewed_mapping": "mechanics.construction"
+    },
+    {
+      "term": "creature collector",
+      "games": 7,
+      "reviewed_mapping": "motivation.collection"
+    }
+  ],
+  "weak_aspect_positives": 2,
+  "weak_aspect_support": {
+    "actions.driving": 2
+  },
+  "surviving_bundle_pairs": 0
+}

@@ -23,6 +23,7 @@ LABELS = {
     **BLOCK_LABELS, **LOCAL,
     "feedback": "Реакции на игры этой темы", "profile_fit": "Совпадение с интересами",
     "context_fit": "Соответствие текущему запросу", "candidate_quality": "Подходящие игры в подборке",
+    "common_candidate_quality": "Позиции игр по общему критерию релевантности",
     "availability": "Доступные игры", "row_overlap": "Пересечение с показанными лентами",
     "duplicate": "Игра уже есть в другой ленте", "stats": "Подтверждённые выборы этой ленты",
     "anchor": "Основная персональная лента",
@@ -326,6 +327,12 @@ class CarouselRanker:
                             "real_stats_used": row.stats_used, "strategy": definition.strategy},
         }
 
+    def _first_row(self, rows, options, context, limit_items):
+        return None
+
+    def _prepare_rows(self, rows, limit_items):
+        return rows
+
     def _rank(self, profile, session, excluded_ids, context, stats, limit_rows, limit_items,
               *, independent, personalize_rows):
         if limit_rows <= 0 or limit_items <= 0:
@@ -333,6 +340,8 @@ class CarouselRanker:
         request = self._request(profile, session, excluded_ids, context)
         rows = [row for feed in self.definitions if feed.lifecycle in VISIBLE
                 if (row := self._build(feed, request, stats, limit_items, independent))]
+        if personalize_rows:
+            rows = self._prepare_rows(rows, limit_items)
         results, previous, repeats = [], [], Counter()
         while rows and len(results) < limit_rows:
             options = []
@@ -345,8 +354,15 @@ class CarouselRanker:
             if not options:
                 break
             option = max(options, key=lambda value: (value[0], -value[1])) if personalize_rows else options[0]
+            constraint = self._first_row(rows, options, context, limit_items) if not results and personalize_rows else None
+            if constraint:
+                option, reason = constraint
             _, position, items, ids, similarity = option
-            results.append(self._result(rows.pop(position), items, similarity))
+            result = self._result(rows.pop(position), items, similarity)
+            if constraint:
+                result["diagnostics"]["first_row_rule"] = reason
+                result["reasons"].insert(0, reason)
+            results.append(result)
             previous.append(ids)
             repeats.update(ids)
         return results

@@ -1,0 +1,152 @@
+{
+  "source_sha256": "81133062985e204007e9cbd73f871e8976ca3505d735d6b41b4bd80406c66a85",
+  "evaluation": "archived_stage6_synthetic",
+  "profiles": 8,
+  "precision_delta": -0.17500000000000002,
+  "ndcg_delta": -0.19306224869305083,
+  "ndcg_loss_cases": 4,
+  "ndcg_loss_with_first_feed_displaced": 4,
+  "session_shift_ndcg_at_5": {
+    "M1": 0.7227265726449519,
+    "M3": 0.13120507751234178,
+    "M4": 1.0
+  },
+  "paired": [
+    {
+      "profile": "collection",
+      "M3": {
+        "first_feed": "for-you",
+        "p_at_5": 0.8,
+        "ndcg_at_5": 0.8687949224876582,
+        "relevant_in_top_5": 4
+      },
+      "M4": {
+        "first_feed": "today",
+        "p_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "relevant_in_top_5": 5
+      },
+      "delta_ndcg_at_5": 0.13120507751234178,
+      "delta_p_at_5": 0.19999999999999996
+    },
+    {
+      "profile": "cooperation",
+      "M3": {
+        "first_feed": "for-you",
+        "p_at_5": 0.2,
+        "ndcg_at_5": 0.3391602052736161,
+        "relevant_in_top_5": 1
+      },
+      "M4": {
+        "first_feed": "for-you",
+        "p_at_5": 0.2,
+        "ndcg_at_5": 0.3391602052736161,
+        "relevant_in_top_5": 1
+      },
+      "delta_ndcg_at_5": 0.0,
+      "delta_p_at_5": 0.0
+    },
+    {
+      "profile": "craft",
+      "M3": {
+        "first_feed": "for-you",
+        "p_at_5": 0.4,
+        "ndcg_at_5": 0.48522855511632257,
+        "relevant_in_top_5": 2
+      },
+      "M4": {
+        "first_feed": "today",
+        "p_at_5": 0.8,
+        "ndcg_at_5": 0.8539316501572937,
+        "relevant_in_top_5": 4
+      },
+      "delta_ndcg_at_5": 0.3687030950409711,
+      "delta_p_at_5": 0.4
+    },
+    {
+      "profile": "deduction",
+      "M3": {
+        "first_feed": "for-you",
+        "p_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "relevant_in_top_5": 5
+      },
+      "M4": {
+        "first_feed": "today",
+        "p_at_5": 0.4,
+        "ndcg_at_5": 0.5087403079104241,
+        "relevant_in_top_5": 2
+      },
+      "delta_ndcg_at_5": -0.4912596920895759,
+      "delta_p_at_5": -0.6
+    },
+    {
+      "profile": "exploration",
+      "M3": {
+        "first_feed": "for-you",
+        "p_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "relevant_in_top_5": 5
+      },
+      "M4": {
+        "first_feed": "today",
+        "p_at_5": 0.6,
+        "ndcg_at_5": 0.5296347172140421,
+        "relevant_in_top_5": 3
+      },
+      "delta_ndcg_at_5": -0.4703652827859579,
+      "delta_p_at_5": -0.4
+    },
+    {
+      "profile": "logistics",
+      "M3": {
+        "first_feed": "for-you",
+        "p_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "relevant_in_top_5": 5
+      },
+      "M4": {
+        "first_feed": "today",
+        "p_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "relevant_in_top_5": 5
+      },
+      "delta_ndcg_at_5": 0.0,
+      "delta_p_at_5": 0.0
+    },
+    {
+      "profile": "rhythm",
+      "M3": {
+        "first_feed": "for-you",
+        "p_at_5": 0.8,
+        "ndcg_at_5": 0.8687949224876582,
+        "relevant_in_top_5": 4
+      },
+      "M4": {
+        "first_feed": "today",
+        "p_at_5": 0.2,
+        "ndcg_at_5": 0.3391602052736161,
+        "relevant_in_top_5": 1
+      },
+      "delta_ndcg_at_5": -0.5296347172140421,
+      "delta_p_at_5": -0.6000000000000001
+    },
+    {
+      "profile": "steering",
+      "M3": {
+        "first_feed": "for-you",
+        "p_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "relevant_in_top_5": 5
+      },
+      "M4": {
+        "first_feed": "reaction",
+        "p_at_5": 0.6,
+        "ndcg_at_5": 0.4468535299918563,
+        "relevant_in_top_5": 3
+      },
+      "delta_ndcg_at_5": -0.5531464700081437,
+      "delta_p_at_5": -0.4
+    }
+  ]
+}

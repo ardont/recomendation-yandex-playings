@@ -1,0 +1,22 @@
+{
+  "base_sha256": "07ffe436e4d4ff8817ac82ea5ceb91df4937103e8ff7fd372b306aab5659b031",
+  "sources": ["steam-prepared:b2b18faf72f68a6e2dd6de6f4ba2f0fdf0d15c875f0193e91e9a8f27745ea6d4"],
+  "edits": {
+    "mechanics.matching": {
+      "synonyms": ["match 3", "три в ряд"],
+      "positive_examples": ["Перемещайте фишки так, чтобы собрать три одинаковые фишки в ряд."]
+    },
+    "mechanics.resources": {
+      "synonyms": ["resource management"],
+      "positive_examples": ["Выберите, на какие задачи потратить ограниченный запас материалов."]
+    },
+    "mechanics.construction": {
+      "synonyms": ["base building", "city builder", "строительство базы"],
+      "positive_examples": ["Выбирайте расположение зданий и развивайте базу по мере открытия новых построек."]
+    },
+    "actions.driving": {
+      "synonyms": ["driving", "вождение"],
+      "positive_examples": ["Поворачивайте руль и меняйте скорость, чтобы удержать автомобиль на дороге."]
+    }
+  }
+}

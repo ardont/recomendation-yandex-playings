@@ -1,0 +1,19 @@
+{
+  "excluded_families": 30,
+  "selected_by_catalog_genre": {
+    "building": 38,
+    "puzzles": 38,
+    "other": 38,
+    "driving": 38
+  },
+  "snapshot_id": "0133fc274f6b2780db7b3a9b3f1fbf719c991a2956ae11c4a069bb3397dd752c",
+  "excluded_snapshot_id": "994e851b742dc796d934ff29ea0d151a5807123cd9729c78b6db15ac9cc3249b",
+  "snapshot_family_count": 491,
+  "snapshot_families_with_repeats": 7,
+  "selected_families": 151,
+  "split_counts": {
+    "feedback": 30,
+    "development": 61,
+    "holdout": 61
+  }
+}

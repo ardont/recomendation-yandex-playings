@@ -1,0 +1,91 @@
+{
+  "snapshot_id": "0133fc274f6b2780db7b3a9b3f1fbf719c991a2956ae11c4a069bb3397dd752c",
+  "manifest_sha256": "d64b7919696eba377c635204d98235d2a337836fe36a71f8563b7c8fa86b21d3",
+  "fixture": false,
+  "testing_with_scripted_reactions": true,
+  "games": 500,
+  "genres": 25,
+  "feature_rows": 500,
+  "sidecar_rows": 500,
+  "games_with_embeddings": 500,
+  "games_with_aspects": 359,
+  "games_with_how_to_play": 436,
+  "games_with_source_tags": 499,
+  "profiles": [
+    {
+      "profile": "cold",
+      "genres": [],
+      "context": {},
+      "first_feed": "relax",
+      "renderable_rows": 4,
+      "unique_cards": 20,
+      "selected_game": "613761",
+      "first_feed_after_feedback": "relax",
+      "launch_route_returns_catalog_url": true,
+      "impression_and_feedback_processed": true
+    },
+    {
+      "profile": "puzzles",
+      "genres": [
+        "puzzles"
+      ],
+      "context": {
+        "goal": "solve"
+      },
+      "first_feed": "today",
+      "renderable_rows": 6,
+      "unique_cards": 30,
+      "selected_game": "191972",
+      "first_feed_after_feedback": "today",
+      "launch_route_returns_catalog_url": true,
+      "impression_and_feedback_processed": true
+    },
+    {
+      "profile": "race",
+      "genres": [
+        "race"
+      ],
+      "context": {
+        "mood": "dynamic"
+      },
+      "first_feed": "today",
+      "renderable_rows": 6,
+      "unique_cards": 28,
+      "selected_game": "96354",
+      "first_feed_after_feedback": "today",
+      "launch_route_returns_catalog_url": true,
+      "impression_and_feedback_processed": true
+    }
+  ],
+  "browser": {
+    "mobile_catalog_rendered": true,
+    "game_id": "613761",
+    "status": 200,
+    "navigation_to_catalog_card": true,
+    "loaded": true,
+    "embedded_game_responded_200": true
+  },
+  "public_url_status": [
+    {
+      "game_ids": [
+        "191972"
+      ],
+      "status": 200,
+      "error": null
+    },
+    {
+      "game_ids": [
+        "613761"
+      ],
+      "status": 200,
+      "error": null
+    },
+    {
+      "game_ids": [
+        "96354"
+      ],
+      "status": 200,
+      "error": null
+    }
+  ]
+}
