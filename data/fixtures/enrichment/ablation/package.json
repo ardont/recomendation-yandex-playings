@@ -1,0 +1,9 @@
+{
+  "catalog": "catalog.json",
+  "source_tags": "source_tags.json",
+  "source": {
+    "kind": "synthetic",
+    "source_url": "https://stage7-fixture.invalid/catalog",
+    "collected_at": "2026-12-13T00:00:00Z"
+  }
+}

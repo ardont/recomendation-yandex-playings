@@ -1,0 +1,1313 @@
+{
+  "schema_version": 1,
+  "authorized_catalog": {
+    "source_namespace": "yandex-games",
+    "source_manifest_sha256": "9c3a9c909a3a773564c569e9db497a40ada9d25693fdad63c539c26917a22f24",
+    "runtime_manifest_sha256": "d64b7919696eba377c635204d98235d2a337836fe36a71f8563b7c8fa86b21d3",
+    "snapshot_id": "0133fc274f6b2780db7b3a9b3f1fbf719c991a2956ae11c4a069bb3397dd752c",
+    "taxonomy_version": "0.2+73ab6ff64d55",
+    "games": 500,
+    "semantic_embeddings": 500,
+    "games_with_aspects": 359,
+    "games_with_resolved_tags": 499,
+    "source_dictionary_size": 570,
+    "source_dictionary_ids_used": 377,
+    "genres": 25,
+    "categories": 26,
+    "observed_matrix_cells": 206,
+    "matrix_cells": 650,
+    "membership_rows": 2179,
+    "missing_how_to_play": 64,
+    "review_texts": 0,
+    "agent_d_card_http_200": 500
+  },
+  "real_replay": {
+    "synthetic": false,
+    "game_id": "313463",
+    "games": 500,
+    "separate_initial_upsert": true,
+    "aspect_method": "minilm",
+    "stages": [
+      {
+        "step": "description",
+        "snapshot_id": "c7f564b76dfd63d466bb90c649d1ff1d6e65bd4a35b31a3360a5d7c39747950d",
+        "feature_version": "enrichment-v1+cc53b9127bfada36593d6fa41fb9a78e5fcc9b0409124aaa4811f395805fc680",
+        "aspects": {},
+        "feature_row_sha256": "70df4cd241b5ce3309b72605428a8f277212a45cd84abc8ab726bd103e925361",
+        "unrelated_feature_rows_identical": 499,
+        "changed_games": 1,
+        "semantic_embedding_dimensions": 384
+      },
+      {
+        "step": "instruction",
+        "snapshot_id": "7bd7ae793b0539724bf50b9a728500a92406e03d7b87eed437e5bffe2e073f48",
+        "feature_version": "enrichment-v1+a3847adb187af0277565781a2a28e8861d19f28fbcd72082422626e1844d4589",
+        "aspects": {
+          "motivation.competition": 0.569186
+        },
+        "feature_row_sha256": "b7468acc3150146354dfa13c4c9782f767a8f5e7da2ad65735bf817afba469fa",
+        "unrelated_feature_rows_identical": 499,
+        "changed_games": 1,
+        "semantic_embedding_dimensions": 384
+      },
+      {
+        "step": "source_tags",
+        "snapshot_id": "0f6d1c1e2eadfd6cc2199f9c403136752c5f0a36f5f5d7664ab9e28ae62e42ce",
+        "feature_version": "enrichment-v1+d6b62b29800fe29fed4e50ed41ad9b0531bbd7696c5f66be34422d2025127f25",
+        "aspects": {
+          "motivation.competition": 0.637484,
+          "actions.driving": 0.564699,
+          "events.race": 0.65847
+        },
+        "feature_row_sha256": "5d994f2ade6b3ce5d99361540361dc62d6a131047dc7dc35664bd46ac95e00dd",
+        "unrelated_feature_rows_identical": 499,
+        "changed_games": 1,
+        "semantic_embedding_dimensions": 384
+      }
+    ],
+    "delivery_manifest_sha256": "9c3a9c909a3a773564c569e9db497a40ada9d25693fdad63c539c26917a22f24"
+  },
+  "integration": {
+    "pr31_baseline": "349c64d7b1db4ec2f39a947523b89db6e451f055",
+    "source_tag_id_fix_applied": true,
+    "result_30": {
+      "game_id": "313463",
+      "games": 30,
+      "context": {
+        "mood": "dynamic",
+        "theme": "race"
+      },
+      "stages": [
+        {
+          "step": "description",
+          "resolved_tag_games": 29,
+          "algorithm_version": "carousel-ranker-v1",
+          "profiles": [
+            {
+              "genres": [],
+              "visible_feeds": 4,
+              "target": [],
+              "today_candidate_position": null,
+              "today_candidates": 4
+            },
+            {
+              "genres": [
+                "puzzles"
+              ],
+              "visible_feeds": 6,
+              "target": [],
+              "today_candidate_position": null,
+              "today_candidates": 4
+            },
+            {
+              "genres": [
+                "race"
+              ],
+              "visible_feeds": 6,
+              "target": [
+                {
+                  "feed_id": "for-you",
+                  "position": 1,
+                  "score": 0.7071067811865475,
+                  "reasons": [
+                    "Жанры +0.707 · race"
+                  ]
+                }
+              ],
+              "today_candidate_position": null,
+              "today_candidates": 4
+            }
+          ]
+        },
+        {
+          "step": "instruction",
+          "resolved_tag_games": 29,
+          "algorithm_version": "carousel-ranker-v1",
+          "profiles": [
+            {
+              "genres": [],
+              "visible_feeds": 4,
+              "target": [],
+              "today_candidate_position": null,
+              "today_candidates": 4
+            },
+            {
+              "genres": [
+                "puzzles"
+              ],
+              "visible_feeds": 6,
+              "target": [],
+              "today_candidate_position": null,
+              "today_candidates": 4
+            },
+            {
+              "genres": [
+                "race"
+              ],
+              "visible_feeds": 6,
+              "target": [
+                {
+                  "feed_id": "for-you",
+                  "position": 1,
+                  "score": 0.7071067811865475,
+                  "reasons": [
+                    "Жанры +0.707 · race"
+                  ]
+                }
+              ],
+              "today_candidate_position": null,
+              "today_candidates": 4
+            }
+          ]
+        },
+        {
+          "step": "source_tags",
+          "resolved_tag_games": 30,
+          "algorithm_version": "carousel-ranker-v1",
+          "profiles": [
+            {
+              "genres": [],
+              "visible_feeds": 4,
+              "target": [
+                {
+                  "feed_id": "today",
+                  "position": 4,
+                  "score": 0.37834833,
+                  "reasons": [
+                    "Подходит теме игры +0.378 · Вождение"
+                  ]
+                }
+              ],
+              "today_candidate_position": 4,
+              "today_candidates": 5
+            },
+            {
+              "genres": [
+                "puzzles"
+              ],
+              "visible_feeds": 6,
+              "target": [
+                {
+                  "feed_id": "today",
+                  "position": 4,
+                  "score": 0.37834833,
+                  "reasons": [
+                    "Подходит теме игры +0.378 · Вождение"
+                  ]
+                }
+              ],
+              "today_candidate_position": 4,
+              "today_candidates": 5
+            },
+            {
+              "genres": [
+                "race"
+              ],
+              "visible_feeds": 6,
+              "target": [
+                {
+                  "feed_id": "today",
+                  "position": 4,
+                  "score": 0.27834833000000003,
+                  "reasons": [
+                    "Подходит теме игры +0.378 · Вождение",
+                    "Игра уже есть в другой ленте -0.100"
+                  ]
+                },
+                {
+                  "feed_id": "for-you",
+                  "position": 3,
+                  "score": 0.7071067811865475,
+                  "reasons": [
+                    "Жанры +0.707 · race"
+                  ]
+                }
+              ],
+              "today_candidate_position": 4,
+              "today_candidates": 5
+            }
+          ]
+        }
+      ]
+    },
+    "result_500": {
+      "game_id": "313463",
+      "games": 500,
+      "context": {
+        "mood": "dynamic",
+        "theme": "race"
+      },
+      "stages": [
+        {
+          "step": "description",
+          "resolved_tag_games": 498,
+          "algorithm_version": "carousel-ranker-v1",
+          "profiles": [
+            {
+              "genres": [],
+              "visible_feeds": 5,
+              "target": [],
+              "today_candidate_position": null,
+              "today_candidates": 32
+            },
+            {
+              "genres": [
+                "puzzles"
+              ],
+              "visible_feeds": 6,
+              "target": [],
+              "today_candidate_position": null,
+              "today_candidates": 32
+            },
+            {
+              "genres": [
+                "race"
+              ],
+              "visible_feeds": 6,
+              "target": [],
+              "today_candidate_position": null,
+              "today_candidates": 32
+            }
+          ]
+        },
+        {
+          "step": "instruction",
+          "resolved_tag_games": 498,
+          "algorithm_version": "carousel-ranker-v1",
+          "profiles": [
+            {
+              "genres": [],
+              "visible_feeds": 5,
+              "target": [],
+              "today_candidate_position": null,
+              "today_candidates": 32
+            },
+            {
+              "genres": [
+                "puzzles"
+              ],
+              "visible_feeds": 6,
+              "target": [],
+              "today_candidate_position": null,
+              "today_candidates": 32
+            },
+            {
+              "genres": [
+                "race"
+              ],
+              "visible_feeds": 6,
+              "target": [],
+              "today_candidate_position": null,
+              "today_candidates": 32
+            }
+          ]
+        },
+        {
+          "step": "source_tags",
+          "resolved_tag_games": 499,
+          "algorithm_version": "carousel-ranker-v1",
+          "profiles": [
+            {
+              "genres": [],
+              "visible_feeds": 5,
+              "target": [],
+              "today_candidate_position": 33,
+              "today_candidates": 33
+            },
+            {
+              "genres": [
+                "puzzles"
+              ],
+              "visible_feeds": 6,
+              "target": [],
+              "today_candidate_position": 33,
+              "today_candidates": 33
+            },
+            {
+              "genres": [
+                "race"
+              ],
+              "visible_feeds": 6,
+              "target": [],
+              "today_candidate_position": 33,
+              "today_candidates": 33
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ablation": {
+    "synthetic": {
+      "source_kind": "synthetic",
+      "catalog_sha256": "40dc24a2c2ac7c3b9d15877bcf941c070fac87a1076a645ddd7d3c33eb1d3c33",
+      "source_tags_sha256": "642b8df6381fa2012d61b93d761a7cf2f84aed3f0c310ace0defc8e7a2fd1bc2",
+      "reviews_sha256": "58499a64bc26629848268f526c141a637466c6d74b88ebd05152e0cf59559d50",
+      "duplicate_reviews": 0,
+      "ignored_reviews": 0,
+      "label_kind": "synthetic_fixture",
+      "label_version": "stage7-engineered-examples-v1",
+      "labels_sha256": "e78079929bd20261ed004abbab6c8bbdafe78f781a193d1e2413aaf5ceaa49dc",
+      "model_version": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42:onnx/model_quint8_avx2.onnx:mean-l2-single-v1",
+      "minilm_threshold": 0.55,
+      "sources": {
+        "description": [
+          "description"
+        ],
+        "with_instructions": [
+          "description",
+          "how_to_play"
+        ],
+        "with_tags": [
+          "description",
+          "how_to_play",
+          "source_tags"
+        ],
+        "with_reviews": [
+          "description",
+          "how_to_play",
+          "source_tags",
+          "reviews"
+        ]
+      },
+      "variants": {
+        "minilm": {
+          "algorithm_version": "enrichment-v1",
+          "taxonomy_version": "0.2+73ab6ff64d55",
+          "taxonomy_sha256": "07ffe436e4d4ff8817ac82ea5ceb91df4937103e8ff7fd372b306aab5659b031",
+          "splits": {
+            "development": {
+              "games": 4,
+              "families": 4,
+              "games_with_sources": {
+                "description": 4,
+                "how_to_play": 4,
+                "source_tags": 4,
+                "reviews": 4
+              },
+              "source_sets": {
+                "description": {
+                  "games_with_aspects": 3,
+                  "judged_pairs": 14,
+                  "micro": {
+                    "tp": 4,
+                    "fp": 0,
+                    "fn": 4,
+                    "tn": 6,
+                    "positives": 8,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "f1": 0.6666666666666666
+                  },
+                  "macro_f1": 0.5,
+                  "macro_f1_tags": 8,
+                  "error_count": 4
+                },
+                "with_instructions": {
+                  "games_with_aspects": 3,
+                  "judged_pairs": 14,
+                  "micro": {
+                    "tp": 4,
+                    "fp": 0,
+                    "fn": 4,
+                    "tn": 6,
+                    "positives": 8,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "f1": 0.6666666666666666
+                  },
+                  "macro_f1": 0.5,
+                  "macro_f1_tags": 8,
+                  "error_count": 4
+                },
+                "with_tags": {
+                  "games_with_aspects": 3,
+                  "judged_pairs": 14,
+                  "micro": {
+                    "tp": 6,
+                    "fp": 0,
+                    "fn": 2,
+                    "tn": 6,
+                    "positives": 8,
+                    "precision": 1.0,
+                    "recall": 0.75,
+                    "f1": 0.8571428571428571
+                  },
+                  "macro_f1": 0.75,
+                  "macro_f1_tags": 8,
+                  "error_count": 2
+                },
+                "with_reviews": {
+                  "games_with_aspects": 3,
+                  "judged_pairs": 14,
+                  "micro": {
+                    "tp": 6,
+                    "fp": 0,
+                    "fn": 2,
+                    "tn": 6,
+                    "positives": 8,
+                    "precision": 1.0,
+                    "recall": 0.75,
+                    "f1": 0.8571428571428571
+                  },
+                  "macro_f1": 0.75,
+                  "macro_f1_tags": 8,
+                  "error_count": 2
+                }
+              }
+            },
+            "holdout": {
+              "games": 4,
+              "families": 4,
+              "games_with_sources": {
+                "description": 4,
+                "how_to_play": 4,
+                "source_tags": 4,
+                "reviews": 4
+              },
+              "source_sets": {
+                "description": {
+                  "games_with_aspects": 1,
+                  "judged_pairs": 18,
+                  "micro": {
+                    "tp": 1,
+                    "fp": 0,
+                    "fn": 8,
+                    "tn": 9,
+                    "positives": 9,
+                    "precision": 1.0,
+                    "recall": 0.1111111111111111,
+                    "f1": 0.2
+                  },
+                  "macro_f1": 0.1111111111111111,
+                  "macro_f1_tags": 9,
+                  "error_count": 8
+                },
+                "with_instructions": {
+                  "games_with_aspects": 4,
+                  "judged_pairs": 18,
+                  "micro": {
+                    "tp": 6,
+                    "fp": 0,
+                    "fn": 3,
+                    "tn": 9,
+                    "positives": 9,
+                    "precision": 1.0,
+                    "recall": 0.6666666666666666,
+                    "f1": 0.8
+                  },
+                  "macro_f1": 0.6666666666666666,
+                  "macro_f1_tags": 9,
+                  "error_count": 3
+                },
+                "with_tags": {
+                  "games_with_aspects": 4,
+                  "judged_pairs": 18,
+                  "micro": {
+                    "tp": 7,
+                    "fp": 0,
+                    "fn": 2,
+                    "tn": 9,
+                    "positives": 9,
+                    "precision": 1.0,
+                    "recall": 0.7777777777777778,
+                    "f1": 0.875
+                  },
+                  "macro_f1": 0.7777777777777778,
+                  "macro_f1_tags": 9,
+                  "error_count": 2
+                },
+                "with_reviews": {
+                  "games_with_aspects": 4,
+                  "judged_pairs": 18,
+                  "micro": {
+                    "tp": 7,
+                    "fp": 0,
+                    "fn": 2,
+                    "tn": 9,
+                    "positives": 9,
+                    "precision": 1.0,
+                    "recall": 0.7777777777777778,
+                    "f1": 0.875
+                  },
+                  "macro_f1": 0.7777777777777778,
+                  "macro_f1_tags": 9,
+                  "error_count": 2
+                }
+              }
+            }
+          }
+        },
+        "grounded": {
+          "algorithm_version": "enrichment-v2",
+          "taxonomy_version": "0.2+73ab6ff64d55",
+          "taxonomy_sha256": "07ffe436e4d4ff8817ac82ea5ceb91df4937103e8ff7fd372b306aab5659b031",
+          "splits": {
+            "development": {
+              "games": 4,
+              "families": 4,
+              "games_with_sources": {
+                "description": 4,
+                "how_to_play": 4,
+                "source_tags": 4,
+                "reviews": 4
+              },
+              "source_sets": {
+                "description": {
+                  "games_with_aspects": 3,
+                  "judged_pairs": 14,
+                  "micro": {
+                    "tp": 4,
+                    "fp": 0,
+                    "fn": 4,
+                    "tn": 6,
+                    "positives": 8,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "f1": 0.6666666666666666
+                  },
+                  "macro_f1": 0.5,
+                  "macro_f1_tags": 8,
+                  "error_count": 4
+                },
+                "with_instructions": {
+                  "games_with_aspects": 3,
+                  "judged_pairs": 14,
+                  "micro": {
+                    "tp": 4,
+                    "fp": 0,
+                    "fn": 4,
+                    "tn": 6,
+                    "positives": 8,
+                    "precision": 1.0,
+                    "recall": 0.5,
+                    "f1": 0.6666666666666666
+                  },
+                  "macro_f1": 0.5,
+                  "macro_f1_tags": 8,
+                  "error_count": 4
+                },
+                "with_tags": {
+                  "games_with_aspects": 4,
+                  "judged_pairs": 14,
+                  "micro": {
+                    "tp": 8,
+                    "fp": 0,
+                    "fn": 0,
+                    "tn": 6,
+                    "positives": 8,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0
+                  },
+                  "macro_f1": 1.0,
+                  "macro_f1_tags": 8,
+                  "error_count": 0
+                },
+                "with_reviews": {
+                  "games_with_aspects": 4,
+                  "judged_pairs": 14,
+                  "micro": {
+                    "tp": 8,
+                    "fp": 0,
+                    "fn": 0,
+                    "tn": 6,
+                    "positives": 8,
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1": 1.0
+                  },
+                  "macro_f1": 1.0,
+                  "macro_f1_tags": 8,
+                  "error_count": 0
+                }
+              }
+            },
+            "holdout": {
+              "games": 4,
+              "families": 4,
+              "games_with_sources": {
+                "description": 4,
+                "how_to_play": 4,
+                "source_tags": 4,
+                "reviews": 4
+              },
+              "source_sets": {
+                "description": {
+                  "games_with_aspects": 2,
+                  "judged_pairs": 18,
+                  "micro": {
+                    "tp": 2,
+                    "fp": 0,
+                    "fn": 7,
+                    "tn": 9,
+                    "positives": 9,
+                    "precision": 1.0,
+                    "recall": 0.2222222222222222,
+                    "f1": 0.36363636363636365
+                  },
+                  "macro_f1": 0.2222222222222222,
+                  "macro_f1_tags": 9,
+                  "error_count": 7
+                },
+                "with_instructions": {
+                  "games_with_aspects": 4,
+                  "judged_pairs": 18,
+                  "micro": {
+                    "tp": 7,
+                    "fp": 0,
+                    "fn": 2,
+                    "tn": 9,
+                    "positives": 9,
+                    "precision": 1.0,
+                    "recall": 0.7777777777777778,
+                    "f1": 0.875
+                  },
+                  "macro_f1": 0.7777777777777778,
+                  "macro_f1_tags": 9,
+                  "error_count": 2
+                },
+                "with_tags": {
+                  "games_with_aspects": 4,
+                  "judged_pairs": 18,
+                  "micro": {
+                    "tp": 8,
+                    "fp": 0,
+                    "fn": 1,
+                    "tn": 9,
+                    "positives": 9,
+                    "precision": 1.0,
+                    "recall": 0.8888888888888888,
+                    "f1": 0.9411764705882353
+                  },
+                  "macro_f1": 0.8888888888888888,
+                  "macro_f1_tags": 9,
+                  "error_count": 1
+                },
+                "with_reviews": {
+                  "games_with_aspects": 4,
+                  "judged_pairs": 18,
+                  "micro": {
+                    "tp": 8,
+                    "fp": 0,
+                    "fn": 1,
+                    "tn": 9,
+                    "positives": 9,
+                    "precision": 1.0,
+                    "recall": 0.8888888888888888,
+                    "f1": 0.9411764705882353
+                  },
+                  "macro_f1": 0.8888888888888888,
+                  "macro_f1_tags": 9,
+                  "error_count": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "yandex_weak": {
+      "source_kind": "authorized",
+      "catalog_sha256": "ad4a6477bc7273e7c7b166027be20268bb851ae6f69dd92871682193a989153e",
+      "source_tags_sha256": "b08de78816140e3db17ec3d587c3d6eb40762c1ea15d185ee5ad710541f874d3",
+      "reviews_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "duplicate_reviews": 0,
+      "ignored_reviews": 0,
+      "label_kind": "weak_ai",
+      "label_version": "yandex-agent-d-stage7-weak-v1",
+      "labels_sha256": "e2e12e0e5d19314fb5b4c9bd63e831267c981e0ac1f2aca9eb2f5db306c52c87",
+      "model_version": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42:onnx/model_quint8_avx2.onnx:mean-l2-single-v1",
+      "minilm_threshold": 0.55,
+      "sources": {
+        "description": [
+          "description"
+        ],
+        "with_instructions": [
+          "description",
+          "how_to_play"
+        ],
+        "with_tags": [
+          "description",
+          "how_to_play",
+          "source_tags"
+        ],
+        "with_reviews": [
+          "description",
+          "how_to_play",
+          "source_tags",
+          "reviews"
+        ]
+      },
+      "variants": {
+        "minilm": {
+          "algorithm_version": "enrichment-v1",
+          "taxonomy_version": "0.2+73ab6ff64d55",
+          "taxonomy_sha256": "07ffe436e4d4ff8817ac82ea5ceb91df4937103e8ff7fd372b306aab5659b031",
+          "splits": {
+            "development": {
+              "games": 6,
+              "families": 6,
+              "games_with_sources": {
+                "description": 6,
+                "how_to_play": 6,
+                "source_tags": 6,
+                "reviews": 0
+              },
+              "source_sets": {
+                "description": {
+                  "games_with_aspects": 2,
+                  "judged_pairs": 27,
+                  "micro": {
+                    "tp": 1,
+                    "fp": 0,
+                    "fn": 20,
+                    "tn": 6,
+                    "positives": 21,
+                    "precision": 1.0,
+                    "recall": 0.047619047619047616,
+                    "f1": 0.09090909090909091
+                  },
+                  "macro_f1": 0.03333333333333333,
+                  "macro_f1_tags": 15,
+                  "error_count": 20
+                },
+                "with_instructions": {
+                  "games_with_aspects": 4,
+                  "judged_pairs": 27,
+                  "micro": {
+                    "tp": 5,
+                    "fp": 0,
+                    "fn": 16,
+                    "tn": 6,
+                    "positives": 21,
+                    "precision": 1.0,
+                    "recall": 0.23809523809523808,
+                    "f1": 0.38461538461538464
+                  },
+                  "macro_f1": 0.21333333333333335,
+                  "macro_f1_tags": 15,
+                  "error_count": 16
+                },
+                "with_tags": {
+                  "games_with_aspects": 4,
+                  "judged_pairs": 27,
+                  "micro": {
+                    "tp": 7,
+                    "fp": 0,
+                    "fn": 14,
+                    "tn": 6,
+                    "positives": 21,
+                    "precision": 1.0,
+                    "recall": 0.3333333333333333,
+                    "f1": 0.5
+                  },
+                  "macro_f1": 0.3466666666666667,
+                  "macro_f1_tags": 15,
+                  "error_count": 14
+                },
+                "with_reviews": {
+                  "games_with_aspects": 4,
+                  "judged_pairs": 27,
+                  "micro": {
+                    "tp": 7,
+                    "fp": 0,
+                    "fn": 14,
+                    "tn": 6,
+                    "positives": 21,
+                    "precision": 1.0,
+                    "recall": 0.3333333333333333,
+                    "f1": 0.5
+                  },
+                  "macro_f1": 0.3466666666666667,
+                  "macro_f1_tags": 15,
+                  "error_count": 14
+                }
+              }
+            },
+            "holdout": {
+              "games": 6,
+              "families": 6,
+              "games_with_sources": {
+                "description": 6,
+                "how_to_play": 6,
+                "source_tags": 6,
+                "reviews": 0
+              },
+              "source_sets": {
+                "description": {
+                  "games_with_aspects": 4,
+                  "judged_pairs": 28,
+                  "micro": {
+                    "tp": 5,
+                    "fp": 0,
+                    "fn": 17,
+                    "tn": 6,
+                    "positives": 22,
+                    "precision": 1.0,
+                    "recall": 0.22727272727272727,
+                    "f1": 0.37037037037037035
+                  },
+                  "macro_f1": 0.25,
+                  "macro_f1_tags": 16,
+                  "error_count": 17
+                },
+                "with_instructions": {
+                  "games_with_aspects": 6,
+                  "judged_pairs": 28,
+                  "micro": {
+                    "tp": 8,
+                    "fp": 0,
+                    "fn": 14,
+                    "tn": 6,
+                    "positives": 22,
+                    "precision": 1.0,
+                    "recall": 0.36363636363636365,
+                    "f1": 0.5333333333333333
+                  },
+                  "macro_f1": 0.4166666666666667,
+                  "macro_f1_tags": 16,
+                  "error_count": 14
+                },
+                "with_tags": {
+                  "games_with_aspects": 6,
+                  "judged_pairs": 28,
+                  "micro": {
+                    "tp": 10,
+                    "fp": 1,
+                    "fn": 12,
+                    "tn": 5,
+                    "positives": 22,
+                    "precision": 0.9090909090909091,
+                    "recall": 0.45454545454545453,
+                    "f1": 0.6060606060606061
+                  },
+                  "macro_f1": 0.4666666666666667,
+                  "macro_f1_tags": 16,
+                  "error_count": 13
+                },
+                "with_reviews": {
+                  "games_with_aspects": 6,
+                  "judged_pairs": 28,
+                  "micro": {
+                    "tp": 10,
+                    "fp": 1,
+                    "fn": 12,
+                    "tn": 5,
+                    "positives": 22,
+                    "precision": 0.9090909090909091,
+                    "recall": 0.45454545454545453,
+                    "f1": 0.6060606060606061
+                  },
+                  "macro_f1": 0.4666666666666667,
+                  "macro_f1_tags": 16,
+                  "error_count": 13
+                }
+              }
+            }
+          }
+        },
+        "grounded": {
+          "algorithm_version": "enrichment-v2",
+          "taxonomy_version": "0.2+73ab6ff64d55",
+          "taxonomy_sha256": "07ffe436e4d4ff8817ac82ea5ceb91df4937103e8ff7fd372b306aab5659b031",
+          "splits": {
+            "development": {
+              "games": 6,
+              "families": 6,
+              "games_with_sources": {
+                "description": 6,
+                "how_to_play": 6,
+                "source_tags": 6,
+                "reviews": 0
+              },
+              "source_sets": {
+                "description": {
+                  "games_with_aspects": 2,
+                  "judged_pairs": 27,
+                  "micro": {
+                    "tp": 1,
+                    "fp": 0,
+                    "fn": 20,
+                    "tn": 6,
+                    "positives": 21,
+                    "precision": 1.0,
+                    "recall": 0.047619047619047616,
+                    "f1": 0.09090909090909091
+                  },
+                  "macro_f1": 0.03333333333333333,
+                  "macro_f1_tags": 15,
+                  "error_count": 20
+                },
+                "with_instructions": {
+                  "games_with_aspects": 4,
+                  "judged_pairs": 27,
+                  "micro": {
+                    "tp": 5,
+                    "fp": 0,
+                    "fn": 16,
+                    "tn": 6,
+                    "positives": 21,
+                    "precision": 1.0,
+                    "recall": 0.23809523809523808,
+                    "f1": 0.38461538461538464
+                  },
+                  "macro_f1": 0.21333333333333335,
+                  "macro_f1_tags": 15,
+                  "error_count": 16
+                },
+                "with_tags": {
+                  "games_with_aspects": 4,
+                  "judged_pairs": 27,
+                  "micro": {
+                    "tp": 7,
+                    "fp": 0,
+                    "fn": 14,
+                    "tn": 6,
+                    "positives": 21,
+                    "precision": 1.0,
+                    "recall": 0.3333333333333333,
+                    "f1": 0.5
+                  },
+                  "macro_f1": 0.3466666666666667,
+                  "macro_f1_tags": 15,
+                  "error_count": 14
+                },
+                "with_reviews": {
+                  "games_with_aspects": 4,
+                  "judged_pairs": 27,
+                  "micro": {
+                    "tp": 7,
+                    "fp": 0,
+                    "fn": 14,
+                    "tn": 6,
+                    "positives": 21,
+                    "precision": 1.0,
+                    "recall": 0.3333333333333333,
+                    "f1": 0.5
+                  },
+                  "macro_f1": 0.3466666666666667,
+                  "macro_f1_tags": 15,
+                  "error_count": 14
+                }
+              }
+            },
+            "holdout": {
+              "games": 6,
+              "families": 6,
+              "games_with_sources": {
+                "description": 6,
+                "how_to_play": 6,
+                "source_tags": 6,
+                "reviews": 0
+              },
+              "source_sets": {
+                "description": {
+                  "games_with_aspects": 4,
+                  "judged_pairs": 28,
+                  "micro": {
+                    "tp": 5,
+                    "fp": 0,
+                    "fn": 17,
+                    "tn": 6,
+                    "positives": 22,
+                    "precision": 1.0,
+                    "recall": 0.22727272727272727,
+                    "f1": 0.37037037037037035
+                  },
+                  "macro_f1": 0.25,
+                  "macro_f1_tags": 16,
+                  "error_count": 17
+                },
+                "with_instructions": {
+                  "games_with_aspects": 6,
+                  "judged_pairs": 28,
+                  "micro": {
+                    "tp": 8,
+                    "fp": 0,
+                    "fn": 14,
+                    "tn": 6,
+                    "positives": 22,
+                    "precision": 1.0,
+                    "recall": 0.36363636363636365,
+                    "f1": 0.5333333333333333
+                  },
+                  "macro_f1": 0.4166666666666667,
+                  "macro_f1_tags": 16,
+                  "error_count": 14
+                },
+                "with_tags": {
+                  "games_with_aspects": 6,
+                  "judged_pairs": 28,
+                  "micro": {
+                    "tp": 10,
+                    "fp": 1,
+                    "fn": 12,
+                    "tn": 5,
+                    "positives": 22,
+                    "precision": 0.9090909090909091,
+                    "recall": 0.45454545454545453,
+                    "f1": 0.6060606060606061
+                  },
+                  "macro_f1": 0.4666666666666667,
+                  "macro_f1_tags": 16,
+                  "error_count": 13
+                },
+                "with_reviews": {
+                  "games_with_aspects": 6,
+                  "judged_pairs": 28,
+                  "micro": {
+                    "tp": 10,
+                    "fp": 1,
+                    "fn": 12,
+                    "tn": 5,
+                    "positives": 22,
+                    "precision": 0.9090909090909091,
+                    "recall": 0.45454545454545453,
+                    "f1": 0.6060606060606061
+                  },
+                  "macro_f1": 0.4666666666666667,
+                  "macro_f1_tags": 16,
+                  "error_count": 13
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "steam_research": {
+    "source_namespace": "steam",
+    "source_ref": "Agent D prepared v1, FronkonGames Steam metadata v64 MIT, UCSD review sample local research with Wan and McAuley citation",
+    "taxonomy_version": "0.2+73ab6ff64d55",
+    "datasets": {
+      "metadata": {
+        "documents": 600,
+        "phrases": [
+          {
+            "tag_id": "mechanics.resources",
+            "phrase": "resource management",
+            "documents": 19
+          },
+          {
+            "tag_id": "sessions.turn_based",
+            "phrase": "turn based strategy",
+            "documents": 19
+          },
+          {
+            "tag_id": "motivation.collection",
+            "phrase": "creature collector",
+            "documents": 7
+          },
+          {
+            "tag_id": "sessions.turn_based",
+            "phrase": "turn based tactics",
+            "documents": 17
+          },
+          {
+            "tag_id": "sessions.turn_based",
+            "phrase": "turn based combat",
+            "documents": 27
+          },
+          {
+            "tag_id": "paces.deliberate",
+            "phrase": "at your own pace",
+            "documents": 28
+          },
+          {
+            "tag_id": "mechanics.crafting",
+            "phrase": "crafting recipes",
+            "documents": 2
+          },
+          {
+            "tag_id": "motivation.progression",
+            "phrase": "unlock new areas",
+            "documents": 2
+          },
+          {
+            "tag_id": "skills.timing",
+            "phrase": "precise timing",
+            "documents": 1
+          },
+          {
+            "tag_id": "skills.precision",
+            "phrase": "tight controls",
+            "documents": 1
+          },
+          {
+            "tag_id": "mechanics.construction",
+            "phrase": "base building",
+            "documents": 9
+          },
+          {
+            "tag_id": "mechanics.construction",
+            "phrase": "city building",
+            "documents": 2
+          },
+          {
+            "tag_id": "spaces.outer_space",
+            "phrase": "space station",
+            "documents": 4
+          },
+          {
+            "tag_id": "mechanics.construction",
+            "phrase": "city builder",
+            "documents": 5
+          },
+          {
+            "tag_id": "spaces.city",
+            "phrase": "city streets",
+            "documents": 1
+          },
+          {
+            "tag_id": "spaces.outer_space",
+            "phrase": "outer space",
+            "documents": 4
+          },
+          {
+            "tag_id": "paces.fast",
+            "phrase": "fast paced",
+            "documents": 30
+          },
+          {
+            "tag_id": "motivation.progression",
+            "phrase": "skill tree",
+            "documents": 6
+          },
+          {
+            "tag_id": "motivation.narrative",
+            "phrase": "story rich",
+            "documents": 66
+          },
+          {
+            "tag_id": "mechanics.matching",
+            "phrase": "match 3",
+            "documents": 5
+          }
+        ]
+      },
+      "reviews": {
+        "documents": 640,
+        "phrases": [
+          {
+            "tag_id": "mechanics.construction",
+            "phrase": "base building",
+            "documents": 1
+          },
+          {
+            "tag_id": "paces.fast",
+            "phrase": "fast paced",
+            "documents": 2
+          }
+        ]
+      }
+    },
+    "vocabulary": {
+      "terms": 430,
+      "matched_candidates": [
+        {
+          "kind": "tag",
+          "phrase": "Story Rich",
+          "tag_id": "motivation.narrative",
+          "games": 65
+        },
+        {
+          "kind": "tag",
+          "phrase": "Turn-Based Combat",
+          "tag_id": "sessions.turn_based",
+          "games": 21
+        },
+        {
+          "kind": "tag",
+          "phrase": "Turn-Based Strategy",
+          "tag_id": "sessions.turn_based",
+          "games": 18
+        },
+        {
+          "kind": "tag",
+          "phrase": "Turn-Based Tactics",
+          "tag_id": "sessions.turn_based",
+          "games": 17
+        },
+        {
+          "kind": "tag",
+          "phrase": "Resource Management",
+          "tag_id": "mechanics.resources",
+          "games": 15
+        },
+        {
+          "kind": "tag",
+          "phrase": "Collectathon",
+          "tag_id": "motivation.collection",
+          "games": 10
+        },
+        {
+          "kind": "tag",
+          "phrase": "Base-Building",
+          "tag_id": "mechanics.construction",
+          "games": 9
+        },
+        {
+          "kind": "tag",
+          "phrase": "Creature Collector",
+          "tag_id": "motivation.collection",
+          "games": 7
+        },
+        {
+          "kind": "tag",
+          "phrase": "Fast-Paced",
+          "tag_id": "paces.fast",
+          "games": 7
+        },
+        {
+          "kind": "tag",
+          "phrase": "City Builder",
+          "tag_id": "mechanics.construction",
+          "games": 4
+        },
+        {
+          "kind": "tag",
+          "phrase": "Match 3",
+          "tag_id": "mechanics.matching",
+          "games": 4
+        }
+      ]
+    },
+    "review_aspects": {
+      "model_version": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42:onnx/model_quint8_avx2.onnx:mean-l2-single-v1",
+      "documents": 640,
+      "with_supported_aspects": 14,
+      "supporting_documents": {
+        "actions.jumping": 1,
+        "motivation.narrative": 1,
+        "paces.deliberate": 1,
+        "paces.fast": 1,
+        "sessions.pause_resume": 10,
+        "sessions.short_round": 2
+      },
+      "denying_documents": {}
+    },
+    "prepared_manifest_sha256": "d6d34f7086d7fcff4099213eaf94a8fed646caf71e8a730da3a650124b8f9ff0",
+    "scope": "local exploratory terminology and unvalidated aspect detection"
+  },
+  "synthetic_scale": {
+    "synthetic": true,
+    "games": 1000,
+    "review_records_per_game": 3,
+    "platform": "Darwin/arm64",
+    "python": "3.13.5",
+    "initial_seconds": 38.93,
+    "single_update_seconds": 1.817,
+    "duplicate_retry_seconds": 0.285,
+    "peak_rss_mib": 749.0,
+    "initial_snapshot": "b961a459a1390c4420829387bb4e728160e72fb1532d52d45f59306ca895d5d4",
+    "updated_snapshot": "310722c2474eeaadb9b8259cae0185b5c8a28a2f82ea68d9efb858cd7afc7ff9",
+    "changed_game_ids": [
+      "load-00501"
+    ],
+    "unrelated_feature_rows_identical": 999,
+    "retry_same_snapshot": true,
+    "encoder_starts": 2
+  }
+}

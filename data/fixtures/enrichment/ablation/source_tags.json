@@ -1,0 +1,62 @@
+[
+  {
+    "tag_id": "turns",
+    "title": "Пошаговость",
+    "source_url": "https://stage7-fixture.invalid/tags/turns"
+  },
+  {
+    "tag_id": "driving",
+    "title": "Вождение",
+    "source_url": "https://stage7-fixture.invalid/tags/driving"
+  },
+  {
+    "tag_id": "fast",
+    "title": "Динамичный темп",
+    "source_url": "https://stage7-fixture.invalid/tags/fast"
+  },
+  {
+    "tag_id": "resources",
+    "title": "Распределение ресурсов",
+    "source_url": "https://stage7-fixture.invalid/tags/resources"
+  },
+  {
+    "tag_id": "collection",
+    "title": "Коллекционирование",
+    "source_url": "https://stage7-fixture.invalid/tags/collection"
+  },
+  {
+    "tag_id": "coast",
+    "title": "Побережье",
+    "source_url": "https://stage7-fixture.invalid/tags/coast"
+  },
+  {
+    "tag_id": "navigation",
+    "title": "Выбор маршрута",
+    "source_url": "https://stage7-fixture.invalid/tags/navigation"
+  },
+  {
+    "tag_id": "assembly",
+    "title": "Монтаж деталей",
+    "source_url": "https://stage7-fixture.invalid/tags/assembly"
+  },
+  {
+    "tag_id": "crafting",
+    "title": "Крафт по рецептам",
+    "source_url": "https://stage7-fixture.invalid/tags/crafting"
+  },
+  {
+    "tag_id": "space",
+    "title": "Орбитальная станция",
+    "source_url": "https://stage7-fixture.invalid/tags/space"
+  },
+  {
+    "tag_id": "city",
+    "title": "Городской сеттинг",
+    "source_url": "https://stage7-fixture.invalid/tags/city"
+  },
+  {
+    "tag_id": "deliberate",
+    "title": "Неторопливый темп",
+    "source_url": "https://stage7-fixture.invalid/tags/deliberate"
+  }
+]

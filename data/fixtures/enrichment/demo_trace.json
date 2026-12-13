@@ -1,0 +1,441 @@
+{
+  "synthetic": true,
+  "game_id": "enrich-beacon-archive",
+  "baseline_snapshot_id": "0344f805bd20abe4e520f0297297c7a4ef82fde826106ddfe047d19f8d0ec17b",
+  "stages": [
+    {
+      "stage": "description",
+      "snapshot_id": "adb8278769e61a0bb1c43881c3b2cb909fe6247e27d01c9ea1b27b23fb2511c8",
+      "changed_game_ids": [
+        "enrich-beacon-archive"
+      ],
+      "reviews_accepted_total": 0,
+      "duplicate_reviews": 0,
+      "ignored_reviews": 0,
+      "unchanged_baseline_features": 32,
+      "feature_sha256": "48766a8ab03a7eaf00c906900923e07daba820b82f7a172c19f8fbcb0ca1064e",
+      "game_version_count": 1,
+      "evidence": {
+        "game_id": "enrich-beacon-archive",
+        "taxonomy_version": "0.2+73ab6ff64d55",
+        "synthetic": true,
+        "updated_at": "2026-12-12T10:00:00Z",
+        "aspects": [
+          {
+            "tag_id": "mechanics.matching",
+            "score": 0.615669,
+            "evidence_strength": 0.7,
+            "source_kind": "description",
+            "evidence_refs": [
+              "description:7a852685a26a23b9a179fe8109bbb65aa2474263612f37e19003130a55976683"
+            ],
+            "sentiment": null
+          }
+        ],
+        "session_properties": {
+          "startup_minutes": null,
+          "round_minutes": null,
+          "can_resume": null,
+          "source_kind": null
+        },
+        "feature_version": "enrichment-v1+2a88fc0e13d45843c5ba662904cb2b3182911f0167b3082127345f2401f64d62"
+      },
+      "review_sentiment": {},
+      "topics": {
+        "sorting": {
+          "position": 4,
+          "candidates": 4,
+          "game_id": "enrich-beacon-archive",
+          "score": 0.35,
+          "reasons": [
+            "Сортировка +0.350"
+          ]
+        },
+        "logic": {
+          "position": null,
+          "candidates": 6
+        }
+      }
+    },
+    {
+      "stage": "instruction",
+      "snapshot_id": "ec94046862d9e0e2f5e14119dc858a490ab61ac6c208a84e20631ecc31138775",
+      "changed_game_ids": [
+        "enrich-beacon-archive"
+      ],
+      "reviews_accepted_total": 0,
+      "duplicate_reviews": 0,
+      "ignored_reviews": 0,
+      "unchanged_baseline_features": 32,
+      "feature_sha256": "81a6c9d801720148b8b020a9109a521c82486d5b98676ca14a384b5e7adddf97",
+      "game_version_count": 2,
+      "evidence": {
+        "game_id": "enrich-beacon-archive",
+        "taxonomy_version": "0.2+73ab6ff64d55",
+        "synthetic": true,
+        "updated_at": "2026-12-12T10:15:00Z",
+        "aspects": [
+          {
+            "tag_id": "mechanics.matching",
+            "score": 0.615669,
+            "evidence_strength": 0.7,
+            "source_kind": "description",
+            "evidence_refs": [
+              "description:13fb4b0aaabfe0db202b8b26799352e52acfde78932305fb9f65f1a7a38b9e6c"
+            ],
+            "sentiment": null
+          },
+          {
+            "tag_id": "skills.logic",
+            "score": 0.586641,
+            "evidence_strength": 0.7,
+            "source_kind": "how_to_play",
+            "evidence_refs": [
+              "how_to_play:8d6f1de4ed42c046ad618a5de5aa81527e1b1e1098a589d6e725695aabba582f"
+            ],
+            "sentiment": null
+          }
+        ],
+        "session_properties": {
+          "startup_minutes": null,
+          "round_minutes": null,
+          "can_resume": null,
+          "source_kind": null
+        },
+        "feature_version": "enrichment-v1+f4dffea862fdcb130b4d14d6085284e21775e72dfef0a822990c11b82167e10e"
+      },
+      "review_sentiment": {},
+      "topics": {
+        "sorting": {
+          "position": 4,
+          "candidates": 4,
+          "game_id": "enrich-beacon-archive",
+          "score": 0.35,
+          "reasons": [
+            "Сортировка +0.350"
+          ]
+        },
+        "logic": {
+          "position": 7,
+          "candidates": 7,
+          "game_id": "enrich-beacon-archive",
+          "score": 0.35,
+          "reasons": [
+            "Логика +0.350"
+          ]
+        }
+      }
+    },
+    {
+      "stage": "reviews",
+      "snapshot_id": "9a000be97b723c857427efb604212ff11db622701324ef06ad0e83a6cb6b9c6a",
+      "changed_game_ids": [
+        "enrich-beacon-archive"
+      ],
+      "reviews_accepted_total": 3,
+      "duplicate_reviews": 0,
+      "ignored_reviews": 0,
+      "unchanged_baseline_features": 32,
+      "feature_sha256": "1558fb1732989243490c7b8924b6a8de4c35fbf899dca8f72ca070cff3b371bf",
+      "game_version_count": 3,
+      "evidence": {
+        "game_id": "enrich-beacon-archive",
+        "taxonomy_version": "0.2+73ab6ff64d55",
+        "synthetic": true,
+        "updated_at": "2026-12-12T10:38:00Z",
+        "aspects": [
+          {
+            "tag_id": "mechanics.matching",
+            "score": 0.615669,
+            "evidence_strength": 0.7,
+            "source_kind": "description",
+            "evidence_refs": [
+              "description:13fb4b0aaabfe0db202b8b26799352e52acfde78932305fb9f65f1a7a38b9e6c"
+            ],
+            "sentiment": null
+          },
+          {
+            "tag_id": "skills.logic",
+            "score": 0.586641,
+            "evidence_strength": 0.7,
+            "source_kind": "how_to_play",
+            "evidence_refs": [
+              "how_to_play:8d6f1de4ed42c046ad618a5de5aa81527e1b1e1098a589d6e725695aabba582f"
+            ],
+            "sentiment": null
+          },
+          {
+            "tag_id": "skills.precision",
+            "score": 0.519996,
+            "evidence_strength": 0.5,
+            "source_kind": "reviews",
+            "evidence_refs": [
+              "reviews:b4ca594b24ec3691777cc4d9ed61201c5884e52d80e15de92c5e0c1714ec9481"
+            ],
+            "sentiment": "neutral"
+          },
+          {
+            "tag_id": "actions.navigation",
+            "score": 0.535143,
+            "evidence_strength": 0.5,
+            "source_kind": "reviews",
+            "evidence_refs": [
+              "reviews:e55dad59264883cf3332c9328dce141b32f71828ae4292fa2ec7797a43bfd2bf"
+            ],
+            "sentiment": "positive"
+          },
+          {
+            "tag_id": "sessions.pause_resume",
+            "score": 0.553008,
+            "evidence_strength": 0.5,
+            "source_kind": "reviews",
+            "evidence_refs": [
+              "reviews:1cbd665ed081b7dddc5cc9e9ed16227b4b8b8afe5fdb1c0df15a89c6efd8272f"
+            ],
+            "sentiment": "positive"
+          }
+        ],
+        "session_properties": {
+          "startup_minutes": null,
+          "round_minutes": null,
+          "can_resume": null,
+          "source_kind": null
+        },
+        "feature_version": "enrichment-v1+9d78a20e1bc069137d463331a0b2bb01a541cfcb822689c731dbde4591e1de6c"
+      },
+      "review_sentiment": {
+        "reviews:1cbd665ed081b7dddc5cc9e9ed16227b4b8b8afe5fdb1c0df15a89c6efd8272f": "positive",
+        "reviews:e55dad59264883cf3332c9328dce141b32f71828ae4292fa2ec7797a43bfd2bf": "positive",
+        "reviews:b4ca594b24ec3691777cc4d9ed61201c5884e52d80e15de92c5e0c1714ec9481": "neutral"
+      },
+      "topics": {
+        "sorting": {
+          "position": 4,
+          "candidates": 4,
+          "game_id": "enrich-beacon-archive",
+          "score": 0.35,
+          "reasons": [
+            "Сортировка +0.350"
+          ]
+        },
+        "logic": {
+          "position": 7,
+          "candidates": 7,
+          "game_id": "enrich-beacon-archive",
+          "score": 0.35,
+          "reasons": [
+            "Логика +0.350"
+          ]
+        }
+      }
+    },
+    {
+      "stage": "contradiction",
+      "snapshot_id": "6e91f632670055a7dd03398da28c3386cbc425f2ddc6e2a8004bc3d08b6534dd",
+      "changed_game_ids": [
+        "enrich-beacon-archive"
+      ],
+      "reviews_accepted_total": 4,
+      "duplicate_reviews": 0,
+      "ignored_reviews": 0,
+      "unchanged_baseline_features": 32,
+      "feature_sha256": "7c0341c568bd8c7d95d1f02e75ed5d5e34a6cc01c9f556cf75f188f73c81281f",
+      "game_version_count": 4,
+      "evidence": {
+        "game_id": "enrich-beacon-archive",
+        "taxonomy_version": "0.2+73ab6ff64d55",
+        "synthetic": true,
+        "updated_at": "2026-12-12T10:45:00Z",
+        "aspects": [
+          {
+            "tag_id": "mechanics.matching",
+            "score": 0.615669,
+            "evidence_strength": 0.7,
+            "source_kind": "description",
+            "evidence_refs": [
+              "description:13fb4b0aaabfe0db202b8b26799352e52acfde78932305fb9f65f1a7a38b9e6c"
+            ],
+            "sentiment": null
+          },
+          {
+            "tag_id": "skills.logic",
+            "score": 0.586641,
+            "evidence_strength": 0.7,
+            "source_kind": "how_to_play",
+            "evidence_refs": [
+              "how_to_play:8d6f1de4ed42c046ad618a5de5aa81527e1b1e1098a589d6e725695aabba582f"
+            ],
+            "sentiment": null
+          },
+          {
+            "tag_id": "skills.precision",
+            "score": 0.519996,
+            "evidence_strength": 0.5,
+            "source_kind": "reviews",
+            "evidence_refs": [
+              "reviews:b4ca594b24ec3691777cc4d9ed61201c5884e52d80e15de92c5e0c1714ec9481"
+            ],
+            "sentiment": "neutral"
+          },
+          {
+            "tag_id": "actions.navigation",
+            "score": 0.535143,
+            "evidence_strength": 0.5,
+            "source_kind": "reviews",
+            "evidence_refs": [
+              "reviews:e55dad59264883cf3332c9328dce141b32f71828ae4292fa2ec7797a43bfd2bf"
+            ],
+            "sentiment": "positive"
+          },
+          {
+            "tag_id": "sessions.pause_resume",
+            "score": 0.433008,
+            "evidence_strength": 0.3,
+            "source_kind": "reviews",
+            "evidence_refs": [
+              "reviews:1cbd665ed081b7dddc5cc9e9ed16227b4b8b8afe5fdb1c0df15a89c6efd8272f",
+              "reviews:2bc00348deb528ef76e63a7f2e67f41ad442f58f1ea7e05367270242e14ffbfd"
+            ],
+            "sentiment": "mixed"
+          }
+        ],
+        "session_properties": {
+          "startup_minutes": null,
+          "round_minutes": null,
+          "can_resume": null,
+          "source_kind": null
+        },
+        "feature_version": "enrichment-v1+8993833cf92800e0282922199ae8e35e909380801a530e501621e5740707cd56"
+      },
+      "review_sentiment": {
+        "reviews:1cbd665ed081b7dddc5cc9e9ed16227b4b8b8afe5fdb1c0df15a89c6efd8272f": "positive",
+        "reviews:e55dad59264883cf3332c9328dce141b32f71828ae4292fa2ec7797a43bfd2bf": "positive",
+        "reviews:b4ca594b24ec3691777cc4d9ed61201c5884e52d80e15de92c5e0c1714ec9481": "neutral",
+        "reviews:2bc00348deb528ef76e63a7f2e67f41ad442f58f1ea7e05367270242e14ffbfd": "negative"
+      },
+      "topics": {
+        "sorting": {
+          "position": 4,
+          "candidates": 4,
+          "game_id": "enrich-beacon-archive",
+          "score": 0.35,
+          "reasons": [
+            "Сортировка +0.350"
+          ]
+        },
+        "logic": {
+          "position": 7,
+          "candidates": 7,
+          "game_id": "enrich-beacon-archive",
+          "score": 0.35,
+          "reasons": [
+            "Логика +0.350"
+          ]
+        }
+      }
+    },
+    {
+      "stage": "duplicate",
+      "snapshot_id": "6e91f632670055a7dd03398da28c3386cbc425f2ddc6e2a8004bc3d08b6534dd",
+      "changed_game_ids": [],
+      "reviews_accepted_total": 4,
+      "duplicate_reviews": 1,
+      "ignored_reviews": 0,
+      "unchanged_baseline_features": 32,
+      "feature_sha256": "7c0341c568bd8c7d95d1f02e75ed5d5e34a6cc01c9f556cf75f188f73c81281f",
+      "game_version_count": 4,
+      "evidence": {
+        "game_id": "enrich-beacon-archive",
+        "taxonomy_version": "0.2+73ab6ff64d55",
+        "synthetic": true,
+        "updated_at": "2026-12-12T10:45:00Z",
+        "aspects": [
+          {
+            "tag_id": "mechanics.matching",
+            "score": 0.615669,
+            "evidence_strength": 0.7,
+            "source_kind": "description",
+            "evidence_refs": [
+              "description:13fb4b0aaabfe0db202b8b26799352e52acfde78932305fb9f65f1a7a38b9e6c"
+            ],
+            "sentiment": null
+          },
+          {
+            "tag_id": "skills.logic",
+            "score": 0.586641,
+            "evidence_strength": 0.7,
+            "source_kind": "how_to_play",
+            "evidence_refs": [
+              "how_to_play:8d6f1de4ed42c046ad618a5de5aa81527e1b1e1098a589d6e725695aabba582f"
+            ],
+            "sentiment": null
+          },
+          {
+            "tag_id": "skills.precision",
+            "score": 0.519996,
+            "evidence_strength": 0.5,
+            "source_kind": "reviews",
+            "evidence_refs": [
+              "reviews:b4ca594b24ec3691777cc4d9ed61201c5884e52d80e15de92c5e0c1714ec9481"
+            ],
+            "sentiment": "neutral"
+          },
+          {
+            "tag_id": "actions.navigation",
+            "score": 0.535143,
+            "evidence_strength": 0.5,
+            "source_kind": "reviews",
+            "evidence_refs": [
+              "reviews:e55dad59264883cf3332c9328dce141b32f71828ae4292fa2ec7797a43bfd2bf"
+            ],
+            "sentiment": "positive"
+          },
+          {
+            "tag_id": "sessions.pause_resume",
+            "score": 0.433008,
+            "evidence_strength": 0.3,
+            "source_kind": "reviews",
+            "evidence_refs": [
+              "reviews:1cbd665ed081b7dddc5cc9e9ed16227b4b8b8afe5fdb1c0df15a89c6efd8272f",
+              "reviews:2bc00348deb528ef76e63a7f2e67f41ad442f58f1ea7e05367270242e14ffbfd"
+            ],
+            "sentiment": "mixed"
+          }
+        ],
+        "session_properties": {
+          "startup_minutes": null,
+          "round_minutes": null,
+          "can_resume": null,
+          "source_kind": null
+        },
+        "feature_version": "enrichment-v1+8993833cf92800e0282922199ae8e35e909380801a530e501621e5740707cd56"
+      },
+      "review_sentiment": {
+        "reviews:1cbd665ed081b7dddc5cc9e9ed16227b4b8b8afe5fdb1c0df15a89c6efd8272f": "positive",
+        "reviews:e55dad59264883cf3332c9328dce141b32f71828ae4292fa2ec7797a43bfd2bf": "positive",
+        "reviews:b4ca594b24ec3691777cc4d9ed61201c5884e52d80e15de92c5e0c1714ec9481": "neutral",
+        "reviews:2bc00348deb528ef76e63a7f2e67f41ad442f58f1ea7e05367270242e14ffbfd": "negative"
+      },
+      "topics": {
+        "sorting": {
+          "position": 4,
+          "candidates": 4,
+          "game_id": "enrich-beacon-archive",
+          "score": 0.35,
+          "reasons": [
+            "Сортировка +0.350"
+          ]
+        },
+        "logic": {
+          "position": 7,
+          "candidates": 7,
+          "game_id": "enrich-beacon-archive",
+          "score": 0.35,
+          "reasons": [
+            "Логика +0.350"
+          ]
+        }
+      }
+    }
+  ]
+}

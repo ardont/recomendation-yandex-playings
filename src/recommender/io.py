@@ -3,6 +3,7 @@
 import csv
 import json
 import os
+import shutil
 import tempfile
 from pathlib import Path
 
@@ -11,9 +12,15 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8-sig"))
 
 
-def read_jsonl(path):
+def iter_jsonl(path):
     with Path(path).open(encoding="utf-8-sig") as file:
-        return [json.loads(line) for line in file if line.strip()]
+        for line in file:
+            if line.strip():
+                yield json.loads(line)
+
+
+def read_jsonl(path):
+    return list(iter_jsonl(path))
 
 
 def read_source_tags(path):
@@ -37,12 +44,17 @@ def read_source_tags(path):
     return titles
 
 
-def write_jsonl(path, rows):
+def write_jsonl(path, rows, *, prefix_path=None):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=path.parent) as folder:
         staging = Path(folder) / path.name
-        with staging.open("w", encoding="utf-8") as file:
+        with staging.open("wb") as file:
+            if prefix_path is not None:
+                # Previously published snapshots already terminate each row with a newline.
+                with prefix_path.open("rb") as prefix:
+                    shutil.copyfileobj(prefix, file)
             for row in rows:
-                file.write(json.dumps(row, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n")
+                line = json.dumps(row, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+                file.write(line.encode("utf-8") + b"\n")
         os.replace(staging, path)

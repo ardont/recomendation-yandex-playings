@@ -1,0 +1,58 @@
+[
+  {
+    "game_id": "ablation-lantern-switchboard",
+    "text": "Меня раздражает пошаговый цикл, ходы идут слишком медленно.",
+    "source_ref": "https://stage7-fixture.invalid/review/lantern-switchboard",
+    "timestamp": "2026-12-13T00:05:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ablation-windway",
+    "text": "Понравилось, что быстрый темп держится весь заезд.",
+    "source_ref": "https://stage7-fixture.invalid/review/windway",
+    "timestamp": "2026-12-13T00:05:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ablation-chalk-terrace",
+    "text": "Здесь нет соревнования. Можно не торопиться между поливами.",
+    "source_ref": "https://stage7-fixture.invalid/review/chalk-terrace",
+    "timestamp": "2026-12-13T00:05:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ablation-cabinet-of-badges",
+    "text": "Сбор коллекции нравится, а сюжета нет.",
+    "source_ref": "https://stage7-fixture.invalid/review/cabinet-of-badges",
+    "timestamp": "2026-12-13T00:05:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ablation-salt-island",
+    "text": "Выбор маршрута понравился. Вождения здесь нет.",
+    "source_ref": "https://stage7-fixture.invalid/review/salt-island",
+    "timestamp": "2026-12-13T00:05:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ablation-tin-repair",
+    "text": "Сложное управление. Точность управления раздражает при мелкой подгонке.",
+    "source_ref": "https://stage7-fixture.invalid/review/tin-repair",
+    "timestamp": "2026-12-13T00:05:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ablation-paper-orbit",
+    "text": "Нет быстрого темпа, но создание по рецепту понравилось.",
+    "source_ref": "https://stage7-fixture.invalid/review/paper-orbit",
+    "timestamp": "2026-12-13T00:05:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ablation-quiet-alley",
+    "text": "Нравится размеренный темп, но нельзя продолжить после выхода.",
+    "source_ref": "https://stage7-fixture.invalid/review/quiet-alley",
+    "timestamp": "2026-12-13T00:05:00Z",
+    "synthetic": true
+  }
+]

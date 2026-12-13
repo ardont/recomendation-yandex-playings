@@ -1,0 +1,8 @@
+{
+  "catalog": "with_instruction.json",
+  "source": {
+    "kind": "synthetic",
+    "source_url": "https://stage6-demo.invalid/catalog",
+    "collected_at": "2026-12-12T10:15:00Z"
+  }
+}

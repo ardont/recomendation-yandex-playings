@@ -1,0 +1,134 @@
+[
+  {
+    "game_id": "ablation-lantern-switchboard",
+    "title": "Коммутатор фонарей",
+    "description": "Выставляйте сигнальные таблички. Место каждой определяется ограничениями о порядке и соседстве.",
+    "how_to_play": "Сначала исключите ячейки, которые нарушают хотя бы одно условие. Делайте по одному ходу.",
+    "source_tags": [
+      "turns"
+    ],
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://stage7-fixture.invalid/play/lantern-switchboard",
+    "source_url": "https://stage7-fixture.invalid/catalog/lantern-switchboard",
+    "collected_at": "2026-12-13T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ablation-windway",
+    "title": "Трасса над топью",
+    "description": "Проведите машину по извилистой насыпи в гонке против других машин.",
+    "how_to_play": "Тормозите перед поворотом. Рулём удерживайте машину на узком настиле.",
+    "source_tags": [
+      "driving",
+      "fast"
+    ],
+    "genres": [
+      "race"
+    ],
+    "launch_url": "https://stage7-fixture.invalid/play/windway",
+    "source_url": "https://stage7-fixture.invalid/catalog/windway",
+    "collected_at": "2026-12-13T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ablation-chalk-terrace",
+    "title": "Меловая терраса",
+    "description": "Выращивайте кусты на садовом участке. В начале каждого дня у вас ограничен запас воды.",
+    "how_to_play": "Распределите воду по грядкам так, чтобы её хватило до пополнения запаса.",
+    "source_tags": [
+      "resources"
+    ],
+    "genres": [
+      "strategy"
+    ],
+    "launch_url": "https://stage7-fixture.invalid/play/chalk-terrace",
+    "source_url": "https://stage7-fixture.invalid/catalog/chalk-terrace",
+    "collected_at": "2026-12-13T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ablation-cabinet-of-badges",
+    "title": "Шкаф значков",
+    "description": "Складывайте найденные значки в альбом. Завершайте наборы по сериям.",
+    "how_to_play": "Осмотрите витрины и нажмите на значок, чтобы добавить его в коллекцию.",
+    "source_tags": [
+      "collection"
+    ],
+    "genres": [
+      "casual"
+    ],
+    "launch_url": "https://stage7-fixture.invalid/play/cabinet-of-badges",
+    "source_url": "https://stage7-fixture.invalid/catalog/cabinet-of-badges",
+    "collected_at": "2026-12-13T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ablation-salt-island",
+    "title": "Карта соли",
+    "description": "Небольшие острова разрезаны приливами. Доберитесь до противоположного берега.",
+    "how_to_play": "По карте выберите маршрут через развилки. Каждая дорога идёт через разные острова.",
+    "source_tags": [
+      "coast",
+      "navigation"
+    ],
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://stage7-fixture.invalid/play/salt-island",
+    "source_url": "https://stage7-fixture.invalid/catalog/salt-island",
+    "collected_at": "2026-12-13T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ablation-tin-repair",
+    "title": "Оловянная мастерская",
+    "description": "В мастерскую приносят приборы с разболтанными соединениями.",
+    "how_to_play": "Наклоняйте деталь малым движением и выровняйте её точно по центру паза. Затем соедините детали в устройство.",
+    "source_tags": [
+      "assembly"
+    ],
+    "genres": [
+      "puzzles"
+    ],
+    "launch_url": "https://stage7-fixture.invalid/play/tin-repair",
+    "source_url": "https://stage7-fixture.invalid/catalog/tin-repair",
+    "collected_at": "2026-12-13T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ablation-paper-orbit",
+    "title": "Бумажная орбита",
+    "description": "На орбитальной станции принтер превращает заготовки в инструменты.",
+    "how_to_play": "Сверьтесь с рецептом и создайте инструмент из двух указанных деталей.",
+    "source_tags": [
+      "crafting",
+      "space"
+    ],
+    "genres": [
+      "simulator"
+    ],
+    "launch_url": "https://stage7-fixture.invalid/play/paper-orbit",
+    "source_url": "https://stage7-fixture.invalid/catalog/paper-orbit",
+    "collected_at": "2026-12-13T00:00:00Z",
+    "synthetic": true
+  },
+  {
+    "game_id": "ablation-quiet-alley",
+    "title": "Тихий переулок",
+    "description": "Вы гуляете по улицам города между дворами без таймера.",
+    "how_to_play": "Останавливайтесь между действиями и решайте в своём темпе. Если снова открыть карточку, прогулка начнётся сначала.",
+    "source_tags": [
+      "city",
+      "deliberate"
+    ],
+    "genres": [
+      "adventure"
+    ],
+    "launch_url": "https://stage7-fixture.invalid/play/quiet-alley",
+    "source_url": "https://stage7-fixture.invalid/catalog/quiet-alley",
+    "collected_at": "2026-12-13T00:00:00Z",
+    "synthetic": true
+  }
+]
