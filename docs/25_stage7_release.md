@@ -1,6 +1,6 @@
 # Stage 7. Выпуск с реальным каталогом
 
-Релиз подготовлен от `349c64d7b1db4ec2f39a947523b89db6e451f055`. Первая поставка D содержала 30 карточек. Проверенная текущая поставка содержит 500 игр и 25 жанров. У всех 500 есть векторы MiniLM размерности 384. Инструкции доступны у 436 игр, выделенные аспекты у 359. Словарь содержит 570 записей, из них 377 встречаются в текущем срезе. Все 30 прежних ID входят в новый каталог. [Исходная сборка #31](https://github.com/ardont/recomendation-yandex-playings/pull/31) · [Поставка #28](https://github.com/ardont/recomendation-yandex-playings/issues/28) · [Критерии #26](https://github.com/ardont/recomendation-yandex-playings/issues/26)
+Релиз подготовлен от `349c64d7b1db4ec2f39a947523b89db6e451f055`. Первая поставка D содержала 30 карточек. Проверенная текущая поставка содержит 500 игр и 25 жанров. У всех 500 есть векторы MiniLM размерности 384. Инструкции доступны у 436 игр, выделенные аспекты у 359. Словарь содержит 570 записей, из них 377 встречаются в текущем срезе. Все 30 прежних ID входят в новый каталог. [Исходная сборка #31](https://github.com/ardont/recomendation-yandex-playings/pull/31) · [Поставка #28](https://github.com/ardont/recomendation-yandex-playings/issues/28) · [Проверка поставки в PR #34](https://github.com/ardont/recomendation-yandex-playings/pull/34) · [Критерии #26](https://github.com/ardont/recomendation-yandex-playings/issues/26)
 
 | Артефакт | Идентификатор |
 |---|---|
