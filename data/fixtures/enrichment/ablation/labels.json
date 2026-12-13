@@ -1,0 +1,98 @@
+{
+  "version": "stage7-engineered-examples-v1",
+  "provenance": {
+    "kind": "synthetic_fixture",
+    "source_ref": "Editorial labels for eight intentionally constructed examples, authored by Codex and frozen before inference."
+  },
+  "taxonomy_version": "0.2+73ab6ff64d55",
+  "games": [
+    {
+      "game_id": "ablation-lantern-switchboard",
+      "family_id": "sign-sequencing",
+      "split": "development",
+      "aspects": {
+        "skills.logic": true,
+        "sessions.turn_based": true,
+        "actions.driving": false
+      }
+    },
+    {
+      "game_id": "ablation-windway",
+      "family_id": "marsh-driving",
+      "split": "development",
+      "aspects": {
+        "actions.driving": true,
+        "events.race": true,
+        "paces.fast": true,
+        "mechanics.construction": false
+      }
+    },
+    {
+      "game_id": "ablation-chalk-terrace",
+      "family_id": "garden-allocation",
+      "split": "development",
+      "aspects": {
+        "spaces.garden": true,
+        "mechanics.resources": true,
+        "spaces.outer_space": false,
+        "actions.jumping": false
+      }
+    },
+    {
+      "game_id": "ablation-cabinet-of-badges",
+      "family_id": "badge-collecting",
+      "split": "development",
+      "aspects": {
+        "motivation.collection": true,
+        "motivation.competition": false,
+        "skills.precision": false
+      }
+    },
+    {
+      "game_id": "ablation-salt-island",
+      "family_id": "island-navigation",
+      "split": "holdout",
+      "aspects": {
+        "spaces.coast": true,
+        "actions.navigation": true,
+        "actions.driving": false,
+        "motivation.competition": false
+      }
+    },
+    {
+      "game_id": "ablation-tin-repair",
+      "family_id": "small-appliance-repair",
+      "split": "holdout",
+      "aspects": {
+        "actions.assembly": true,
+        "skills.precision": true,
+        "mechanics.construction": false,
+        "spaces.outer_space": false
+      }
+    },
+    {
+      "game_id": "ablation-paper-orbit",
+      "family_id": "orbit-crafting",
+      "split": "holdout",
+      "aspects": {
+        "mechanics.crafting": true,
+        "mechanics.item_creation": true,
+        "spaces.outer_space": true,
+        "spaces.city": false,
+        "paces.fast": false
+      }
+    },
+    {
+      "game_id": "ablation-quiet-alley",
+      "family_id": "alley-walking",
+      "split": "holdout",
+      "aspects": {
+        "spaces.city": true,
+        "paces.deliberate": true,
+        "paces.fast": false,
+        "sessions.pause_resume": false,
+        "actions.driving": false
+      }
+    }
+  ]
+}
