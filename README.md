@@ -41,6 +41,10 @@ python -m scripts.run_stage7_release --snapshot "/absolute/path/to/snapshot" --v
 - [Проверка каталога](http://127.0.0.1:8007/api/catalog): `synthetic=false`, ID снимка совпадает с указанным выше.
 - [Одиночный подбор](http://127.0.0.1:8007/pick) · [Игровой профиль](http://127.0.0.1:8007/research/carousels) · [Аналитика реальных игр](http://127.0.0.1:8007/research/analytics?catalog=real) · [ML-исследование](http://127.0.0.1:8007/research)
 
+### Демо для защиты: три уровня истории
+
+Дополнительная [страница сравнения профилей](http://127.0.0.1:8007/assets/demo-profiles.html) использует тот же API и реальные рекомендации. Запускайте **только с отдельной БД**: `python -m scripts.run_stage7_release --snapshot "$STAGE7_SNAPSHOT" --db data/local/defense-demo.sqlite3`. Учебные истории 0/2/8 реакций не являются данными реальных людей. [Макет](docs/mockups/stage8-adaptive.html) · [Инструкция и границы доказательств](docs/29_defense_kit.md).
+
 ### Linux-контейнер (альтернативный запуск)
 
 Используйте закреплённый снимок, смонтированный только для чтения. Сначала выполните проверку, затем запуск:
