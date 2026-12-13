@@ -25,3 +25,13 @@ def test_telemetry_idempotent_and_empty(client):
     assert d["funnel"]["visits"]==1 and d["counts"]["visit_start"]==1
     assert d["open_censored_visits"]==1
     assert client.get("/api/research/product-metrics?format=csv").status_code==200
+
+def test_pick_visible_is_not_prefetch(client):
+    p=client.post("/api/profiles").json()["profile_id"]
+    base=f"/api/profiles/{p}"
+    g=client.get(base+"/next").json()["game_id"]
+    def e(i,kind,**extra):return dict(event_id=i,visit_id="v",kind=kind,surface="pick",elapsed_ms=1000,**extra)
+    assert client.post(base+"/telemetry",json=[e("start","visit_start")]).status_code==204
+    assert client.get("/api/research/product-metrics").json()["funnel"].get("visible",0)==0
+    assert client.post(base+"/telemetry",json=[e("visible","pick_visible",game_id=g)]).status_code==204
+    assert client.get("/api/research/product-metrics").json()["funnel"]["visible"]==1

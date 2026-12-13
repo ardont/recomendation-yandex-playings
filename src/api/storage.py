@@ -58,6 +58,7 @@ CREATE TABLE IF NOT EXISTS recommendation_explanations (
 CREATE TABLE IF NOT EXISTS product_telemetry (
  profile_id TEXT NOT NULL REFERENCES profiles(profile_id) ON DELETE CASCADE,
  event_id TEXT NOT NULL, visit_id TEXT NOT NULL, kind TEXT NOT NULL,
+ surface TEXT NOT NULL DEFAULT 'shelves', game_id TEXT,
  elapsed_ms REAL, duration_ms REAL, core_event_id TEXT, session_id TEXT,
  cohort TEXT NOT NULL, snapshot_id TEXT, algorithm_version TEXT NOT NULL,
  synthetic INTEGER NOT NULL,
@@ -92,6 +93,11 @@ class Store:
             columns = {row["name"] for row in db.execute("PRAGMA table_info(carousel_events)")}
             if "snapshot_id" not in columns:
                 db.execute("ALTER TABLE carousel_events ADD COLUMN snapshot_id TEXT")
+            telemetry_columns = {row["name"] for row in db.execute("PRAGMA table_info(product_telemetry)")}
+            if "surface" not in telemetry_columns:
+                db.execute("ALTER TABLE product_telemetry ADD COLUMN surface TEXT NOT NULL DEFAULT 'shelves'")
+            if "game_id" not in telemetry_columns:
+                db.execute("ALTER TABLE product_telemetry ADD COLUMN game_id TEXT")
 
     @contextmanager
     def connect(self, *, write: bool = False) -> Iterator[sqlite3.Connection]:
