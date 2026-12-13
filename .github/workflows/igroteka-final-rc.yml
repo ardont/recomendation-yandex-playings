@@ -1,0 +1,59 @@
+name: Igroteka RC checks and draft
+on:
+  push:
+    branches: [codex/igroteka-final-rc]
+    paths: [".github/workflows/igroteka-final-rc.yml"]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/demo_profiles.test.mjs
+      - run: python -m pip install -r requirements-cpu.lock -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m pytest -q
+      - run: python -m scripts.smoke_cpu
+      - run: python -m scripts.evaluate_product --output data/local/final-evaluation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-evaluation
+          path: data/local/final-evaluation
+          if-no-files-found: ignore
+  draft:
+    if: github.ref == 'refs/heads/codex/igroteka-final-rc'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create draft only; never publish or replace a tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=v1.0.0-hackathon
+          existing="$(gh release list --limit 100 --json tagName --jq '.[].tagName')"
+          if grep -Fxq "$tag" <<< "$existing"; then echo "Release already exists; no changes"; exit 1; fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            echo "Tag exists; no changes"; exit 1
+          else
+            code=$?
+            test "$code" -eq 2 || exit "$code"
+          fi
+          printf '# Draft only — mandatory acceptance blocked\nCandidate SHA: `%s`\n\n' "$GITHUB_SHA" > /tmp/igroteka-notes.md
+          cat docs/33_final_rc_report.md >> /tmp/igroteka-notes.md
+          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Игротека — кандидат, приёмка не завершена" --notes-file /tmp/igroteka-notes.md
+          gh release view "$tag" --json isDraft,tagName,targetCommitish,url

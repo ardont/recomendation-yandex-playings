@@ -375,3 +375,68 @@ def test_defense_profiles_use_real_api_and_isolated_histories(real_app, real_bro
             page.locator("#restore").click()
         page.locator(".shelf").first.wait_for()
         assert page.evaluate("localStorage.getItem('reco.product.profile')") not in profiles.values()
+
+
+def test_final_pick_three_clean_profiles_and_lost_response_recovery(real_app, real_browser):
+    base, snapshot = real_app
+    browser, expect = real_browser
+    seen = set()
+    for genre, width in ((None, 1280), ("Головоломки", 1024), ("Гонки", 390)):
+        with browser.new_context(viewport={"width": width, "height": 844}) as context:
+            local_assets_only(context, base)
+            page = context.new_page()
+            page.goto(base + "/pick")
+            expect(page.locator("#apply-genres")).to_be_enabled(timeout=15000)
+            if genre:
+                page.get_by_role("checkbox", name=genre, exact=True).check()
+            page.locator("#apply-genres").click()
+            expect(page.locator("#game-card")).to_be_visible(timeout=15000)
+            profile = page.evaluate("localStorage.getItem('reco.product.profile')")
+            assert profile and profile not in seen
+            seen.add(profile)
+            api = base + "/api/profiles/" + profile
+            first = page.locator("#game-title").inner_text()
+            pending = page.request.get(api + "/next").json()
+            assert pending["title"] == first and pending["synthetic"] is False
+            first_id = pending["game_id"]
+            envelopes = []
+            pattern = re.compile(r"/api/profiles/[^/]+/feedback$")
+
+            def lose_response(route):
+                envelopes.append(route.request.post_data_json)
+                result = route.fetch()
+                assert result.status == 204
+                route.abort("failed")
+
+            page.route(pattern, lose_response, times=1)
+            page.locator("#like").click()
+            expect(page.locator("#error-message")).to_contain_text("Сервис недоступен")
+            assert len(envelopes) == 1
+
+            def record_retry(route):
+                envelopes.append(route.request.post_data_json)
+                route.continue_()
+            page.route(pattern, record_retry, times=1)
+            page.locator("#retry").click()
+            expect(page.locator("#error-panel")).to_be_hidden()
+            expect(page.locator("#notice")).to_contain_text("Добавлено в сохранённое")
+            assert envelopes[0]["event_id"] == envelopes[1]["event_id"]
+            events = page.request.get(api + "/events").json()
+            assert sum(e["kind"] == "feedback" and e["game_id"] == first_id for e in events) == 1
+            assert first_id in {g["game_id"] for g in page.request.get(api + "/saved").json()}
+            next_game = page.request.get(api + "/next").json()
+            assert next_game["game_id"] != first_id
+            page.locator("#dislike").click()
+            expect(page.locator("#notice")).to_contain_text("Реакция учтена")
+            page.reload()
+            expect(page.locator("#game-card")).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+            dash = page.request.get(api + "/dashboard").json()
+            assert dash["permanent_counts"] == {"likes": 1, "dislikes": 1}
+            page.goto(base + "/profile")
+            expect(page.locator("#profile-summary")).to_contain_text("Постоянные: 1 лайков, 1 дизлайков")
+            expect(page.locator("#saved")).to_contain_text(first)
+            page.goto(base + "/admin")
+            expect(page.locator("#counts")).to_contain_text("Лайки")
+            expect(page.locator("#journal")).to_contain_text(first)
+            assert profile not in page.locator("#journal").inner_text()

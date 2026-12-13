@@ -317,3 +317,7 @@ dialog::backdrop { background: #100d18bf; }
   .history-item { grid-template-columns: 1fr auto; }
   .history-item strong { grid-column: 1 / -1; }
 }
+
+/* Final navigation remains usable on a narrow phone. */
+.tabs { flex-wrap: wrap; }
+@media (max-width: 720px) { .header-inner { flex-wrap: wrap; padding-block: 8px; } .tabs a { padding: 6px 8px; } }
