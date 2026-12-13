@@ -12,12 +12,14 @@ from pydantic import BaseModel
 
 from src.recommender.io import read_source_tags
 
-from .artifacts import BUNDLED_ARTIFACTS, load_artifacts
+from .artifacts import load_artifacts
+from .carousel_ranking import load_evidence
 from .carousel_analytics import router as carousel_analytics_router
 from .carousels import Carousels, router as carousel_router
 from .catalog import ROOT, Catalog, Game, NonEmpty, default_catalog_path
 from .modes import ModeRecommender, ModeSelection, ModeState
 from .ranking import Explanation
+from .release_snapshot import load_release_snapshot, snapshot_taxonomy
 from .research import ResearchReport, research_report
 from .storage import Store
 
@@ -40,6 +42,7 @@ class ProfileState(ProfileCreated, Genres):
 
 class CatalogInfo(Genres):
     synthetic: bool
+    snapshot_id: str | None = None
 
 
 class GameAction(BaseModel):
@@ -74,6 +77,7 @@ class Product:
     catalog: Catalog
     store: Store
     modes: ModeRecommender
+    snapshot_id: str | None = None
 
     def game(self, game_id: str) -> Game:
         game = self.catalog.games.get(game_id)
@@ -91,9 +95,11 @@ ProductContext = Annotated[Product, Depends(get_product)]
 router = APIRouter(prefix="/api")
 
 
-@router.get("/catalog")
+@router.get("/catalog", response_model_exclude_none=True)
 def get_catalog(product: ProductContext) -> CatalogInfo:
-    return CatalogInfo(genres=product.catalog.genres, synthetic=product.catalog.synthetic)
+    return CatalogInfo(
+        genres=product.catalog.genres, synthetic=product.catalog.synthetic, snapshot_id=product.snapshot_id,
+    )
 
 
 @router.post("/profiles", status_code=201)
@@ -184,30 +190,31 @@ def create_app(
     async def lifespan(app: FastAPI):
         snapshot_setting = os.environ.get("RECO_SNAPSHOT_PATH")
         snapshot = Path(snapshot_setting).resolve(strict=True) if snapshot_setting else None
-        snapshot_catalog = snapshot / "catalog_ml.json" if snapshot else None
-        selected_catalog = catalog_path or Path(
-            os.environ.get("RECO_CATALOG_PATH") or snapshot_catalog or default_catalog_path()
-        )
-        catalog = Catalog(selected_catalog)
-        features_path = os.environ.get("RECO_FEATURES_PATH") or (snapshot / "game_features.jsonl" if snapshot else None)
-        taxonomy_path = os.environ.get("RECO_TAXONOMY_PATH")
-        if snapshot and taxonomy_path is None:
-            snapshot_taxonomy = snapshot / "taxonomy.json"
-            taxonomy_path = snapshot_taxonomy if snapshot_taxonomy.is_file() else BUNDLED_ARTIFACTS / "taxonomy.json"
-        artifacts = load_artifacts(
-            catalog,
-            Path(features_path) if features_path else None,
-            Path(taxonomy_path) if taxonomy_path else None,
-        )
+        catalog_override = catalog_path or os.environ.get("RECO_CATALOG_PATH")
+        features_override = os.environ.get("RECO_FEATURES_PATH")
+        evidence_override = os.environ.get("RECO_EVIDENCE_PATH")
+        taxonomy_setting = os.environ.get("RECO_TAXONOMY_PATH")
+        taxonomy = Path(taxonomy_setting) if taxonomy_setting else snapshot_taxonomy(snapshot) if snapshot else None
         source_tags = os.environ.get("RECO_SOURCE_TAGS_PATH")
+        manifest_sha = os.environ.get("RECO_SNAPSHOT_MANIFEST_SHA256")
+        snapshot_id = None
+        if manifest_sha is not None:
+            if snapshot is None or any((catalog_override, features_override, evidence_override, source_tags)):
+                raise ValueError("Для закреплённого манифеста задайте RECO_SNAPSHOT_PATH и при необходимости таксономию")
+            release = load_release_snapshot(snapshot, taxonomy, manifest_sha)
+            catalog, artifacts, evidence = release.catalog, release.artifacts, release.evidence
+            snapshot_id = release.snapshot_id
+        else:
+            snapshot_catalog = snapshot / "catalog_ml.json" if snapshot else None
+            catalog = Catalog(Path(catalog_override or snapshot_catalog or default_catalog_path()))
+            features = Path(features_override) if features_override else snapshot / "game_features.jsonl" if snapshot else None
+            artifacts = load_artifacts(catalog, features, taxonomy)
+            evidence_path = Path(evidence_override) if evidence_override else snapshot / "game_evidence.jsonl" if snapshot else None
+            evidence = load_evidence(evidence_path, catalog)
         store = Store(database_path or Path(os.environ.get("RECO_DB_PATH") or DEFAULT_DB))
-        app.state.product = Product(
-            catalog, store, ModeRecommender(catalog, artifacts, read_source_tags(source_tags) if source_tags else None)
-        )
-        evidence_path = os.environ.get("RECO_EVIDENCE_PATH") or (snapshot / "game_evidence.jsonl" if snapshot else None)
-        app.state.shelves = Carousels(
-            store, app.state.product.modes, Path(evidence_path) if evidence_path else None,
-        )
+        modes = ModeRecommender(catalog, artifacts, read_source_tags(source_tags) if source_tags else None)
+        app.state.product = Product(catalog, store, modes, snapshot_id)
+        app.state.shelves = Carousels(store, modes, evidence, snapshot_id=snapshot_id)
         yield
 
     app = FastAPI(title="Во что сыграть дальше?", lifespan=lifespan)
@@ -236,6 +243,10 @@ def create_app(
     def enrichment_demo(request: Request):
         demo = request.app.state.shelves.demo
         return {"synthetic": True, "snapshots": demo.snapshots, "trace": demo.trace}
+
+    @app.get("/api/research/real-enrichment-demo")
+    def real_enrichment_demo(request: Request):
+        return request.app.state.shelves.demo.real_replay
 
     @app.get("/research/analytics", include_in_schema=False)
     def analytics():

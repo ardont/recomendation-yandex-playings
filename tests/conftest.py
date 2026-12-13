@@ -12,8 +12,8 @@ from src.api.main import create_app
 def clean_config(monkeypatch):
     for name in (
         "RECO_CATALOG_PATH", "RECO_FEATURES_PATH", "RECO_TAXONOMY_PATH", "RECO_SOURCE_TAGS_PATH",
-        "RECO_EVIDENCE_PATH", "RECO_SNAPSHOT_PATH", "RECO_ENRICHMENT_DEMO_PATH",
-        "RECO_ANALYTICS_SIMULATION_PATH",
+        "RECO_EVIDENCE_PATH", "RECO_SNAPSHOT_PATH", "RECO_SNAPSHOT_MANIFEST_SHA256", "RECO_ENRICHMENT_DEMO_PATH",
+        "RECO_ANALYTICS_SIMULATION_PATH", "RECO_STAGE7_ENRICHMENT_REPLAY",
     ):
         monkeypatch.delenv(name, raising=False)
 

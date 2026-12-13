@@ -65,7 +65,9 @@ class _NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def check_launch_urls(catalog: list[dict], *, timeout: float = 5, interval: float = 1) -> list[dict]:
+def check_launch_urls(
+    catalog: list[dict], *, timeout: float = 5, interval: float = 1, stop_on_block: bool = False,
+) -> list[dict]:
     """Make one HEAD request per URL and record reachability without following redirects."""
     opener = build_opener(_NoRedirect())
     by_url = {}
@@ -88,4 +90,6 @@ def check_launch_urls(catalog: list[dict], *, timeout: float = 5, interval: floa
         except (URLError, OSError, ValueError) as error:
             result["error"] = str(error)
         results.append(result)
+        if stop_on_block and result["status"] in {403, 429}:
+            break
     return results

@@ -1,0 +1,13 @@
+[
+  {
+    "feed_id": "explore-world",
+    "version": "1",
+    "title": "Исследовать мир",
+    "scope": "global",
+    "objective": "exploration",
+    "filters": {"topic": "explore"},
+    "weights": {"theme": 0.44, "actions": 0.20, "spaces": 0.12, "semantic": 0.12, "source_tags": 0.12},
+    "lifecycle": "global",
+    "strategy": "relevance"
+  }
+]

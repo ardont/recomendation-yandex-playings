@@ -59,6 +59,7 @@ CREATE TABLE IF NOT EXISTS carousel_events (
     game_id TEXT,
     item_position INTEGER,
     algorithm_version TEXT NOT NULL,
+    snapshot_id TEXT,
     experiment_id TEXT,
     variant TEXT,
     synthetic INTEGER NOT NULL CHECK (synthetic IN (0, 1)),
@@ -151,7 +152,7 @@ def session_row(db, profile_id, session_id, *, active=True):
     return row
 
 
-def touch_session(db, profile_id, channel, context, algorithm, synthetic):
+def touch_session(db, profile_id, channel, context, algorithm, synthetic, snapshot_id=None):
     row = db.execute(
         "SELECT * FROM carousel_sessions WHERE profile_id = ? AND channel = ? AND ended_at IS NULL",
         (profile_id, channel),
@@ -163,7 +164,8 @@ def touch_session(db, profile_id, channel, context, algorithm, synthetic):
             "UPDATE carousel_sessions SET ended_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE session_id = ?",
             (row["session_id"],),
         )
-        append(db, row, str(uuid4()), "session_end", algorithm_version=algorithm, synthetic=synthetic)
+        append(db, row, str(uuid4()), "session_end",
+               algorithm_version=algorithm, synthetic=synthetic, snapshot_id=snapshot_id)
 
     experiment, variant = None, None
     if channel == "study":
@@ -243,7 +245,7 @@ def unpack_layout(secret, token, session_id):
 def append(db, session, event_id, event_type, **attributes):
     columns = (
         "request_id", "feed_id", "feed_version", "feed_position", "game_id", "item_position",
-        "algorithm_version", "synthetic", "view", "impression_id", "parent_event_id",
+        "algorithm_version", "snapshot_id", "synthetic", "view", "impression_id", "parent_event_id",
         "reaction", "answer", "scope", "fingerprint",
     )
     db.execute(

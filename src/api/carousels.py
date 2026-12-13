@@ -1,7 +1,6 @@
 """Product carousel HTTP contract and transactional feed navigation."""
 
 import hashlib
-from pathlib import Path
 from typing import Annotated, Literal
 from uuid import uuid4
 
@@ -12,7 +11,7 @@ from src.recommender.modes import TOPICS
 
 from . import carousel_storage as history
 from .carousel_demo import EnrichmentDemo
-from .carousel_ranking import Context, ShelfRanker, load_evidence
+from .carousel_ranking import Context, ShelfRanker
 from .modes import ModeSelection
 
 ShortId = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160)]
@@ -71,13 +70,14 @@ def empty_profile():
 
 
 class Carousels:
-    def __init__(self, store, modes, evidence_path: Path | None):
+    def __init__(self, store, modes, evidence, *, snapshot_id=None):
         self.store = store
         self.modes = modes
         self.catalog = modes.catalog
-        self.evidence = load_evidence(evidence_path, self.catalog)
-        self.ranker = ShelfRanker(modes, self.evidence)
-        self.demo = EnrichmentDemo(modes)
+        self.evidence = evidence
+        self.snapshot_id = snapshot_id
+        self.ranker = ShelfRanker(modes, evidence, verified_catalog=snapshot_id is not None)
+        self.demo = EnrichmentDemo()
         self.algorithm_version = self.ranker.algorithm_version
         with self.store.connect() as db:
             self.secret = bytes.fromhex(db.execute(
@@ -96,7 +96,7 @@ class Carousels:
         with self.store.connect(write=True) as db:
             self.store.profile_row(db, profile_id)
             session = history.touch_session(
-                db, profile_id, selection.channel, context, self.algorithm_version, self.catalog.synthetic,
+                db, profile_id, selection.channel, context, self.algorithm_version, self.catalog.synthetic, self.snapshot_id,
             )
         return self.session_summary(session)
 
@@ -163,9 +163,13 @@ class Carousels:
 
     def layout(self, session, rows, *, view, request_id=None):
         request_id = request_id or str(uuid4())
+        response = {"request_id": request_id, "layout_token": None}
+        if self.snapshot_id:
+            response["snapshot_id"] = self.snapshot_id
         if session is None:
-            return {"request_id": request_id, "layout_token": None}
+            return response
         signable = {
+            "snapshot_id": self.snapshot_id,
             "request_id": request_id, "session_id": session["session_id"],
             "algorithm_version": self.algorithm_version, "view": view,
             "rows": [{
@@ -175,7 +179,8 @@ class Carousels:
                 "items": [item["game_id"] for item in row["items"]],
             } for index, row in enumerate(rows, 1)],
         }
-        return {"request_id": request_id, "layout_token": history.pack_layout(self.secret, signable)}
+        response["layout_token"] = history.pack_layout(self.secret, signable)
+        return response
 
     def browse(self, profile_id, session_id):
         with self.store.connect() as db:
@@ -243,7 +248,7 @@ class Carousels:
             "feed_id": feed_id, "feed_version": row["version"], "feed_position": row["position"],
             "game_id": game_id,
             "item_position": row["items"].index(game_id) + 1 + row["item_offset"] if game_id is not None else None,
-            "algorithm_version": layout["algorithm_version"],
+            "algorithm_version": layout["algorithm_version"], "snapshot_id": layout.get("snapshot_id"),
         }
 
     def feed_candidates(self, db, session, feed):
@@ -266,6 +271,7 @@ class Carousels:
         elif game_id not in by_id:
             raise HTTPException(409, "Карточка уже сменилась. Обновите витрину.")
         feed = {key: value for key, value in signed_row.items() if key != "items"}
+        feed["snapshot_id"] = self.snapshot_id
         history.pin(db, session["session_id"], feed, by_id.get(game_id))
 
     def card(self, profile_id, session_id):
@@ -276,7 +282,8 @@ class Carousels:
                 return None
             feed, card, key = current
             # Recalculate the same feed after feedback against the frozen session context.
-            if card is None or card["game_id"] not in self.catalog.games:
+            if card is None or card["game_id"] not in self.catalog.games or feed.get("snapshot_id") != self.snapshot_id:
+                feed["snapshot_id"] = self.snapshot_id
                 row = self.feed_candidates(db, session, feed)
                 card = row["items"][0] if row and row["items"] else None
                 if card:
@@ -305,10 +312,12 @@ class Carousels:
                 raise HTTPException(409, "Сессия завершена. Обновите витрину.")
             attributes = {
                 "algorithm_version": self.algorithm_version, "synthetic": self.catalog.synthetic,
-                "fingerprint": fingerprint, "reaction": event.reaction, "answer": event.answer,
+                "snapshot_id": self.snapshot_id, "fingerprint": fingerprint, "reaction": event.reaction, "answer": event.answer,
             }
             if event.layout_token:
                 layout = history.unpack_layout(self.secret, event.layout_token, event.session_id)
+                if layout.get("snapshot_id") != self.snapshot_id:
+                    raise HTTPException(409, "Каталог обновился. Обновите витрину.")
                 row, position = self.signed_position(layout, event.feed_id, event.game_id)
                 attributes.update(position)
                 game = self.catalog.games.get(event.game_id) if event.game_id else None
@@ -356,7 +365,7 @@ class Carousels:
                 raise HTTPException(422, "Переход не относится к этой сессии.")
         fields = (
             "request_id", "view", "feed_id", "feed_version", "feed_position", "game_id",
-            "item_position", "synthetic", "algorithm_version", "impression_id", "scope",
+            "item_position", "synthetic", "algorithm_version", "snapshot_id", "impression_id", "scope",
         )
         return {key: parent[key] for key in fields} | {"parent_event_id": parent["event_id"]}
 

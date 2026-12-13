@@ -16,7 +16,7 @@ COPY data/experiments/stage5/benchmark_snapshot.json ./data/experiments/stage5/
 COPY data/fixtures/enrichment/handoff ./data/fixtures/enrichment/handoff
 COPY data/fixtures/enrichment/demo_trace.json ./data/fixtures/enrichment/
 COPY data/fixtures/carousel_demo/game_evidence.jsonl ./data/fixtures/carousel_demo/
-COPY scripts/smoke_cpu.py scripts/smoke_carousels.py ./scripts/
+COPY scripts/smoke_cpu.py scripts/smoke_carousels.py scripts/verify_stage7_snapshot.py ./scripts/
 
 RUN mkdir /state && chown 10001:10001 /state
 USER 10001:10001
