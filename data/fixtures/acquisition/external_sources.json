@@ -2,53 +2,82 @@
   "mendeley-steam-2020-24": {
     "priority": "P1",
     "landing": "https://data.mendeley.com/datasets/jxy85cr3th/2",
-    "license": "CC BY 4.0 (dataset page; confirm applicability to selected files and use)",
+    "license": "CC BY 4.0, Hisham Abdelqader",
     "purpose": "aspect vocabulary, review sample, weak labels",
     "method": "manual_file_selection",
-    "note": "Inspect files at DOI 10.17632/jxy85cr3th.2; select games.json and bounded individual review CSVs. Do not fetch full archive by default."
+    "note": "Local HTTPS requests to the landing page and files endpoint returned 403. No file was fetched. Use the DOI landing page if access becomes available and select individual CSV files after checking advertised sizes.",
+    "doi": "10.17632/jxy85cr3th.2",
+    "reported_reviews": 31832390,
+    "reported_reviewed_games": 23107
   },
   "steam-metadata": {
     "priority": "P1",
     "landing": "https://www.kaggle.com/datasets/fronkongames/steam-games-dataset",
-    "license": "verify on Kaggle",
+    "license": "MIT (Kaggle v64 and publisher Hugging Face dataset card)",
     "purpose": "tags, descriptions, metadata; no user transfer",
     "method": "kaggle",
-    "slug": "fronkongames/steam-games-dataset"
+    "slug": "fronkongames/steam-games-dataset",
+    "license_evidence": "https://www.kaggle.com/api/v1/datasets/view/fronkongames/steam-games-dataset",
+    "kaggle_version": 64,
+    "kaggle_files_bytes": {
+      "games.csv": 526170188,
+      "games.json": 1069776900
+    },
+    "viewer_repo_id": "FronkonGames/steam-games-dataset",
+    "viewer_landing": "https://huggingface.co/datasets/FronkonGames/steam-games-dataset",
+    "viewer_revision": "3466fde01ee75553ad9cfa3f67a84f3969ae7694",
+    "viewer_split_rows": 154221
   },
   "steam-interactions": {
     "priority": "P2",
     "landing": "https://www.kaggle.com/datasets/antonkozyriev/game-recommendations-on-steam",
-    "license": "verify on Kaggle",
+    "license": "CC0 1.0 (Kaggle v28)",
     "purpose": "separate temporal recommender research",
     "method": "kaggle",
-    "slug": "antonkozyriev/game-recommendations-on-steam"
+    "slug": "antonkozyriev/game-recommendations-on-steam",
+    "license_evidence": "https://www.kaggle.com/api/v1/datasets/view/antonkozyriev/game-recommendations-on-steam",
+    "kaggle_version": 28,
+    "kaggle_files_bytes": {
+      "games.csv": 4863790,
+      "games_metadata.json": 17548605,
+      "recommendations.csv": 2023223067,
+      "users.csv": 193068018
+    },
+    "note": "Recommendations carry a binary recommendation flag, time and other interaction columns. A review text corpus is unavailable in this source. External evaluation only."
   },
   "ucsd-bundles": {
     "priority": "P1",
     "landing": "https://mcauleylab.ucsd.edu/public_datasets/data/datasets.html#steam_data",
-    "license": "verify research use and redistribution",
+    "license": "UCSD public research download with citation request; no separate redistribution terms listed",
     "purpose": "bundle co-occurrence and discovery",
     "method": "https",
     "url": "https://mcauleylab.ucsd.edu/public_datasets/data/steam/bundle_data.json.gz",
-    "file": "bundle_data.json.gz"
+    "file": "bundle_data.json.gz",
+    "license_evidence": "https://mcauleylab.ucsd.edu/public_datasets/data/datasets.html#steam_data",
+    "advertised_bytes": 92498
   },
   "ucsd-games": {
     "priority": "P1",
     "landing": "https://mcauleylab.ucsd.edu/public_datasets/data/datasets.html",
-    "license": "verify research use and redistribution",
+    "license": "UCSD public research download with citation request; no separate redistribution terms listed",
     "purpose": "game metadata and vocabulary",
     "method": "https",
     "url": "https://mcauleylab.ucsd.edu/public_datasets/data/steam/steam_games.json.gz",
-    "file": "steam_games.json.gz"
+    "file": "steam_games.json.gz",
+    "license_evidence": "https://mcauleylab.ucsd.edu/public_datasets/data/datasets.html#steam_data",
+    "advertised_bytes": 2664464
   },
   "ucsd-reviews": {
-    "priority": "P2",
+    "priority": "P1 fallback",
     "landing": "https://mcauleylab.ucsd.edu/public_datasets/data/datasets.html",
-    "license": "verify research use and redistribution",
-    "purpose": "separate text and behavioral research; raw identities stay local",
-    "method": "https",
+    "license": "UCSD public research download with citation request; no separate redistribution terms listed",
+    "purpose": "Provenance-bearing Steam review text sample for local aspect analysis",
+    "method": "steam_review_stream",
     "url": "https://mcauleylab.ucsd.edu/public_datasets/data/steam/australian_user_reviews.json.gz",
-    "file": "australian_user_reviews.json.gz"
+    "file": "australian_user_reviews.json.gz",
+    "license_evidence": "https://mcauleylab.ucsd.edu/public_datasets/data/datasets.html#steam_data",
+    "note": "Stream the source into the sampler. Author metadata is excluded from outputs.",
+    "advertised_bytes": 6935922
   },
   "yambda": {
     "priority": "P2",
@@ -57,13 +86,16 @@
     "purpose": "temporal interaction and explicit feedback only, not game ranking labels",
     "method": "hf",
     "repo_id": "yandex/yambda",
-    "file": "sequential/50m/likes.parquet"
+    "file": "sequential/50m/likes.parquet",
+    "revision": "4dcfdd370180347ac75f6ece07d76cac196e3da4",
+    "advertised_bytes": 6847183
   },
   "recsys-2025": {
     "priority": "P2",
     "landing": "https://www.recsyschallenge.com/2025/",
-    "license": "CC BY-NC 4.0 for challenge data",
+    "license": "CC BY-NC 4.0 for the Synerise dataset",
     "purpose": "methodology for behavioral profiles, not game data",
-    "method": "manual_file_selection"
+    "method": "manual_file_selection",
+    "note": "Research protocol only here. The dataset includes about 150 million page visits, about 19 million unique users, and separate purchase, cart, search and product-properties tables."
   }
 }
