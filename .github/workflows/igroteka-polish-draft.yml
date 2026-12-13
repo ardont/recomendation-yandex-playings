@@ -12,29 +12,29 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      TARGET: acc23650de7850ba0267d4c7133751054daffff4
+      TARGET: 11fb9a382047b9c9bdf1a13a1cf472862d93aa45
     steps:
       - name: Verify exact successful CI and preserve draft status
         shell: bash
         run: |
           set -euo pipefail
-          gh api "repos/$GH_REPO/actions/runs/49086325069" > /tmp/ci.json
+          gh api "repos/$GH_REPO/actions/runs/49086662641" > /tmp/ci.json
           jq -e --arg sha "$TARGET" '.head_sha==$sha and .conclusion=="success"' /tmp/ci.json
           gh api "repos/$GH_REPO/releases/480185762" > /tmp/release.json
-          jq -e '.draft==true and .published_at==null and .tag_name=="v1.0.0-hackathon" and .target_commitish=="703e3a4760446f75c196d7c92c6d5c77a9fef39f"' /tmp/release.json
+          jq -e '.draft==true and .published_at==null and (.tag_name=="v1.0.0-hackathon" or .tag_name=="untagged-4c18884989545589482c") and .target_commitish=="acc23650de7850ba0267d4c7133751054daffff4"' /tmp/release.json
           if gh api "repos/$GH_REPO/git/ref/tags/v1.0.0-hackathon" > /tmp/tag.json 2>/tmp/tag.err; then
             echo "Tag exists; refuse"; exit 1
           fi
           grep -q '404' /tmp/tag.err
           cat > /tmp/notes.md <<'EOF'
           # Draft — mandatory real acceptance blocked
-          Verified code candidate: acc23650de7850ba0267d4c7133751054daffff4
+          Verified code candidate: 11fb9a382047b9c9bdf1a13a1cf472862d93aa45
           Previous RC retained: 703e3a4760446f75c196d7c92c6d5c77a9fef39f
           Synthetic CI: 125 passed, 8 skipped, 25 subtests passed; Node 2/2; CPU smoke and fixed-pool synthetic ML reproduced.
-          PR #47 includes subsequent performance measurement tooling, separately tested. This draft intentionally pins the last confirmed candidate.
+          PR #47 latest verified candidate. CI run 49086662641: same-runner 32 synthetic games, 90 warm HTTP calls per build, p95 7.159 ms baseline / 7.223 ms candidate; not real-500 or browser latency. Historical synthetic P@5 0.333/0.600/0.600; added Recall/NDCG/MRR.
           QUICKSTART.md, DATA_SOURCES.md, METRICS.md and DEMO.md at the target commit describe launch, provenance and limitations.
           Mandatory blockers: real snapshot verification and browser checks at this SHA, live external links, approved jury delivery/access. No confirmed human pilot. No public raw catalog, personal DB, fabricated metric or stable tag.
           EOF
-          gh api -X PATCH "repos/$GH_REPO/releases/480185762" -f target_commitish="$TARGET" -f name="Игротека — проверенный кандидат, реальная приёмка ожидается" -f body="$(cat /tmp/notes.md)" -F draft=true > /tmp/updated.json
+          gh api -X PATCH "repos/$GH_REPO/releases/480185762" -f tag_name="v1.0.0-hackathon" -f target_commitish="$TARGET" -f name="Игротека — проверенный кандидат, реальная приёмка ожидается" -f body="$(cat /tmp/notes.md)" -F draft=true > /tmp/updated.json
           jq -e --arg sha "$TARGET" '.draft==true and .published_at==null and .target_commitish==$sha' /tmp/updated.json
           jq '{html_url,target_commitish,draft,published_at}' /tmp/updated.json
