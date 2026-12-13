@@ -1,0 +1,10 @@
+{
+  "source_namespace": "yandex-games",
+  "delivery_manifest_sha256": "f8fcf678d655e639baebcb0a2833420cfedd8deb707953b34dcc224c89f8becd",
+  "label_version": "yandex-agent-d-stage7-weak-v1",
+  "label_kind": "weak_ai",
+  "labels_sha256": "e2e12e0e5d19314fb5b4c9bd63e831267c981e0ac1f2aca9eb2f5db306c52c87",
+  "development_families": 6,
+  "holdout_families": 6,
+  "taxonomy_version": "0.2+73ab6ff64d55"
+}
