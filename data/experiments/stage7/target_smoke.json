@@ -65,6 +65,44 @@
     "loaded": true,
     "embedded_game_responded_200": true
   },
+  "snapshot_transition": {
+    "previous_snapshot_id": "994e851b742dc796d934ff29ea0d151a5807123cd9729c78b6db15ac9cc3249b",
+    "previous_manifest_sha256": "8edcc2e8bb192f726ff3ad929bdc5c53f5727606e0cff7284175256ee5bcabab",
+    "previous_games": 30,
+    "added_games": 470,
+    "removed_games": 0,
+    "previous_feature_rows_identical": 30,
+    "new_games_exposed_in_smoke": [
+      "191972",
+      "613761",
+      "96354"
+    ]
+  },
+  "independent_pair": {
+    "profile": {
+      "genres": [
+        "race"
+      ],
+      "likes": [
+        "437620"
+      ]
+    },
+    "pair": [
+      "257702",
+      "96751"
+    ],
+    "scores": {
+      "for-you": {
+        "257702": 0.40287454850428245,
+        "96751": 0.04054404869413052
+      },
+      "reaction": {
+        "96751": 0.7,
+        "257702": 0.3320065733938883
+      }
+    },
+    "opposite_order": true
+  },
   "public_url_status": [
     {
       "game_ids": [

@@ -44,11 +44,11 @@ Stage 6 уже сравнил базовую, Diversity, Uncertainty и Adaptive
 
 ## Воспроизведение
 
-Укажите локальный `SNAPSHOT` на расширенный снимок Agent A или D. ID снимка `0133fc274f6b2780db7b3a9b3f1fbf719c991a2956ae11c4a069bb3397dd752c`, SHA-256 манифеста `d64b7919696eba377c635204d98235d2a337836fe36a71f8563b7c8fa86b21d3`. Для Steam укажите `STEAM_PREPARED` на каталог `prepared-v2` Agent D.
+Укажите локальный `SNAPSHOT` на расширенный снимок Agent A или D. ID снимка `0133fc274f6b2780db7b3a9b3f1fbf719c991a2956ae11c4a069bb3397dd752c`, SHA-256 манифеста `d64b7919696eba377c635204d98235d2a337836fe36a71f8563b7c8fa86b21d3`. Для проверки перехода укажите `FIRST_SNAPSHOT` на снимок из 30 игр `994e851b742dc796d934ff29ea0d151a5807123cd9729c78b6db15ac9cc3249b`. Для Steam укажите `STEAM_PREPARED` на каталог `prepared-v2` Agent D.
 
 ```bash
 python -m pip install -r requirements-dev.txt -r requirements-taxonomy.txt duckdb==1.4.3
-python -m scripts.smoke_stage7_target --snapshot "$SNAPSHOT" --output .cache/stage7/smoke.json --check-urls --browser
+python -m scripts.smoke_stage7_target --snapshot "$SNAPSHOT" --previous "$FIRST_SNAPSHOT" --pair 257702 96751 --liked 437620 --output .cache/stage7/smoke.json --check-urls --browser
 python -m scripts.steam_aspects --prepared "$STEAM_PREPARED" --vocabulary data/fixtures/stage7_steam_vocabulary.json --output .cache/stage7/steam.json
 python -m scripts.evaluate_stage7 probe --snapshot "$SNAPSHOT" --plan data/experiments/stage7/target_plan.json --taxonomy-patch data/fixtures/stage7_steam_taxonomy_patch.json --output .cache/stage7/probe.json
 python -m scripts.evaluate_stage7 packet --snapshot "$SNAPSHOT" --plan data/experiments/stage7/target_plan.json --output .cache/stage7/reviewer
@@ -70,6 +70,8 @@ python -m scripts.evaluate_stage7 holdout --snapshot "$SNAPSHOT" --plan "$plan" 
 ## Проверки и инструменты
 
 На 500 карточках проверены 500 векторов MiniLM и 500 строк sidecar. У 359 игр есть рассчитанные аспекты, у 499 — исходные теги и у 436 — инструкция. Публичные карточки трёх выбранных игр вернули HTTP 200. В Chromium на мобильной ширине карточка «Уютный город» и игровой фрейм вернули HTTP 200. Локальный API обработал показ и тестовый лайк в каждом из трёх сценариев. Это проверка подключения и навигации. Результат передан Agent C.
+
+Расширенный снимок добавил 470 игр. Все 30 прежних строк признаков совпали по содержимому. «Уютный город» попал в выдачу после подключения расширенного снимка. У одного профиля `for-you` поставила Hill Car Racing выше Bubble Hit по баллам 0,403 и 0,041, а `reaction` поставила Bubble Hit выше по баллам 0,700 и 0,332. [Проверка обновления и независимости лент](../data/experiments/stage7/target_smoke.json)
 
 Код и результаты зафиксированы в `cd18b5e3aa78baeace465d339309e28789556be4`. На macOS arm64 прошли 111 тестов и 25 подтестов. Отдельно проверены CPU smoke каруселей, Product с TF-IDF fallback и offline-загрузка 500 игр в эмулируемом Linux amd64. [Коммит кода и результатов](https://github.com/ardont/recomendation-yandex-playings/commit/cd18b5e3aa78baeace465d339309e28789556be4)
 

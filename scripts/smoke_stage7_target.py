@@ -9,6 +9,8 @@ from uuid import uuid4
 from scripts.smoke_cpu import application, fetch, profile
 from scripts.stage7_protocol import create_json, load_snapshot, yandex_app
 from src.ingestion.validation import check_launch_urls
+from src.recommender.carousels import CarouselRanker
+from src.recommender.engine import RecommendationEngine
 
 
 def browser_check(base, games):
@@ -49,7 +51,38 @@ def browser_check(base, games):
                     "error": str(error).splitlines()[0]}
 
 
-def smoke(path, *, fixture=False, live_urls=False, browser=False):
+def snapshot_transition(path, snapshot, selected):
+    previous = load_snapshot(path)
+    old = {row["game_id"]: row for row in previous.features}
+    current = {row["game_id"]: row for row in snapshot.features}
+    added = current.keys() - old.keys()
+    return {"previous_snapshot_id": previous.snapshot_id, "previous_manifest_sha256": previous.manifest_hash,
+            "previous_games": len(old), "added_games": len(added), "removed_games": len(old.keys() - current.keys()),
+            "previous_feature_rows_identical": sum(current.get(key) == row for key, row in old.items()),
+            "new_games_exposed_in_smoke": sorted(added & selected)}
+
+
+def independent_pair(snapshot, pair, liked):
+    engine = RecommendationEngine(snapshot.catalog, snapshot.features)
+    ranker = CarouselRanker(engine, game_evidence=snapshot.evidence)
+    preferences = {"genres": ["race"], "likes": [liked]}
+    if len(set((*pair, liked))) != 3 or not set((*pair, liked)) <= engine.positions.keys():
+        raise ValueError("Provide three distinct catalog IDs for the pair and the liked game")
+    results = {}
+    for feed in ("for-you", "reaction"):
+        row = ranker.rank_feed(feed, preferences, {}, (), limit_items=len(snapshot.catalog))
+        items = row["items"] if row else ()
+        results[feed] = {item["game_id"]: item["score"] for item in items if item["game_id"] in pair}
+        if len(results[feed]) != 2:
+            raise ValueError(f"{feed}: both games must qualify for the feed")
+    first, second = pair
+    margins = [scores[first] - scores[second] for scores in results.values()]
+    if margins[0] * margins[1] >= 0:
+        raise ValueError("The pair did not reverse between the two independent feeds")
+    return {"profile": preferences, "pair": pair, "scores": results, "opposite_order": True}
+
+
+def smoke(path, *, fixture=False, live_urls=False, browser=False, previous=None, pair=None, liked=None):
     path = path.resolve(strict=True)
     snapshot = load_snapshot(path, fixture=fixture)
     games = {row["game_id"]: row for row in snapshot.catalog}
@@ -103,6 +136,8 @@ def smoke(path, *, fixture=False, live_urls=False, browser=False):
             "games_with_how_to_play": sum(bool(row.get("how_to_play")) for row in snapshot.catalog),
             "games_with_source_tags": sum(bool(row.get("source_tags")) for row in snapshot.catalog),
             "profiles": runs, "browser": browser_result,
+            "snapshot_transition": snapshot_transition(previous, snapshot, selected) if previous else None,
+            "independent_pair": independent_pair(snapshot, pair, liked) if pair else None,
             "public_url_status": None if url_checks is None else [
                 {key: value for key, value in result.items() if key != "url"} for result in url_checks
             ]}
@@ -115,10 +150,16 @@ def main():
     parser.add_argument("--fixture", action="store_true")
     parser.add_argument("--check-urls", action="store_true")
     parser.add_argument("--browser", action="store_true")
+    parser.add_argument("--previous", type=Path)
+    parser.add_argument("--pair", nargs=2)
+    parser.add_argument("--liked")
     args = parser.parse_args()
-    if args.fixture and (args.check_urls or args.browser):
-        parser.error("Live URL checks require an authorized Yandex snapshot")
-    create_json(args.output, smoke(args.snapshot, fixture=args.fixture, live_urls=args.check_urls, browser=args.browser))
+    if args.fixture and (args.check_urls or args.browser or args.previous):
+        parser.error("Live and snapshot transition checks require authorized Yandex snapshots")
+    if bool(args.pair) != bool(args.liked):
+        parser.error("--pair and --liked must be supplied together")
+    create_json(args.output, smoke(args.snapshot, fixture=args.fixture, live_urls=args.check_urls,
+                                   browser=args.browser, previous=args.previous, pair=args.pair, liked=args.liked))
 
 
 if __name__ == "__main__":
