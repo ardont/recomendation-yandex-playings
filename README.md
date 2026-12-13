@@ -169,12 +169,15 @@ docker run --rm --platform linux/amd64 -p 127.0.0.1:8000:8000 \
 
 ### Проверки
 
+Для проверки обязательного ML-эксперимента команда ниже сохраняет raw JSON/CSV, одинаковый пул кандидатов, фиксированный baseline, разметку и время расчёта. Это ранее использованный синтетический holdout, не новая независимая оценка на 500 играх.
+
 ```bash
 python -m pip install -r requirements-cpu.lock -r requirements-dev.txt
 python -m playwright install chromium
 python -m pytest -q
 python -m scripts.smoke_cpu
-python -m scripts.evaluate_product
+python -m scripts.evaluate_product --output data/local/final-evaluation
+node --test tests/demo_profiles.test.mjs
 ```
 
 Playwright проверяет три чистых профиля, шесть режимов, оба исследовательских экрана, повторный визит, смену жанра, исчерпание, переход к игре и сброс. В синтетическом holdout Stage 3 после пяти реакций средний Precision@5 составил 0,267 для фиксированного порядка, 0,667 для TF-IDF и жанров и 0,800 для M3–M6. [Проверки Stage 5](docs/15_submission_report.md) · [Протокол Stage 3](docs/09_recommendation_experiments.md)
