@@ -1,5 +1,7 @@
 # 16. Game Intelligence и холодный старт игры
 
+Продолжение с реальным каталогом, оценкой источников и нагрузочным прогоном описано в отчёте Stage 7. [Game Intelligence на реальном каталоге](stage7_game_enrichment.md)
+
 ## Контракт для ML и продукта
 
 В `data/fixtures/enrichment/catalog.json` одна новая синтетическая игра с ID `enrich-beacon-archive`. [Пакет импорта v0](../data/fixtures/enrichment/package.json) · [Пример sidecar с неизвестными значениями](../data/fixtures/enrichment/contract_example/game_evidence.jsonl)
