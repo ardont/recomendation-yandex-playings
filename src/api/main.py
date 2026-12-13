@@ -221,11 +221,21 @@ def create_app(
     app.include_router(router)
     app.include_router(carousel_router)
     app.include_router(carousel_analytics_router)
+    from .final_views import router as final_views_router
+    app.include_router(final_views_router)
     app.mount("/assets", StaticFiles(directory=FRONTEND), name="assets")
 
     @app.get("/", include_in_schema=False)
     def home():
         return FileResponse(FRONTEND / "shelves.html")
+
+    @app.get("/profile", include_in_schema=False)
+    def final_profile():
+        return FileResponse(FRONTEND / "profile.html")
+
+    @app.get("/admin", include_in_schema=False)
+    def final_admin():
+        return FileResponse(FRONTEND / "admin.html")
 
     @app.get("/pick", include_in_schema=False)
     def pick():
