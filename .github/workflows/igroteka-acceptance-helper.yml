@@ -1,0 +1,48 @@
+name: Acceptance helper preflight (no private data)
+on:
+  push:
+    branches: [codex/igroteka-real-acceptance]
+    paths: [.github/workflows/igroteka-acceptance-helper.yml]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Syntax, JUnit counts, strict missing snapshot refusal
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/acceptance_local.py
+          python - <<'PY'
+          import tempfile
+          from pathlib import Path
+          from scripts.acceptance_local import junit
+          with tempfile.TemporaryDirectory() as d:
+              p=Path(d)/"test.xml"
+              p.write_text('<testsuites><testsuite><testcase name="pass"/><testcase name="skip"><skipped/></testcase><testcase name="fail"><failure/></testcase></testsuite></testsuites>')
+              assert junit(p)=={"tests":3,"failed":1,"errors":0,"skipped":1,"skipped_tests":["skip"]}
+          print("JUnit counting OK")
+          PY
+          git worktree add --detach /tmp/igroteka-candidate 11fb9a382047b9c9bdf1a13a1cf472862d93aa45
+          set +e
+          python scripts/acceptance_local.py --repo /tmp/igroteka-candidate --snapshot /tmp/nonexistent-snapshot --output /tmp/acceptance-report
+          rc=$?
+          set -e
+          test "$rc" -eq 2
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('/tmp/acceptance-report/summary.json').read_text())
+          assert d['status']=='BLOCKED'
+          assert d['commit']==d['expected_commit']
+          assert d['steps']=={}
+          assert any('Missing manifest.json' in x for x in d['blockers'])
+          print('Negative path verified; no synthetic fallback')
+          PY
