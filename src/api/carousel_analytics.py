@@ -19,7 +19,7 @@ from .carousels import Shelf
 
 FIELDS = (
     "event_id", "ts", "profile_id", "session_id", "request_id", "event_type", "feed_id",
-    "feed_version", "feed_position", "game_id", "item_position", "algorithm_version",
+    "feed_version", "feed_position", "game_id", "item_position", "algorithm_version", "snapshot_id",
     "experiment_id", "variant", "synthetic", "simulated", "impression_id", "parent_event_id",
     "view", "reaction", "answer", "scope",
 )
@@ -29,7 +29,7 @@ OUTCOMES = ("launch", "confirmed")
 MIN_RATE_SAMPLE = 5
 
 
-def get_events(shelves, source):
+def collect_events(shelves, source):
     if source == "simulated":
         path = os.environ.get("RECO_ANALYTICS_SIMULATION_PATH")
         if not path:
@@ -177,16 +177,25 @@ def anonymize(rows, secret):
 
 router = APIRouter(prefix="/api/research/carousel-analytics")
 Source = Literal["observed", "simulated"]
+CatalogSource = Literal["all", "real", "synthetic"]
+
+
+def get_events(shelves, source, catalog="all"):
+    rows = collect_events(shelves, source)
+    if catalog == "all":
+        return rows
+    return [row for row in rows if bool(row["synthetic"]) == (catalog == "synthetic")]
 
 
 @router.get("")
-def analytics(shelves: Shelf, source: Source = "observed"):
-    return summary(get_events(shelves, source), source)
+def analytics(shelves: Shelf, source: Source = "observed", catalog: CatalogSource = "all"):
+    return {**summary(get_events(shelves, source, catalog), source), "catalog": catalog}
 
 
 @router.get("/export")
-def export(shelves: Shelf, source: Source = "observed", format: Literal["csv", "json"] = "csv"):
-    rows = list(anonymize(get_events(shelves, source), shelves.secret))
+def export(shelves: Shelf, source: Source = "observed", format: Literal["csv", "json"] = "csv",
+           catalog: CatalogSource = "all"):
+    rows = list(anonymize(get_events(shelves, source, catalog), shelves.secret))
     headers = {
         "Content-Disposition": f'attachment; filename="carousel-{source}.{format}"',
         "Cache-Control": "no-store",

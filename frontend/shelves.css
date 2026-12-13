@@ -122,7 +122,7 @@ select { width: 100%; min-width: 0; color: var(--ink); background: var(--surface
 .view-heading { padding-block: 24px 18px; }
 .view-heading h1 { margin-top: 6px; font-size: clamp(1.85rem, 4vw, 3rem); }
 .focus-card { display: grid; grid-template-columns: minmax(240px, .85fr) minmax(0, 1.15fr); }
-.focus-card .cover { height: 100%; min-height: 236px; }
+.focus-card .cover { width: 100%; min-width: 0; height: 100%; min-height: 236px; aspect-ratio: auto; }
 .focus-content { display: grid; align-content: center; justify-items: start; gap: 13px; padding: clamp(15px, 3vw, 33px); }
 .focus-content .why { margin: 0; }
 .focus-content > p:not(.small) { max-width: 65ch; color: var(--muted); }
@@ -157,6 +157,6 @@ select { width: 100%; min-width: 0; color: var(--ink); background: var(--surface
   .shelf-heading { flex-wrap: wrap; gap: 4px; }
   .arrow { display: none; }
   .focus-card { grid-template-columns: 1fr; }
-  .focus-card .cover { min-height: 0; height: auto; }
+  .focus-card .cover { min-height: 0; height: auto; aspect-ratio: 1.8; }
   .saved-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 }

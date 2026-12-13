@@ -77,6 +77,10 @@ class Store:
         with self.connect() as db:
             db.execute("PRAGMA journal_mode = WAL")
             db.executescript(SCHEMA)
+        with self.connect(write=True) as db:
+            columns = {row["name"] for row in db.execute("PRAGMA table_info(carousel_events)")}
+            if "snapshot_id" not in columns:
+                db.execute("ALTER TABLE carousel_events ADD COLUMN snapshot_id TEXT")
 
     @contextmanager
     def connect(self, *, write: bool = False) -> Iterator[sqlite3.Connection]:

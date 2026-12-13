@@ -237,16 +237,27 @@ class ProductCarouselFallback:
         return output[:limit_rows]
 
 
+RELEASE_DEFINITIONS = Path(__file__).with_name("release_carousels.json")
+RELEASE_ALGORITHM_VERSION = "carousel-ranker-v1+stage7-1"
+
+
 class ShelfRanker:
-    def __init__(self, modes, evidence):
+    def __init__(self, modes, evidence, *, verified_catalog=False):
         self.modes = modes
         self.evidence = evidence
         if find_spec("src.recommender.carousels") is not None:
-            from src.recommender.carousels import CarouselRanker
-            self.ranker = CarouselRanker(modes.engine, game_evidence=evidence)
+            from src.recommender.carousels import CarouselRanker, load_definitions
+
+            definitions = None
+            if verified_catalog:
+                definitions = (*load_definitions(), *load_definitions(RELEASE_DEFINITIONS))
+            self.ranker = CarouselRanker(modes.engine, definitions=definitions, game_evidence=evidence)
+        elif verified_catalog:
+            raise RuntimeError("Для проверенного снимка нужен CarouselRanker")
         else:
             self.ranker = ProductCarouselFallback(modes.engine, modes.catalog, evidence)
-        self.algorithm_version = getattr(self.ranker, "algorithm_version", "carousel-ranker-v1")
+        self.algorithm_version = (RELEASE_ALGORITHM_VERSION if verified_catalog
+                                  else getattr(self.ranker, "algorithm_version", "carousel-ranker-v1"))
 
     @lru_cache(maxsize=32)
     def genre_ranker(self, theme, apply_context):

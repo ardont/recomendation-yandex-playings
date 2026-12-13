@@ -61,16 +61,27 @@ function render(data) {
   ) : el("p", "Наблюдений в экспериментальных группах пока нет."));
 }
 
+const sourceSelect = $("metric-source");
+const catalogSelect = $("metric-catalog");
+const initialCatalog = new URLSearchParams(location.search).get("catalog");
+if (["real", "synthetic"].includes(initialCatalog)) catalogSelect.value = initialCatalog;
+
 async function refresh() {
-  const source = $("metric-source").value;
-  $("export-csv").href = `${endpoint}/export?source=${source}&format=csv`;
-  $("export-json").href = `${endpoint}/export?source=${source}&format=json`;
+  const source = sourceSelect.value;
+  const catalog = catalogSelect.value;
+  const query = new URLSearchParams({ source, catalog });
+  $("export-csv").href = `${endpoint}/export?${query}&format=csv`;
+  $("export-json").href = `${endpoint}/export?${query}&format=json`;
   try {
-    const data = await request(`${endpoint}?source=${source}`);
-    if ($("metric-source").value === source) render(data);
+    const data = await request(`${endpoint}?${query}`);
+    if (sourceSelect.value === source && catalogSelect.value === catalog) render(data);
   } catch (error) {
-    $("analytics-status").textContent = error.message;
+    if (sourceSelect.value === source && catalogSelect.value === catalog) {
+      $("analytics-status").textContent = error.message;
+    }
   }
 }
-$("metric-source").addEventListener("change", refresh);
+
+sourceSelect.addEventListener("change", refresh);
+catalogSelect.addEventListener("change", refresh);
 refresh();

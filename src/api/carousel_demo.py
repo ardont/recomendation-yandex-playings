@@ -5,10 +5,13 @@ import os
 from functools import cached_property
 from pathlib import Path
 
-from .artifacts import Artifacts, BUNDLED_ARTIFACTS, load_artifacts
+from src.recommender.io import read_json
+
+from .artifacts import Artifacts, BUNDLED_ARTIFACTS, DEMO_FEATURES, load_artifacts
 from .carousel_ranking import Context, ShelfRanker, load_evidence
 from .catalog import FIXTURES, Catalog
 from .modes import ModeRecommender
+from .release_snapshot import is_sha, load_release_snapshot
 
 STAGES = {
     "description": "Описание",
@@ -18,14 +21,17 @@ STAGES = {
 
 
 class EnrichmentDemo:
-    def __init__(self, base_modes):
-        self.base = base_modes
+    @cached_property
+    def base(self):
+        catalog = Catalog(FIXTURES / "dev_catalog.json")
+        artifacts = load_artifacts(catalog, DEMO_FEATURES, BUNDLED_ARTIFACTS / "taxonomy.json")
+        return ModeRecommender(catalog, artifacts)
 
     @cached_property
     def snapshots(self):
         configured = os.environ.get("RECO_ENRICHMENT_DEMO_PATH")
         root = Path(configured) if configured else FIXTURES / "enrichment" / "handoff"
-        if not self.base.catalog.synthetic or not root.is_dir():
+        if not root.is_dir():
             return []
         return [self.snapshot(root / key, key, label) for key, label in STAGES.items()
                 if (root / key / "catalog_ml.json").is_file()]
@@ -75,3 +81,55 @@ class EnrichmentDemo:
             return []
         result = json.loads(path.read_text(encoding="utf-8"))
         return result["stages"] if result.get("synthetic") is True else []
+
+
+    @cached_property
+    def real_replay(self):
+        configured = os.environ.get("RECO_STAGE7_ENRICHMENT_REPLAY")
+        if not configured:
+            return None
+
+        path = Path(configured)
+        report = read_json(path)
+        if report.get("synthetic") is not False or not report.get("stages"):
+            raise ValueError("Для этой демонстрации нужен журнал реальных ревизий")
+        game_id = report["game_id"]
+        root = path.parent / "store" / "snapshots"
+        steps = [(stage["step"], stage["snapshot_id"]) for stage in report["stages"]]
+        if report.get("separate_initial_upsert"):
+            first_id = steps[0][1]
+            if not is_sha(first_id):
+                raise ValueError("Недействительный ID ревизии")
+            parent = read_json(root / first_id / "manifest.json").get("parent_snapshot_id")
+            steps.insert(0, ("before", parent))
+
+        rows = []
+        title = None
+        context = Context(mood="dynamic", theme="race")
+        for step, snapshot_id in steps:
+            if not is_sha(snapshot_id):
+                raise ValueError("Недействительный ID ревизии")
+            verified = load_release_snapshot(root / snapshot_id)
+            if verified.snapshot_id != snapshot_id:
+                raise ValueError("Снимок не соответствует журналу ревизий")
+            game = verified.catalog.games.get(game_id)
+            row = {
+                "step": step, "snapshot_id": snapshot_id, "available": game is not None, "item": None,
+                "aspects": verified.evidence.get(game_id, {}).get("aspects", []),
+            }
+            if game:
+                title = game.title
+                ranker = ShelfRanker(ModeRecommender(verified.catalog, verified.artifacts), verified.evidence,
+                                     verified_catalog=True)
+                feed = ranker.rank_feed("today", "1", {}, {}, set(), context, limit_items=len(verified.catalog.games))
+                for position, item in enumerate(feed["items"] if feed else (), 1):
+                    if item["game_id"] == game_id:
+                        row["item"] = {
+                            "position": position, "candidate_count": len(feed["items"]),
+                            "score": item["score"], "contributions": item["contributions"],
+                        }
+                        break
+            rows.append(row)
+        if title is None:
+            raise ValueError("Игра отсутствует во всех ревизиях")
+        return {"game_id": game_id, "title": title, "synthetic": False, "stages": rows}

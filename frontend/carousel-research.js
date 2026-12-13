@@ -142,6 +142,23 @@ function renderSnapshots(data) {
   }
 }
 
+function renderRealEnrichment(data) {
+  if (!data) return;
+  const container = $("real-enrichment");
+  container.hidden = false;
+  container.append(el("h3", data.title),
+    el("p", "Реальные данные · «Гонки», динамичное настроение. Позиция в полной подборке «Сегодня»."));
+  const steps = { before: "До добавления", description: "Описание", instruction: "Инструкция",
+    source_tags: "Проверенные теги", reviews: "Отзывы" };
+  addTable(container, ["Этап", "Характеристики", "Позиция", "Оценка", "Расчёт"], data.stages.map((row) => [
+    steps[row.step] ?? row.step,
+    row.available ? row.aspects.map((a) => `${a.tag_id} · ${number(a.score)}`).join(", ") || "Неизвестны" : "Игры нет в снимке",
+    row.item ? `${row.item.position} из ${row.item.candidate_count}` : "Вне ленты",
+    row.item ? number(row.item.score) : "—",
+    row.item ? parts(row.item.contributions) : "—",
+  ]));
+}
+
 const profile = localStorage.getItem(profileKey);
 const session = new URLSearchParams(location.search).get("session_id") ?? sessionStorage.getItem(sessionKey);
 if (profile && session) {
@@ -150,4 +167,10 @@ if (profile && session) {
 } else $("research-status").textContent = "Откройте витрину, чтобы завести игровой профиль.";
 request("/api/research/enrichment-demo").then(renderSnapshots).catch((error) => {
   $("evidence").append(el("p", error.message));
+});
+
+request("/api/research/real-enrichment-demo").then(renderRealEnrichment).catch(() => {
+  const panel = $("real-enrichment");
+  panel.hidden = false;
+  panel.append(el("p", "Не удалось загрузить проверку реальных ревизий."));
 });

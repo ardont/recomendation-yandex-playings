@@ -9,6 +9,8 @@ const pilot = params.get("pilot");
 const channel = initialReturn?.channel ?? (params.has("study") ? "study"
   : ["single", "shelf"].includes(pilot) ? `pilot-${pilot}` : "main");
 const state = { profileId: localStorage.getItem(profileKey), session: null, catalog: null, data: null, busy: false };
+let renderedView;
+let navigationPending = false;
 const profilePath = () => `/api/profiles/${state.profileId}`;
 const profileCall = (route, options) => request(profilePath() + route, options);
 const query = () => `session_id=${state.session.session_id}`;
@@ -115,6 +117,10 @@ async function interact(fn, control = null) {
   } finally {
     state.busy = false;
     if (control?.isConnected) control.disabled = false;
+    if (navigationPending) {
+      navigationPending = false;
+      if (renderedView !== view()) await interact(refresh);
+    }
   }
 }
 
@@ -368,7 +374,10 @@ async function refresh() {
     renderFocus(state.data);
   } else if (target === "saved") await renderSaved();
   else await renderHistory();
-  $(`${target}-view`).hidden = false;
+  if (target === view()) {
+    $(`${target}-view`).hidden = false;
+    renderedView = target;
+  }
 }
 
 async function openFeed(row, layout, gameId = null) {
@@ -433,13 +442,16 @@ async function init() {
   $("context-form").hidden = isPilot;
   $("onboarding").hidden = isPilot;
   await selectContext(channel.startsWith("pilot-") && !initialReturn ? { goal: "solve" } : null);
-  $("onboarding").open = !localStorage.getItem(editorKey()) && !profile.genres?.length;
+  $("onboarding").open = !catalog.snapshot_id && !localStorage.getItem(editorKey()) && !profile.genres?.length;
   if (initialReturn) switchView(initialReturn.view, true);
   await refresh();
   await restoreAfterLaunch();
 }
 
-window.addEventListener("popstate", () => interact(refresh));
+window.addEventListener("popstate", () => {
+  if (state.busy) navigationPending = true;
+  else interact(refresh);
+});
 window.addEventListener("pageshow", (page) => {
   if (page.persisted && state.session) interact(restoreAfterLaunch);
 });
