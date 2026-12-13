@@ -418,3 +418,31 @@ def test_integrated_carousel_research_and_analytics_in_browser(browser, url):
         expect(page.get_by_role("cell", name="Переход", exact=True)).to_be_visible()
         page.get_by_label("Источник").select_option("simulated")
         expect(page.get_by_text("В выбранном источнике пока нет событий.")).to_be_visible()
+
+def test_local_profile_switch_and_visit_metrics(browser, url):
+    with browser.new_context(viewport={"width": 1280,"height": 900}) as context:
+        page=context.new_page()
+        page.goto(url)
+        expect(page.locator(".tile").first).to_be_visible()
+        first=page.evaluate("localStorage.getItem('reco.product.profile')")
+        page.locator(".tile").first.get_by_role("button",name="Нравится").click()
+        expect(page.get_by_text("Реакция учтена. Подбор обновлён.")).to_be_visible()
+        page.locator("#profile-menu summary").click()
+        page.get_by_role("button",name="+ Новый чистый профиль").click()
+        page.wait_for_function("(old) => localStorage.getItem('reco.product.profile') !== old",arg=first)
+        expect(page.locator(".tile").first).to_be_visible()
+        second=page.evaluate("localStorage.getItem('reco.product.profile')")
+        assert first != second
+        assert page.request.get(url+"/api/profiles/"+first+"/saved").json()
+        assert page.request.get(url+"/api/profiles/"+second+"/saved").json()==[]
+        page.locator("#profile-menu summary").click()
+        page.get_by_role("button",name="Гость 1",exact=True).click()
+        page.wait_for_function("(old) => localStorage.getItem('reco.product.profile') === old",arg=first)
+        expect(page.locator(".tile").first).to_be_visible()
+        page.wait_for_function("""async () => {
+          const d=await (await fetch('/api/research/product-metrics')).json();
+          return (d.counts.feedback||0)>=1 && d.funnel.visits>=2;
+        }""",timeout=15000)
+        page.goto(url+"/admin")
+        expect(page.get_by_role("heading",name="Воронка и время поиска")).to_be_visible()
+        expect(page.locator("#product-metrics")).to_contain_text("Завершённые:")

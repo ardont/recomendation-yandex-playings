@@ -1,0 +1,38 @@
+name: Igroteka polish regression (synthetic)
+on:
+  push:
+    branches: [codex/igroteka-final-polish]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git rev-parse HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/demo_profiles.test.mjs
+      - run: python -m pip install -r requirements-cpu.lock -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m pytest -q | tee /tmp/igroteka-pytest.txt
+        shell: bash
+      - run: python -m scripts.smoke_cpu
+        if: always()
+      - run: python -m scripts.evaluate_product --output data/local/final-evaluation
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: polish-synthetic-reports
+          path: |
+            /tmp/igroteka-pytest.txt
+            data/local/final-evaluation
+          if-no-files-found: warn

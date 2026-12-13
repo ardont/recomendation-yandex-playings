@@ -18,4 +18,4 @@ function render(){if(!root)return;const profiles=all(), active=localStorage.getI
  menu.append(button("Завершить текущий визит",async()=>{finishVisit();status.textContent="Визит завершён. Новый поиск начнётся после обновления.";}));
  const link=el("a","Демо-профили 0 / 2 / 8");link.href="/assets/demo-profiles.html";menu.append(link,status);details.append(summary,menu);root.replaceChildren(details);
 }
-if(root){render();window.addEventListener("igroteka:profile-ready",render);window.addEventListener("storage",e=>{if(e.key===profileKey)location.reload();else if(e.key==="reco.defense.profiles.v1")render();});}
+if(root){render();window.addEventListener("igroteka:profile-ready",render);window.addEventListener("storage",e=>{if(e.key===profileKey){finishVisit();location.reload();}else if(e.key==="reco.defense.profiles.v1")render();});}

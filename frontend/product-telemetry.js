@@ -10,7 +10,7 @@ export function beginVisit(profileId,synthetic){
  if(!profileId)return;
  const t=clock(),saved=read(key,null);
  if(saved?.profileId===profileId&&t>=saved.started&&t-saved.last<idle&&!saved.ended){current=saved;}
- else {current={profileId,synthetic,cohort:cohort(profileId,synthetic),id:uuid(),started:Math.min(t,performance.timeOrigin),last:t,once:[]};}
+ else {current={profileId,synthetic,cohort:cohort(profileId,synthetic),id:uuid(),started:saved?.profileId===profileId?t:Math.min(t,performance.timeOrigin),last:t,once:[]};}
  write(key,current);telemetry("visit_start",{},true);void flush();
 }
 export function telemetry(kind,fields={},once=false){
@@ -24,8 +24,9 @@ export function telemetry(kind,fields={},once=false){
  const q=read(qkey,[]);q.push({profileId:current.profileId,row});write(qkey,q.slice(-256));
  if(["visit_start","visit_end","core_link","launch_dispatch"].includes(kind))void flush();
 }
-export function linkCore(context,eventId){if(current?.profileId!==context.profileId||!eventId)return;telemetry("core_link",{core_event_id:eventId,session_id:context.sessionId});}
-export function finishVisit(){if(!current||current.ended)return;telemetry("visit_end");current.ended=true;write(key,current);void flush();}
+export function captureCore(profileId,sessionId){return {profileId,sessionId,visitId:current?.id,elapsed:current?clock()-current.started:null};}
+export function linkCore(context,eventId){if(current?.profileId!==context.profileId||current?.id!==context.visitId||!eventId)return;telemetry("core_link",{core_event_id:eventId,session_id:context.sessionId,elapsed_ms:Number.isFinite(context.elapsed)&&context.elapsed>=0&&context.elapsed<=86400000?context.elapsed:null});}
+export function finishVisit(){if(!current)current=read(key,null);if(!current||current.ended)return;telemetry("visit_end");current.ended=true;write(key,current);void flush();}
 async function flush(){
  if(busy)return;const q=read(qkey,[]);if(!q.length)return;busy=true;
  const id=q[0].profileId,rows=q.filter(x=>x.profileId===id).slice(0,32).map(x=>x.row);

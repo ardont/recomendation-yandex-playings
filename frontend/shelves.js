@@ -1,4 +1,4 @@
-import { beginVisit, telemetry, linkCore, finishVisit } from "./product-telemetry.js";
+import { beginVisit, telemetry, linkCore, finishVisit, captureCore } from "./product-telemetry.js";
 import { genreLabel } from "./genres.js";
 import { byId as $, element as el, gameReasons, profileKey, request, sessionKey, uuid } from "./shelf-shared.js";
 
@@ -45,7 +45,7 @@ const labels = {
 };
 
 function event(kind, fields = {}, layout = null, eventId = uuid()) {
-  const visitContext = {profileId:state.profileId, sessionId:state.session.session_id};
+  const visitContext = captureCore(state.profileId,state.session.session_id);
   return profileCall("/events", {
     method: "POST", keepalive: true,
     body: {
