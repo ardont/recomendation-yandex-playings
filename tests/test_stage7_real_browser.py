@@ -335,3 +335,43 @@ def test_real_enrichment_uses_verified_revisions_and_actual_rank(real_app, real_
         expect(panel.get_by_role("heading", name=replay["title"])).to_be_visible(timeout=12000)
         expect(panel.get_by_text("Игры нет в снимке", exact=True)).to_be_visible()
         expect(panel.get_by_text("Вклады", exact=True)).to_be_visible()
+
+
+def test_defense_profiles_use_real_api_and_isolated_histories(real_app, real_browser):
+    base, snapshot = real_app
+    browser, expect = real_browser
+    with browser.new_context(viewport={"width": 390, "height": 844}) as context:
+        local_assets_only(context, base)
+        page = context.new_page()
+        page.goto(base + "/assets/demo-profiles.html")
+        expect(page.locator("#prepare")).to_be_enabled(timeout=15000)
+        page.on("dialog", lambda dialog: dialog.accept())
+        page.locator("#prepare").click()
+        expect(page.locator("#status")).to_contain_text("Готово", timeout=60000)
+        stored = page.evaluate("JSON.parse(localStorage.getItem('reco.defense.profiles.v1'))")
+        assert stored["snapshot"] == snapshot.snapshot_id
+        profiles = stored["profiles"]
+        assert len(set(profiles.values())) == 3
+        for key, counts in (("cold", (0, 0)), ("warm", (1, 1)), ("established", (6, 2))):
+            api = base + "/api/profiles/" + profiles[key]
+            profile = page.request.get(api).json()
+            assert profile["genres"] == ([] if key == "cold" else ["race"])
+            events = page.request.get(api + "/events").json()
+            assert tuple(sum(e["kind"] == "feedback" and e["reaction"] == signal for e in events)
+                         for signal in ("like", "dislike")) == counts
+            actual = page.request.get(api + "/carousels").json()
+            assert actual["snapshot_id"] == snapshot.snapshot_id and actual["carousels"]
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        page.locator(".profile").nth(1).get_by_role("button", name="Сравнить").click()
+        expect(page.locator("#preview-title")).to_contain_text("Тёплый")
+        assert page.locator("#rows .game").count() > 0
+        with page.expect_navigation():
+            page.locator(".profile").nth(1).get_by_role("button", name="Открыть витрину").click()
+        page.locator(".shelf").first.wait_for()
+        assert page.evaluate("localStorage.getItem('reco.product.profile')") == profiles["warm"]
+        page.goto(base + "/assets/demo-profiles.html")
+        expect(page.locator("#restore")).to_be_enabled()
+        with page.expect_navigation():
+            page.locator("#restore").click()
+        page.locator(".shelf").first.wait_for()
+        assert page.evaluate("localStorage.getItem('reco.product.profile')") not in profiles.values()
