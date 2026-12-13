@@ -117,5 +117,6 @@ def carousel_benchmark():
     with (directory / "by_profile.csv").open(encoding="utf-8", newline="") as stream:
         by_profile = list(csv.DictReader(stream))
     return {"source": "historical_synthetic_stage6", "synthetic": True,
-            "holdout_previously_used": True, "profiles": len({r["case"] for r in by_profile}),
+            "holdout_previously_used": True, "profiles": len({r["case"] for r in by_profile if not r["case"].startswith("session-")}),
+            "session_cases": len({r["case"] for r in by_profile if r["case"].startswith("session-")}),
             "summary": summary, "by_profile": by_profile}

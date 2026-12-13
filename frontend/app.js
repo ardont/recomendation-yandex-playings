@@ -1,3 +1,4 @@
+import { beginVisit, telemetry, linkCore, captureCore, finishVisit } from "./product-telemetry.js";
 import { genreLabel } from "./genres.js";
 
 const byId = (id) => document.getElementById(id);
@@ -42,6 +43,7 @@ function rememberProfile(profileId) {
   state.profileId = profileId;
   if (profileId) localStorage.setItem(profileKey, profileId);
   else localStorage.removeItem(profileKey);
+  window.dispatchEvent(new Event("igroteka:profile-ready"));
 }
 
 async function request(path, method = "GET", data = undefined) {
@@ -189,6 +191,20 @@ function renderExplanation(recommendation) {
   explanationLine("recommendation-change", changeText);
 }
 
+let visibleTimer, visibleObserver;
+function observePick(gameId){
+  clearTimeout(visibleTimer);visibleObserver?.disconnect();
+  const node=byId("game-card");
+  visibleObserver=new IntersectionObserver(entries=>{
+    clearTimeout(visibleTimer);
+    if(entries.some(e=>e.intersectionRatio>=.5)&&document.visibilityState==="visible"){
+      visibleTimer=setTimeout(()=>{if(document.visibilityState==="visible"&&state.game?.game_id===gameId&&currentView()==="pick"&&!node.hidden){telemetry("pick_visible",{game_id:gameId},true);visibleObserver.disconnect();}},500);
+    }
+  },{threshold:[.5]});
+  visibleObserver.observe(node);
+  requestAnimationFrame(()=>{if(document.visibilityState==="visible"&&currentView()==="pick"&&!node.hidden)telemetry("first_cards_ready",{},true);});
+}
+document.addEventListener("visibilitychange",()=>{clearTimeout(visibleTimer);if(document.visibilityState==="visible"&&state.game)observePick(state.game.game_id);});
 function renderGame(game) {
   byId("game-title").textContent = game.title;
   byId("game-description").textContent = game.description;
@@ -303,7 +319,7 @@ function render() {
     : "Измените настройки режима или вернитесь к общим интересам.";
   byId("leave-mode").hidden = general;
   byId("layout").classList.toggle("before-start", !state.started);
-  if (state.game && state.game !== renderedGame) renderGame(state.game);
+  if (state.game && state.game !== renderedGame) {renderGame(state.game);observePick(state.game.game_id);}
   renderedGame = state.game;
   const duration = state.game?.session_minutes;
   const durationText = duration != null ? "Длительность партии — " + duration + " мин."
@@ -329,6 +345,7 @@ async function perform(action) {
   try {
     await action();
   } catch (error) {
+    telemetry("ui_error");
     state.retry = [404, 409].includes(error.status) ? hydrate : action;
     byId("error-message").textContent = error.message;
     byId("error-panel").hidden = false;
@@ -353,7 +370,9 @@ async function loadCurrentView() {
     state.history = await request(profileApi() + "/events");
     renderHistory(state.history);
   } else {
+    const started=performance.now();
     state.game = await request(profileApi() + "/next");
+    telemetry("api_pick",{duration_ms:performance.now()-started});
     state.history = null;
   }
 }
@@ -380,6 +399,7 @@ async function hydrate() {
       rememberProfile(null);
     }
   }
+  if(profile){beginVisit(state.profileId,state.catalog.synthetic,"pick");if(!profile.started)telemetry("onboarding_start",{},true);}
   state.genres = profile?.genres || [];
   state.started = profile?.started || false;
   state.game = undefined;
@@ -400,11 +420,14 @@ function feedback(reaction) {
   if (!state.game || state.busy) return;
   const data = { game_id: state.game.game_id, reaction, event_id: crypto.randomUUID() };
   perform(async () => {
+    const start=performance.now(),link=captureCore(state.profileId,null);
     await request(profileApi() + "/feedback", "POST", data);
+    linkCore(link,data.event_id);
     state.game = undefined;
     state.history = null;
     await loadSaved();
     await loadCurrentView();
+    telemetry("reaction_refresh",{duration_ms:performance.now()-start});
     byId("notice").textContent = reaction === "like" ? "Добавлено в сохранённое." : "Реакция учтена.";
   }).then(() => {
     if (state.game && currentView() === "pick" && !state.retry) byId("game-title").focus();
@@ -415,7 +438,10 @@ function launch(game) {
   if (!game || state.busy) return;
   const data = { game_id: game.game_id, event_id: crypto.randomUUID() };
   perform(async () => {
+    const start=performance.now(),link=captureCore(state.profileId,null);
     const result = await request(profileApi() + "/launch", "POST", data);
+    linkCore(link,data.event_id);
+    telemetry("launch_dispatch",{duration_ms:performance.now()-start});
     state.history = null;
     location.assign(browserUrl(result.launch_url));
   });
@@ -430,9 +456,12 @@ byId("genre-form").addEventListener("submit", (event) => {
     if (!state.profileId) {
       const profile = await request("/profiles", "POST");
       rememberProfile(profile.profile_id);
+      beginVisit(state.profileId,state.catalog.synthetic,"pick");
+      telemetry("onboarding_start",{},true);
     }
     const selection = await request(profileApi() + "/genres", "PUT", { genres });
     state.genres = selection.genres;
+    if(!wasStarted)telemetry(genres.length?"onboarding_complete":"onboarding_skip",{},true);
     state.started = true;
     state.game = undefined;
     renderGenreOptions();
@@ -529,7 +558,7 @@ byId("dislike").addEventListener("click", () => feedback("dislike"));
 byId("like").addEventListener("click", () => feedback("like"));
 byId("launch").addEventListener("click", () => launch(state.game));
 byId("retry").addEventListener("click", () => {
-  if (state.retry) perform(state.retry);
+  if (state.retry) {telemetry("retry");perform(state.retry);}
 });
 
 const resetDialog = byId("reset-dialog");
@@ -541,6 +570,7 @@ resetDialog.addEventListener("close", () => {
   if (resetDialog.returnValue !== "reset") return;
   perform(async () => {
     await request(profileApi() + "/reset", "POST");
+    finishVisit();beginVisit(state.profileId,state.catalog.synthetic,"pick");
     state.genres = [];
     state.saved = [];
     state.game = undefined;

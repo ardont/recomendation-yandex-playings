@@ -218,11 +218,29 @@ def create_app(
         yield
 
     app = FastAPI(title="Во что сыграть дальше?", lifespan=lifespan)
+    # Research/admin only on loopback. TestClient bypass for injected test database.
+    @app.middleware("http")
+    async def local_research_only(request: Request, call_next):
+        path = request.url.path
+        if path == "/admin" or path.startswith("/research") or path.startswith("/api/research"):
+            host = request.url.hostname
+            client = request.client.host if request.client else ""
+            testing = database_path is not None and client == "testclient" and host == "testserver"
+            loopback = client in {"127.0.0.1", "::1"} and host in {"127.0.0.1", "::1", "localhost"}
+            forwarded = any(k in request.headers for k in ("forwarded","x-forwarded-for","x-forwarded-host"))
+            if not testing and (not loopback or forwarded):
+                return Response(status_code=403)
+        response = await call_next(request)
+        if path.startswith("/api/") or path == "/admin":
+            response.headers["Cache-Control"] = "no-store"
+        return response
     app.include_router(router)
     app.include_router(carousel_router)
     app.include_router(carousel_analytics_router)
     from .final_views import router as final_views_router
     app.include_router(final_views_router)
+    from .product_metrics import router as product_metrics_router
+    app.include_router(product_metrics_router)
     app.mount("/assets", StaticFiles(directory=FRONTEND), name="assets")
 
     @app.get("/", include_in_schema=False)
