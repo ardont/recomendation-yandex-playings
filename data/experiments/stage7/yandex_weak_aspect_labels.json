@@ -1,0 +1,154 @@
+{
+  "version": "yandex-agent-d-stage7-weak-v1",
+  "taxonomy_version": "0.2+73ab6ff64d55",
+  "provenance": {
+    "kind": "weak_ai",
+    "source_ref": "Agent D first-30 authorized catalog; Codex editorial labels from description, instructions and source tags. One pass before these models were scored. No gameplay observation. Families manually checked by title/franchise among selected cards."
+  },
+  "games": [
+    {
+      "game_id": "354517",
+      "family_id": "family-01",
+      "split": "development",
+      "aspects": {
+        "mechanics.matching": true,
+        "mechanics.item_creation": true,
+        "motivation.narrative": true,
+        "motivation.progression": true,
+        "actions.driving": false
+      }
+    },
+    {
+      "game_id": "209464",
+      "family_id": "family-02",
+      "split": "development",
+      "aspects": {
+        "actions.exploration": true,
+        "skills.timing": true,
+        "motivation.competition": true,
+        "mechanics.construction": false
+      }
+    },
+    {
+      "game_id": "416027",
+      "family_id": "family-03",
+      "split": "development",
+      "aspects": {
+        "actions.assembly": true,
+        "mechanics.item_creation": true,
+        "motivation.competition": true,
+        "mechanics.crafting": null,
+        "actions.jumping": false
+      }
+    },
+    {
+      "game_id": "435473",
+      "family_id": "family-04",
+      "split": "development",
+      "aspects": {
+        "actions.jumping": true,
+        "motivation.collection": true,
+        "motivation.progression": true,
+        "actions.driving": false
+      }
+    },
+    {
+      "game_id": "271135",
+      "family_id": "family-05",
+      "split": "development",
+      "aspects": {
+        "mechanics.construction": true,
+        "mechanics.resources": true,
+        "motivation.progression": true,
+        "spaces.city": true,
+        "actions.driving": false
+      }
+    },
+    {
+      "game_id": "313463",
+      "family_id": "family-06",
+      "split": "development",
+      "aspects": {
+        "actions.driving": true,
+        "events.race": true,
+        "motivation.progression": true,
+        "motivation.competition": true,
+        "mechanics.construction": false
+      }
+    },
+    {
+      "game_id": "460820",
+      "family_id": "family-07",
+      "split": "holdout",
+      "aspects": {
+        "mechanics.matching": true,
+        "motivation.narrative": true,
+        "motivation.progression": true,
+        "skills.logic": null,
+        "actions.driving": false
+      }
+    },
+    {
+      "game_id": "274415",
+      "family_id": "family-08",
+      "split": "holdout",
+      "aspects": {
+        "actions.driving": true,
+        "skills.precision": true,
+        "motivation.competition": true,
+        "events.race": null,
+        "mechanics.construction": false
+      }
+    },
+    {
+      "game_id": "559934",
+      "family_id": "family-09",
+      "split": "holdout",
+      "aspects": {
+        "mechanics.construction": true,
+        "mechanics.resources": true,
+        "mechanics.tuning": true,
+        "skills.precision": true,
+        "actions.driving": false,
+        "sessions.pause_resume": null
+      }
+    },
+    {
+      "game_id": "644034",
+      "family_id": "family-10",
+      "split": "holdout",
+      "aspects": {
+        "skills.timing": true,
+        "actions.jumping": true,
+        "motivation.collection": true,
+        "motivation.progression": true,
+        "actions.driving": false
+      }
+    },
+    {
+      "game_id": "185757",
+      "family_id": "family-11",
+      "split": "holdout",
+      "aspects": {
+        "actions.assembly": true,
+        "actions.driving": true,
+        "events.race": true,
+        "mechanics.tuning": true,
+        "sessions.pause_resume": null,
+        "actions.jumping": false
+      }
+    },
+    {
+      "game_id": "205827",
+      "family_id": "family-12",
+      "split": "holdout",
+      "aspects": {
+        "mechanics.construction": true,
+        "mechanics.item_creation": true,
+        "motivation.competition": true,
+        "spaces.coast": true,
+        "actions.driving": false
+      }
+    }
+  ]
+}

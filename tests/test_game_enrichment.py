@@ -14,6 +14,8 @@ from src.enrichment.pipeline import update_snapshot
 from src.ingestion.catalog import CatalogError
 from src.recommender.engine import RecommendationEngine
 from src.recommender.io import read_json, read_jsonl
+from src.recommender.prepare import prepare
+from src.taxonomy.scoring import encode_prototypes
 
 
 FIXTURES = Path(__file__).resolve().parents[1] / "data/fixtures/enrichment"
@@ -91,6 +93,28 @@ class SnapshotTests(unittest.TestCase):
         ]
         self.assertEqual(changed["previous_feature_version"], original["feature_version"])
         self.assertNotEqual(original["content_sha256"], changed["content_sha256"])
+        self.assertTrue((revised.snapshot / "source_revisions.jsonl").read_bytes().startswith(
+            (first.snapshot / "source_revisions.jsonl").read_bytes()
+        ))
+
+    def test_batch_preparation_reuses_taxonomy_prototypes(self):
+        exemplar, = read_json(FIXTURES / "catalog.json")
+        games = [{**exemplar, "game_id": f"game-{index}"} for index in range(7)]
+        self._write("batch.json", games)
+        manifest = read_json(FIXTURES / "package.json")
+        package = self._write("batch-package.json", {**manifest, "catalog": "batch.json"})
+        with (
+            patch("src.enrichment.pipeline.CHANGED_BATCH_SIZE", 3),
+            patch("src.enrichment.pipeline.encode_prototypes", wraps=encode_prototypes) as prototypes,
+            patch("src.enrichment.pipeline.prepare", wraps=prepare) as prepare_batches,
+        ):
+            result = self._apply(package=package)
+        prototypes.assert_called_once()
+        self.assertEqual([len(call.args[0]) for call in prepare_batches.call_args_list], [3, 3, 1])
+        self.assertEqual(
+            [row["game_id"] for row in read_jsonl(result.snapshot / "game_features.jsonl")],
+            [row["game_id"] for row in games],
+        )
 
     def test_reviews_conflict_deduplication_and_unknowns(self):
         self._apply(package=FIXTURES / "package.json")

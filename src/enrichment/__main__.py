@@ -12,6 +12,7 @@ from huggingface_hub.errors import LocalEntryNotFoundError
 from src.ingestion.catalog import CatalogError
 from src.taxonomy.embeddings import MiniLMEncoder
 
+from .evidence import ASPECT_METHODS
 from .pipeline import update_snapshot
 
 
@@ -25,6 +26,7 @@ def main():
     parser.add_argument("--session-annotations", type=Path, help="Local array of session properties")
     parser.add_argument("--output-dir", type=Path, default=Path("data/raw/enrichment"))
     parser.add_argument("--taxonomy", type=Path, default=TAXONOMY)
+    parser.add_argument("--aspect-method", choices=ASPECT_METHODS, default="minilm")
     parser.add_argument("--cache", type=Path, default=Path(".cache/taxonomy/embeddings.sqlite"))
     parser.add_argument("--download-model", action="store_true", help="Allow downloading only the pinned MiniLM files")
     args = parser.parse_args()
@@ -35,6 +37,7 @@ def main():
             args.output_dir, taxonomy_path=args.taxonomy,
             encoder_factory=lambda: MiniLMEncoder(args.cache, offline=not args.download_model),
             package=args.package, reviews_path=args.reviews, sessions_path=args.session_annotations,
+            aspect_method=args.aspect_method,
         )
     except LocalEntryNotFoundError:
         print("Pinned MiniLM weights are unavailable locally. Prepare them with --download-model.", file=sys.stderr)

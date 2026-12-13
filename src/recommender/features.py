@@ -126,7 +126,8 @@ def build_blocks(catalog, rows, source_dictionary=None):
     source_rows, taxonomy_rows = [], []
     groups = defaultdict(list)
     for game, row in zip(catalog, rows, strict=True):
-        raw_tags = game.get("source_tags") or ()
+        # catalog_ml.json projects source_tags to titles and keeps original IDs separately.
+        raw_tags = game.get("source_tag_ids", game.get("source_tags")) or ()
         if source_dictionary is not None:
             sources = {key: source_dictionary[key] for key in raw_tags if key in source_dictionary}
         elif "source_tag_titles" in row:
@@ -135,8 +136,9 @@ def build_blocks(catalog, rows, source_dictionary=None):
                 if key in raw_tags and isinstance(title, str) and title.strip()
             }
         else:
-            # The earlier v0 catalog stores displayed tag names in source_tags.
-            sources = {key: key for key in raw_tags if key.strip() and key.casefold() != "synthetic"}
+            # Earlier v0 fixtures and the NLP projection can supply displayed names directly.
+            displayed = game.get("source_tags") or ()
+            sources = {key: key for key in displayed if key.strip() and key.casefold() != "synthetic"}
         source_titles.update(sources)
         source_rows.append(sources)
 

@@ -2,7 +2,7 @@
 
 import os
 from dataclasses import dataclass
-from hashlib import sha256
+from hashlib import file_digest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -13,16 +13,18 @@ from src.ingestion.dataset_stats import catalog_for_ml
 from src.ingestion.export import _write_json
 from src.ingestion.source_package import import_source_package
 from src.ingestion.validation import MIN_REAL_GAMES, validate_real_catalog
-from src.recommender.io import read_json, read_jsonl, write_jsonl
+from src.recommender.io import iter_jsonl, read_json, read_jsonl, write_jsonl
 from src.recommender.prepare import prepare
 from src.taxonomy.embeddings import MODEL_VERSION
 from src.taxonomy.induction import json_hash, validate_seed
+from src.taxonomy.scoring import encode_prototypes
 
-from .evidence import build_aspects
+from .evidence import ASPECT_METHODS, build_aspects
+from .phrases import AspectPhrases
 from .sources import evidence_sources, review_updates, session_properties, session_updates, updated_at
 
 
-ALGORITHM_VERSION = "enrichment-v1"
+CHANGED_BATCH_SIZE = 64
 FILES = (
     "catalog.json", "catalog_ml.json", "source_tags.json",
     "game_features.jsonl", "game_evidence.jsonl", "source_revisions.jsonl",
@@ -38,7 +40,8 @@ class UpdateResult:
 
 
 def _checksum(path):
-    return sha256(path.read_bytes()).hexdigest()
+    with path.open("rb") as file:
+        return file_digest(file, "sha256").hexdigest()
 
 
 def _manifest(path):
@@ -53,7 +56,7 @@ def _manifest(path):
 def _load(root, configuration):
     pointer = root / "current"
     if not pointer.is_symlink() and not pointer.exists():
-        return None, None, {}, {}, {}, {}, []
+        return None, None, {}, {}, {}, {}, {}
     path = pointer.resolve(strict=True)
     if not pointer.is_symlink() or path.parent != root / "snapshots":
         raise CatalogError("current must point to a snapshot in this output directory")
@@ -66,7 +69,10 @@ def _load(root, configuration):
         {row["tag_id"]: row for row in read_json(path / "source_tags.json")},
         {row["game_id"]: row for row in read_jsonl(path / "game_features.jsonl")},
         {row["game_id"]: row for row in read_jsonl(path / "game_evidence.jsonl")},
-        read_jsonl(path / "source_revisions.jsonl"),
+        {
+            row["game_id"]: {key: row[key] for key in ("inputs", "feature_version", "content_sha256")}
+            for row in iter_jsonl(path / "source_revisions.jsonl")
+        },
     )
 
 
@@ -81,14 +87,16 @@ def _incoming(path):
     return result
 
 
-def _build_rows(changes, tags, taxonomy, encoder, evidence, versions):
+def _build_rows(changes, tags, taxonomy, encoder, evidence, versions, prototypes, phrases):
     taxonomy_rows = []
     for game in changes:
         game_id = game["game_id"]
         revision = versions[game_id]
         inputs = revision["inputs"]
         sources = evidence_sources(game, inputs["tags"], inputs["reviews"])
-        features, aspects, mentions, tones = build_aspects(game, taxonomy, encoder, MODEL_VERSION, sources)
+        features, aspects, mentions, tones = build_aspects(
+            game, taxonomy, encoder, MODEL_VERSION, sources, prototypes=prototypes, phrases=phrases,
+        )
         taxonomy_rows.append(features)
         last = evidence.get(game_id)
         evidence[game_id] = {
@@ -104,7 +112,7 @@ def _build_rows(changes, tags, taxonomy, encoder, evidence, versions):
     )
 
 
-def _publish(root, version, catalog, tags, features, evidence, history, manifest):
+def _publish(root, version, catalog, tags, features, evidence, previous_snapshot, revisions, manifest):
     snapshots = root / "snapshots"
     snapshots.mkdir(exist_ok=True)
     target = snapshots / version
@@ -115,7 +123,8 @@ def _publish(root, version, catalog, tags, features, evidence, history, manifest
         _write_json(staging / "source_tags.json", list(tags.values()))
         write_jsonl(staging / "game_features.jsonl", (features[game["game_id"]] for game in catalog))
         write_jsonl(staging / "game_evidence.jsonl", (evidence[game["game_id"]] for game in catalog))
-        write_jsonl(staging / "source_revisions.jsonl", history)
+        previous_history = previous_snapshot / "source_revisions.jsonl" if previous_snapshot is not None else None
+        write_jsonl(staging / "source_revisions.jsonl", revisions, prefix_path=previous_history)
         manifest = {**manifest, "sha256": {name: _checksum(staging / name) for name in FILES}}
         _write_json(staging / "manifest.json", manifest)
         if target.exists():
@@ -132,18 +141,19 @@ def _publish(root, version, catalog, tags, features, evidence, history, manifest
 
 def update_snapshot(
     root, *, taxonomy_path, encoder_factory, package=None, reviews_path=None, sessions_path=None,
+    aspect_method="minilm",
 ):
     taxonomy = read_json(taxonomy_path)
     validate_seed(taxonomy)
+    algorithm = ASPECT_METHODS[aspect_method]
     configuration = {
-        "revision_format": 1, "algorithm_version": ALGORITHM_VERSION, "model_version": MODEL_VERSION,
+        "revision_format": 1, "algorithm_version": algorithm, "model_version": MODEL_VERSION,
         "taxonomy_version": taxonomy["version"], "taxonomy_sha256": json_hash(taxonomy),
     }
     root = Path(root).resolve()
     root.mkdir(parents=True, exist_ok=True)
     with FileLock(str(root / ".update.lock"), timeout=30):
-        current, kind, games, tags, features, evidence, history = _load(root, configuration)
-        previous = {row["game_id"]: row for row in history}
+        current, kind, games, tags, features, evidence, previous = _load(root, configuration)
         before_tags = tags.copy()
         provenance = {game_id: row["inputs"]["game_source"] for game_id, row in previous.items()}
         if package is not None:
@@ -184,14 +194,18 @@ def update_snapshot(
             return UpdateResult(current, (), duplicates, ignored)
         if changes:
             encoder = encoder_factory()
-            for row in _build_rows(changes, tags, taxonomy, encoder, evidence, versions):
-                game_id = row["game_id"]
-                features[game_id] = row
-                revision = versions[game_id]
-                revision["feature_sha256"] = json_hash(row)
-                digest = json_hash([revision, evidence[game_id]])
-                revision["feature_version"] = evidence[game_id]["feature_version"] = f"{ALGORITHM_VERSION}+{digest}"
-            history.extend(versions.values())
+            prototypes = encode_prototypes(taxonomy["tags"], encoder)
+            phrases = AspectPhrases(taxonomy["tags"]) if aspect_method == "grounded" else None
+            for start in range(0, len(changes), CHANGED_BATCH_SIZE):
+                batch = changes[start:start + CHANGED_BATCH_SIZE]
+                rows = _build_rows(batch, tags, taxonomy, encoder, evidence, versions, prototypes, phrases)
+                for row in rows:
+                    game_id = row["game_id"]
+                    features[game_id] = row
+                    revision = versions[game_id]
+                    revision["feature_sha256"] = json_hash(row)
+                    digest = json_hash([revision, evidence[game_id]])
+                    revision["feature_version"] = evidence[game_id]["feature_version"] = f"{algorithm}+{digest}"
 
         parent = current.name if current is not None else None
         snapshot_id = json_hash([
@@ -201,5 +215,7 @@ def update_snapshot(
             "snapshot_id": snapshot_id, "parent_snapshot_id": parent, "configuration": configuration,
             "source_kind": kind, "changed_game_ids": list(versions), "games": len(games),
         }
-        snapshot = _publish(root, snapshot_id, list(games.values()), tags, features, evidence, history, manifest)
+        snapshot = _publish(
+            root, snapshot_id, list(games.values()), tags, features, evidence, current, versions.values(), manifest,
+        )
         return UpdateResult(snapshot, tuple(versions), duplicates, ignored)

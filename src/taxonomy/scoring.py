@@ -26,8 +26,8 @@ class Match:
     exclusion: str
 
 
-def score_catalog(catalog, tags, encoder, *, text_fields=TEXT_FIELDS, definition_weight=DEFINITION_WEIGHT):
-    prototypes = encoder.encode([
+def encode_prototypes(tags, encoder):
+    return encoder.encode([
         source
         for tag in tags
         for source in [
@@ -36,6 +36,13 @@ def score_catalog(catalog, tags, encoder, *, text_fields=TEXT_FIELDS, definition
             *tag["exclusions"],
         ]
     ])
+
+
+def score_catalog(
+    catalog, tags, encoder, *, text_fields=TEXT_FIELDS, definition_weight=DEFINITION_WEIGHT, prototypes=None,
+):
+    if prototypes is None:
+        prototypes = encode_prototypes(tags, encoder)
     games = [
         [(field, part) for field in text_fields
          for part in encoder.chunks(game.get(field) or "")]
