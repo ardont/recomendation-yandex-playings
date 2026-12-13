@@ -9,32 +9,69 @@
 
 Выпуск проверен на 500 играх Яндекс Игр. Каталог расширен с первых 30 карточек. Реальная витрина использует один закреплённый снимок каталога и признаков MiniLM. Путь задаётся через `RECO_SNAPSHOT_PATH`, контрольная сумма через `RECO_SNAPSHOT_MANIFEST_SHA256`. Подготовка модели выполняется заранее. Для запуска приложения достаточно комплекта CPU-зависимостей. [Поставка, проверка и запуск](docs/25_stage7_release.md) · [Аудит](docs/26_stage7_audit.md) · [Сценарий защиты](docs/27_stage7_demo.md)
 
-## Быстрый старт на CPU
+## Запуск релиза на 500 реальных играх (CPU)
 
-Главная страница Stage 6 — персональная витрина. Одиночный подбор доступен по `/pick`. Для запуска с обогащением и CarouselRanker используйте интеграционную ветку `work/stage6-integration`. Сборки предыдущих этапов доступны по тегам `submission-v1.0.0` и `demo-v1.0.0`. [Интеграционный PR](https://github.com/ardont/recomendation-yandex-playings/pull/31)
+**Важно:** разрешённый каталог и признаки не входят в Git-репозиторий. Перед запуском получите проверенный локальный снимок Stage 7 у Agent D по согласованному каналу. Нужен каталог, содержащий `manifest.json`, а не исходный архив или родительский каталог. Для сценария обогащения дополнительно получите `catalog_replay.json` вместе с соседним каталогом `store/snapshots` у Agent A.
 
-### Linux-контейнер
+Текущая версия снимка: `0133fc274f6b2780db7b3a9b3f1fbf719c991a2956ae11c4a069bb3397dd752c`.
+SHA-256 манифеста: `d64b7919696eba377c635204d98235d2a337836fe36a71f8563b7c8fa86b21d3`.
 
-Из корня репозитория соберите образ и запустите его на локальном порту 8000. Том `reco-stage6-state` сохраняет профили между запусками.
+### Запуск из Python 3.13 (Linux/macOS)
 
-```bash
-docker build --platform linux/amd64 -t reco-stage6:cpu .
-docker run --rm --platform linux/amd64 --network none reco-stage6:cpu python -m scripts.smoke_cpu
-docker run --rm --platform linux/amd64 -p 127.0.0.1:8000:8000 -v reco-stage6-state:/state reco-stage6:cpu
-```
-
-### Запуск из Python
-
-Из корня репозитория с Python 3.13.
+Из корня финальной ветки. Замените путь на фактическое местоположение полученного снимка.
 
 ```bash
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-cpu.lock
+python -m scripts.run_stage7_release --snapshot "/absolute/path/to/snapshot"
+```
+
+Команда проверяет контрольные суммы, ID и покрытие (500 игр, 500 векторов размерности 384), запускает CPU smoke на временной базе и только затем запускает витрину. При любой ошибке проверок сервер не стартует; автоматического перехода на синтетические данные нет. Постоянная база по умолчанию — `data/local/stage7.sqlite3`.
+
+Только проверка без запуска постоянного сервера:
+
+```bash
+python -m scripts.run_stage7_release --snapshot "/absolute/path/to/snapshot" --verify-only
+```
+
+Для демонстрации реального обогащения добавьте `--replay "/absolute/path/to/catalog_replay.json"`. На Windows используйте тот же модуль Python после создания и активации виртуального окружения.
+
+- [Витрина](http://127.0.0.1:8007/)
+- [Проверка каталога](http://127.0.0.1:8007/api/catalog): `synthetic=false`, ID снимка совпадает с указанным выше.
+- [Одиночный подбор](http://127.0.0.1:8007/pick) · [Игровой профиль](http://127.0.0.1:8007/research/carousels) · [Аналитика реальных игр](http://127.0.0.1:8007/research/analytics?catalog=real) · [ML-исследование](http://127.0.0.1:8007/research)
+
+### Linux-контейнер (альтернативный запуск)
+
+Используйте закреплённый снимок, смонтированный только для чтения. Сначала выполните проверку, затем запуск:
+
+```bash
+export STAGE7_SNAPSHOT="/absolute/path/to/snapshot"
+export STAGE7_MANIFEST_SHA=d64b7919696eba377c635204d98235d2a337836fe36a71f8563b7c8fa86b21d3
+docker build --platform linux/amd64 -t reco-stage7:amd64 .
+docker run --rm --platform linux/amd64 --network none \
+  --mount "type=bind,source=$STAGE7_SNAPSHOT,target=/catalog,readonly" reco-stage7:amd64 \
+  python -m scripts.verify_stage7_snapshot --snapshot /catalog --manifest-sha256 "$STAGE7_MANIFEST_SHA" --smoke &&
+docker run --rm --platform linux/amd64 -p 127.0.0.1:8007:8000 -v reco-stage7-state:/state \
+  --mount "type=bind,source=$STAGE7_SNAPSHOT,target=/catalog,readonly" \
+  -e RECO_SNAPSHOT_PATH=/catalog -e "RECO_SNAPSHOT_MANIFEST_SHA256=$STAGE7_MANIFEST_SHA" reco-stage7:amd64
+```
+
+Подробности: [поставка и запуск](docs/25_stage7_release.md), [аудит](docs/26_stage7_audit.md), [сценарий защиты](docs/27_stage7_demo.md).
+
+### Синтетическое демо без поставки (не финальный релиз)
+
+Если реальный снимок недоступен, для отдельной технической демонстрации можно использовать комплектные 32 синтетические игры. Не выдавайте эту сборку за реальный каталог. Запускайте в чистом окружении без переменных `RECO_SNAPSHOT_*` и других переопределений каталога:
+
+```bash
 python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 ```
 
-После установки пакетов сервис запускается локально с готовыми векторами MiniLM. Базовый образ закреплён по digest, зависимости Python — в `requirements-cpu.lock`. [Витрина](http://127.0.0.1:8000/) · [Одна карточка](http://127.0.0.1:8000/pick) · [Игровой профиль](http://127.0.0.1:8000/research/carousels) · [Аналитика витрины](http://127.0.0.1:8000/research/analytics) · [Исследование ML](http://127.0.0.1:8000/research) · [Эксперименты Stage 3–4](http://127.0.0.1:8000/research/benchmarks) · [OpenAPI](http://127.0.0.1:8000/openapi.json)
+Сборки предыдущих этапов: `submission-v1.0.0`, `demo-v1.0.0`, интеграционная ветка `work/stage6-integration` ([PR #31](https://github.com/ardont/recomendation-yandex-playings/pull/31)).
+
+### Дополнительные параметры и исследовательские сценарии
+
+Следующие разделы описывают также прежние синтетические эксперименты и режимы API. Они не являются результатами оценки качества на 500 реальных играх.
 
 | Переменная | Назначение и значение по умолчанию |
 |---|---|
@@ -50,7 +87,7 @@ python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
 
 `RecommendationEngine` из `work/ml` оценивает совпадение по TF-IDF, семантике MiniLM, жанрам, исходным тегам и фасетам таксономии. При отсутствии JSONL остаются TF-IDF и жанры. Если блок неизвестен для одной игры, её балл складывается из остальных доступных вкладов. При старте проверяются ID, версии и формат признаков. Чтобы воспроизвести fallback, запустите сервис с `RECO_FEATURES_PATH=data/local/without-features.jsonl`, указав отсутствующий файл. [Общий контракт](docs/06_parallel_work.md#общий-контракт-v0-предложение-для-немедленного-согласования)
 
-В каталоге 32 синтетические игры. У всех 32 есть векторы MiniLM размерности 384 и исходные теги. У 25 игр есть хотя бы одна оценка таксономии. Адреса `.invalid` открывают локальные демостраницы. При загрузке разрешённого каталога сервис открывает его рабочий `launch_url` напрямую. [Каталог](data/processed/catalog.json) · [Готовый JSONL](data/fixtures/recommendation_demo/game_features.jsonl) · [Воспроизведение разметки](docs/taxonomy_induction.md)
+В комплектном демонстрационном каталоге 32 синтетические игры. У всех 32 есть векторы MiniLM размерности 384 и исходные теги. У 25 игр есть хотя бы одна оценка таксономии. Адреса `.invalid` открывают локальные демостраницы. При загрузке разрешённого каталога сервис открывает его рабочий `launch_url` напрямую. [Каталог](data/processed/catalog.json) · [Готовый JSONL](data/fixtures/recommendation_demo/game_features.jsonl) · [Воспроизведение разметки](docs/taxonomy_induction.md)
 
 ### Подключение разрешённого каталога
 
@@ -74,7 +111,9 @@ docker run --rm --platform linux/amd64 -p 127.0.0.1:8000:8000 \
   reco-stage6:cpu
 ```
 
-### Сценарий жюри
+### Сценарий прежнего синтетического демо
+
+Для реального релиза используйте [сценарий защиты Stage 7](docs/27_stage7_demo.md). Следующие шаги относятся к комплектному синтетическому каталогу.
 
 1. В трёх новых профилях браузера начните подбор без жанра, с «Головоломками» и с «Гонками». Первые карточки соответственно «Разгон на льду», «Световые швы» и «Ветряная трасса».
 2. Откройте игру кнопкой «К игре» и вернитесь к подбору. Перезагрузите страницу. Текущая карточка сохраняется, а во вкладке «История» остаётся один показ и запись о переходе.
