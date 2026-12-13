@@ -25,7 +25,7 @@ export function telemetry(kind,fields={},once=false){
  const q=read(qkey,[]);q.push({profileId:current.profileId,row});write(qkey,q.slice(-256));
  if(["visit_start","visit_end","core_link","launch_dispatch"].includes(kind))void flush();
 }
-export function captureCore(profileId,sessionId){return {profileId,sessionId,surface:current?.surface,visitId:current?.id,elapsed:current?clock()-current.started:null};}
+export function captureCore(profileId,sessionId){if(current&&!current.ended&&clock()-current.last>=idle)beginVisit(current.profileId,current.synthetic,current.surface);return {profileId,sessionId,surface:current?.surface,visitId:current?.id,elapsed:current?clock()-current.started:null};}
 export function linkCore(context,eventId){if(current?.profileId!==context.profileId||current?.id!==context.visitId||current?.surface!==context.surface||!eventId)return;telemetry("core_link",{core_event_id:eventId,session_id:context.sessionId??null,elapsed_ms:Number.isFinite(context.elapsed)&&context.elapsed>=0&&context.elapsed<=86400000?context.elapsed:null});}
 export function finishVisit(){if(!current)current=read(key,null);if(!current||current.ended)return;telemetry("visit_end");current.ended=true;write(key,current);void flush();}
 async function flush(){

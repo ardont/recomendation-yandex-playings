@@ -4,6 +4,7 @@ import json
 import platform
 import subprocess
 from pathlib import Path
+from math import log2
 from statistics import median
 from timeit import repeat
 
@@ -30,6 +31,14 @@ CASES = (
         {"dev-006", "dev-007", "dev-008"},
     ),
 )
+
+
+def quality(order, relevant):
+    hits = [int(game in relevant) for game in order]
+    dcg = sum(hit / log2(i + 2) for i, hit in enumerate(hits))
+    ideal = sum(1 / log2(i + 2) for i in range(min(len(relevant), K)))
+    return {"precision_at_5": sum(hits) / K, "recall_at_5": sum(hits) / len(relevant),
+            "ndcg_at_5": dcg / ideal, "mrr_at_5": next((1 / (i + 1) for i, hit in enumerate(hits) if hit), 0.0)}
 
 
 def median_microseconds(rank):
@@ -76,7 +85,7 @@ def main():
         timings = [median_microseconds(rank) for rank in (fixed_rank, baseline_rank, enriched_rank)]
         results.append(scores)
         details.append({"profile": name, "feedback": profile, "relevant_holdout_ids": sorted(relevant),
-                        "models": [{"model": model, "top_k": order, "precision_at_5": score, "median_us": elapsed}
+                        "models": [{"model": model, "top_k": order, **quality(order, relevant), "median_us": elapsed}
                                    for model, order, score, elapsed in zip(("fixed", "tfidf_genres", "enriched"),
                                                                            orders, scores, timings, strict=True)]})
         print(
@@ -94,17 +103,18 @@ def main():
                   "commit": git.stdout.strip() if git.returncode == 0 else None,
                   "python": platform.python_version(), "platform": platform.platform(),
                   "machine": platform.machine(), "k": K, "feedback_excluded": sorted(FEEDBACK),
-                  "candidate_ids": candidates, "profiles": details,
+                  "candidate_ids": candidates, "catalog_games": len(catalog.games), "profile_count": len(details), "holdout_source": "historical synthetic relevance labels", "profiles": details,
+                  "mean_quality": {model: {key: sum(c["models"][i][key] for c in details)/len(details) for key in ("precision_at_5","recall_at_5","ndcg_at_5","mrr_at_5")} for i,model in enumerate(("fixed","tfidf_genres","enriched"))},
                   "mean_precision_at_5": dict(zip(("fixed", "tfidf_genres", "enriched"), average, strict=True)),
                   "latency_method": "median of five batches of 150 warm rank calls; microseconds per call"}
         (args.output / "product_benchmark.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         with (args.output / "product_benchmark.csv").open("w", encoding="utf-8", newline="") as stream:
             writer = csv.writer(stream)
-            writer.writerow(["profile", "model", "precision_at_5", "median_us", "top_k"])
+            writer.writerow(["profile", "model", "precision_at_5", "recall_at_5", "ndcg_at_5", "mrr_at_5", "median_us", "top_k"])
             for case in details:
                 for model in case["models"]:
                     writer.writerow([case["profile"], model["model"], model["precision_at_5"],
-                                     model["median_us"], json.dumps(model["top_k"])])
+                                     model["recall_at_5"], model["ndcg_at_5"], model["mrr_at_5"], model["median_us"], json.dumps(model["top_k"])])
 
 
 if __name__ == "__main__":

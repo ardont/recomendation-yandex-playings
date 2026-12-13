@@ -134,6 +134,8 @@ def aggregate(rows,now):
     for k in (1,3,5,10):
         for name,label in (("confirmed","success"),("launch","launch")):
             rates[f"{label}@{k}"]=ratio(budgets[(name,k)],eligible,f"closed visits with attributed {name} among first {k} visible impressions / closed visits")
+    for key in ["time_to_"+k+"_ms" for k in ("visible","interaction","feedback","launch","confirmed","first_cards_ready")]+["api_browse","api_pick","reaction_refresh","launch_dispatch"]+[prefix+k for prefix in ("impressions_to_","distinct_games_to_","feeds_to_") for k in ("launch","confirmed")]:
+        samples.setdefault(key,[])
     return {"funnel":dict(funnel),"counts":dict(counts),"eligible_closed_visits":eligible,"open_censored_visits":open_visits,
             "without_launch":eligible-outcomes["launch"],"without_confirmation":eligible-outcomes["confirmed"],
             "without_answer":outcomes["no_answer"],"missing":dict(missing),"rates":rates,
@@ -146,24 +148,24 @@ def feed_breakdown(rows,catalog_ids,current_snapshot):
             grouped[(row["feed_id"],row["algorithm_version"],row["snapshot_id"] or "unverified")].append(row)
     result=[]
     for (feed,algorithm,snapshot),events in sorted(grouped.items()):
-        visible={e["core_event_id"]:e for e in events if e["kind"]=="game_impression"}
+        visible={(e["profile_id"],e["core_event_id"]):e for e in events if e["kind"]=="game_impression"}
         counts=Counter(e["kind"] for e in events)
-        undo={e.get("parent_event_id") for e in rows if e["kind"]=="undo"}
+        undo={(e["profile_id"],e.get("parent_event_id")) for e in rows if e["kind"]=="undo"}
         actions=defaultdict(set);unattributed=Counter();raw=Counter();effective=Counter()
         for e in events:
             kind=e["reaction"] if e["kind"]=="feedback" else ("confirmed" if e["kind"]=="discovery_answer" and e["answer"]=="yes" else e["kind"])
             if kind not in {"click","launch","save","like","dislike","skip","confirmed"}:continue
             raw[kind]+=1
-            if e["core_event_id"] in undo:continue
+            if (e["profile_id"],e["core_event_id"]) in undo:continue
             effective[kind]+=1
-            if e.get("impression_id") in visible:actions[kind].add(e["impression_id"])
+            if (e["profile_id"],e.get("impression_id")) in visible:actions[kind].add((e["profile_id"],e["impression_id"]))
             else:unattributed[kind]+=1
         games={e["game_id"] for e in visible.values() if e.get("game_id")}
         positions=[e["feed_position"] for e in events if e["kind"]=="carousel_impression" and e["feed_position"] is not None]
         rates={kind:ratio(len(actions[kind]),len(visible),"unique attributed impressions / visible game impressions") for kind in ("click","launch","save","like","dislike","skip","confirmed")}
         result.append(dict(feed_id=feed,algorithm_version=algorithm,snapshot_id=snapshot,counts=dict(counts),raw=dict(raw),effective=dict(effective),
                            unattributed=dict(unattributed),rates=rates,unique_games=len(games),
-                           coverage=ratio(len(games & catalog_ids),len(catalog_ids) if snapshot==(current_snapshot or "unverified") else 0,"visible distinct games / current catalog"),
+                           coverage=ratio(len(games & catalog_ids),len(catalog_ids) if current_snapshot and snapshot==current_snapshot else 0,"visible distinct games / current catalog"),
                            mean_feed_position=mean(positions) if positions else None,
                            chosen_item_positions=dict(Counter(e["item_position"] for e in events if e["kind"]=="launch" and e.get("item_position") is not None)),
                            diversity=None))
@@ -197,6 +199,9 @@ def metrics(shelves:Shelf,cohort:Literal["all","scenario","synthetic","unknown"]
     rows=collect(shelves,cohort,profile,algorithm,catalog)
     output=aggregate(rows,datetime.now(timezone.utc))
     output["feeds"]=feed_breakdown(rows,set(shelves.catalog.games),shelves.snapshot_id)
+    for kind in ("click","launch","like","dislike","skip","save","confirmed"):
+        rates=[feed["rates"][kind] for feed in output["feeds"]]
+        output["rates"]["shelf_"+("ctr" if kind=="click" else kind+"_rate")]=ratio(sum(v["numerator"] for v in rates),sum(v["denominator"] for v in rates),"unique attributed impressions / visible shelf game impressions")
     observed=defaultdict(set)
     for e in rows:
         if e["kind"]=="visit_start":observed[e["profile_id"]].add(e["visit_id"])

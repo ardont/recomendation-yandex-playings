@@ -1,0 +1,6 @@
+undefined
+
+def test_empty_distributions_explicit():
+    d=aggregate([],datetime.now(timezone.utc))
+    assert d["distributions"]["time_to_launch_ms"]["n"]==0
+    assert d["distributions"]["time_to_launch_ms"]["median"] is None

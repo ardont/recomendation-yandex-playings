@@ -28,6 +28,10 @@ jobs:
         if: always()
       - run: python -m scripts.evaluate_product --output data/local/final-evaluation
         if: always()
+      - name: Same-runner HTTP baseline comparison
+        run: |
+          git worktree add --detach /tmp/igroteka-baseline 703e3a4760446f75c196d7c92c6d5c77a9fef39f
+          python -m scripts.measure_product_latency --synthetic --baseline-repo /tmp/igroteka-baseline --output data/local/final-evaluation/latency.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

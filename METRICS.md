@@ -19,3 +19,10 @@ python -m scripts.evaluate_product --output data/local/final-evaluation
 Три исторических синтетических профиля, общий пул, K=5, feedback исключён; ранее использованный holdout, не независимая оценка. P@5=hits/5; Recall@5=hits/total relevant; NDCG=DCG/IDCG; MRR@5=1/ранг первого релевантного или 0; Micro-F1=2TP/(2TP+FP+FN), Macro-F1=среднее F1 классов. Coverage=уникальные игры/кандидатный каталог; diversity=средняя попарная дистанция признаков с известными парами. Отдельно архив Stage6 (8 профилей + 3 session cases, 64 reused holdout, M0/M1/M2/M3/M4): P@5 .150/.775/.150/.775/.600; M4 не лучше M3 по общему P@5, но исторически лучше в смене цели. [CSV](data/experiments/stage6/summary.csv). Weak labels 6 карточек Micro-F1 .370→.533→.606 не независимая оценка. Stage7 на Mac 500 игр ranker p50 27.38 ms/p95 33.89 ms (50 warm calls), не HTTP или page load. Отдельные модели без сопоставимой разметки N/A.
 ## Пилот
 Не проведён/не подтверждён. Протокол #46: отдельная DB, согласие, P01..P10 без PII, два сопоставимых задания, 120s/10 карточек, баланс порядка при существующем baseline UI, иначе один режим; не исключать неуспехи. Никаких искусственных участников.
+
+## Сравнение HTTP на одном компьютере
+```bash
+git worktree add --detach /tmp/igroteka-baseline 703e3a4760446f75c196d7c92c6d5c77a9fef39f
+python -m scripts.measure_product_latency --snapshot "$STAGE7_SNAPSHOT" --baseline-repo /tmp/igroteka-baseline --output data/local/final-evaluation/latency-real.json
+```
+Для синтетики вместо `--snapshot ...` явно задайте `--synthetic`. Три новых процесса/БД и 30 запросов на каждый; OS cache uncontrolled, p95 только при N>=20. HTTP включает JSON parse; это не browser LCP и не внутренний ranker. Сравнение последовательное, не доказательство причинного эффекта. Новый отчёт offline содержит Recall/NDCG/MRR@5 по тем же меткам; не независимые результаты. Глобальные shelf_* rates — суммы числителей и знаменателей по лентам, без /pick. Покрытие неизвестного снимка N/A.
