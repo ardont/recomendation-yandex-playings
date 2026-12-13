@@ -1,0 +1,401 @@
+{
+  "evaluation": "unlabelled_development_probe",
+  "fixture": false,
+  "snapshot_id": "0133fc274f6b2780db7b3a9b3f1fbf719c991a2956ae11c4a069bb3397dd752c",
+  "plan_sha256": "a902405ac95105629d6cdaec4d090d14cb5c4a951e2851497a7ad707977e3ceb",
+  "ranking_summary": {
+    "M3": {
+      "all": {
+        "intra_list_diversity": 0.2475766972844152,
+        "latency_p50_ms": 12.995213375,
+        "latency_p95_ms": 15.128433099999997,
+        "catalog_coverage": 0.4262295081967213,
+        "censored_cases": null,
+        "case_count": 4
+      },
+      "ordinary": {
+        "intra_list_diversity": 0.2741515893264285,
+        "latency_p50_ms": 12.600986,
+        "latency_p95_ms": 14.582967966666665,
+        "catalog_coverage": 0.4262295081967213,
+        "censored_cases": null,
+        "case_count": 3
+      },
+      "intent": {
+        "intra_list_diversity": 0.16785202115837525,
+        "latency_p50_ms": 14.1778955,
+        "latency_p95_ms": 16.764828499999997,
+        "catalog_coverage": 0.16393442622950818,
+        "censored_cases": null,
+        "case_count": 1
+      }
+    },
+    "M4": {
+      "all": {
+        "intra_list_diversity": 0.34860128060728596,
+        "latency_p50_ms": 15.194078124999999,
+        "latency_p95_ms": 20.761781649999993,
+        "catalog_coverage": 0.4098360655737705,
+        "censored_cases": null,
+        "case_count": 4
+      },
+      "ordinary": {
+        "intra_list_diversity": 0.2741515893264285,
+        "latency_p50_ms": 14.3315,
+        "latency_p95_ms": 20.81539011666666,
+        "catalog_coverage": 0.36065573770491804,
+        "censored_cases": null,
+        "case_count": 3
+      },
+      "intent": {
+        "intra_list_diversity": 0.5719503544498583,
+        "latency_p50_ms": 17.7818125,
+        "latency_p95_ms": 20.600956249999996,
+        "catalog_coverage": 0.16393442622950818,
+        "censored_cases": null,
+        "case_count": 1
+      }
+    },
+    "M4_item_coverage": {
+      "all": {
+        "intra_list_diversity": 0.35927385909026804,
+        "latency_p50_ms": 13.21260425,
+        "latency_p95_ms": 17.240435225,
+        "catalog_coverage": 0.4098360655737705,
+        "censored_cases": null,
+        "case_count": 4
+      },
+      "ordinary": {
+        "intra_list_diversity": 0.28838169397040464,
+        "latency_p50_ms": 11.8810625,
+        "latency_p95_ms": 16.367028216666665,
+        "catalog_coverage": 0.3770491803278688,
+        "censored_cases": null,
+        "case_count": 3
+      },
+      "intent": {
+        "intra_list_diversity": 0.5719503544498583,
+        "latency_p50_ms": 17.2072295,
+        "latency_p95_ms": 19.860656249999995,
+        "catalog_coverage": 0.16393442622950818,
+        "censored_cases": null,
+        "case_count": 1
+      }
+    },
+    "M4_anchor": {
+      "all": {
+        "intra_list_diversity": 0.2475766972844152,
+        "latency_p50_ms": 11.9338855,
+        "latency_p95_ms": 14.238021437499999,
+        "catalog_coverage": 0.4098360655737705,
+        "censored_cases": null,
+        "case_count": 4
+      },
+      "ordinary": {
+        "intra_list_diversity": 0.2741515893264285,
+        "latency_p50_ms": 10.76675,
+        "latency_p95_ms": 12.14879865,
+        "catalog_coverage": 0.36065573770491804,
+        "censored_cases": null,
+        "case_count": 3
+      },
+      "intent": {
+        "intra_list_diversity": 0.16785202115837525,
+        "latency_p50_ms": 15.435292,
+        "latency_p95_ms": 20.505689799999995,
+        "catalog_coverage": 0.16393442622950818,
+        "censored_cases": null,
+        "case_count": 1
+      }
+    },
+    "M4_anchor_intent": {
+      "all": {
+        "intra_list_diversity": 0.2475766972844152,
+        "latency_p50_ms": 11.971145875,
+        "latency_p95_ms": 15.778857849999996,
+        "catalog_coverage": 0.4098360655737705,
+        "censored_cases": null,
+        "case_count": 4
+      },
+      "ordinary": {
+        "intra_list_diversity": 0.2741515893264285,
+        "latency_p50_ms": 11.448618,
+        "latency_p95_ms": 15.445695883333329,
+        "catalog_coverage": 0.36065573770491804,
+        "censored_cases": null,
+        "case_count": 3
+      },
+      "intent": {
+        "intra_list_diversity": 0.16785202115837525,
+        "latency_p50_ms": 13.538729499999999,
+        "latency_p95_ms": 16.778343749999998,
+        "catalog_coverage": 0.16393442622950818,
+        "censored_cases": null,
+        "case_count": 1
+      }
+    },
+    "M4_anchor_intent_percentile": {
+      "all": {
+        "intra_list_diversity": 0.2475766972844152,
+        "latency_p50_ms": 11.96432275,
+        "latency_p95_ms": 14.857207762499998,
+        "catalog_coverage": 0.4426229508196721,
+        "censored_cases": null,
+        "case_count": 4
+      },
+      "ordinary": {
+        "intra_list_diversity": 0.2741515893264285,
+        "latency_p50_ms": 10.347951166666666,
+        "latency_p95_ms": 13.339886083333331,
+        "catalog_coverage": 0.3770491803278688,
+        "censored_cases": null,
+        "case_count": 3
+      },
+      "intent": {
+        "intra_list_diversity": 0.16785202115837525,
+        "latency_p50_ms": 16.8134375,
+        "latency_p95_ms": 19.409172799999997,
+        "catalog_coverage": 0.16393442622950818,
+        "censored_cases": null,
+        "case_count": 1
+      }
+    },
+    "product_v1": {
+      "all": {
+        "intra_list_diversity": 0.34860128060728596,
+        "latency_p50_ms": 11.5244795,
+        "latency_p95_ms": 15.1730728875,
+        "catalog_coverage": 0.4098360655737705,
+        "censored_cases": null,
+        "case_count": 4
+      },
+      "ordinary": {
+        "intra_list_diversity": 0.2741515893264285,
+        "latency_p50_ms": 11.367646166666667,
+        "latency_p95_ms": 14.539435416666667,
+        "catalog_coverage": 0.36065573770491804,
+        "censored_cases": null,
+        "case_count": 3
+      },
+      "intent": {
+        "intra_list_diversity": 0.5719503544498583,
+        "latency_p50_ms": 11.9949795,
+        "latency_p95_ms": 17.0739853,
+        "catalog_coverage": 0.16393442622950818,
+        "censored_cases": null,
+        "case_count": 1
+      }
+    }
+  },
+  "first_rows": [
+    {
+      "model": "M3",
+      "case": "cold",
+      "first_feed": "for-you",
+      "first_row_rule": null
+    },
+    {
+      "model": "M4",
+      "case": "cold",
+      "first_feed": "for-you",
+      "first_row_rule": null
+    },
+    {
+      "model": "M4_item_coverage",
+      "case": "cold",
+      "first_feed": "for-you",
+      "first_row_rule": null
+    },
+    {
+      "model": "M4_anchor",
+      "case": "cold",
+      "first_feed": "for-you",
+      "first_row_rule": "Основная лента интересов на первом месте"
+    },
+    {
+      "model": "M4_anchor_intent",
+      "case": "cold",
+      "first_feed": "for-you",
+      "first_row_rule": "Основная лента интересов на первом месте"
+    },
+    {
+      "model": "M4_anchor_intent_percentile",
+      "case": "cold",
+      "first_feed": "for-you",
+      "first_row_rule": "Основная лента интересов на первом месте"
+    },
+    {
+      "model": "product_v1",
+      "case": "cold",
+      "first_feed": "for-you",
+      "first_row_rule": null
+    },
+    {
+      "model": "M3",
+      "case": "matching",
+      "first_feed": "for-you",
+      "first_row_rule": null
+    },
+    {
+      "model": "M4",
+      "case": "matching",
+      "first_feed": "for-you",
+      "first_row_rule": null
+    },
+    {
+      "model": "M4_item_coverage",
+      "case": "matching",
+      "first_feed": "for-you",
+      "first_row_rule": null
+    },
+    {
+      "model": "M4_anchor",
+      "case": "matching",
+      "first_feed": "for-you",
+      "first_row_rule": "Основная лента интересов на первом месте"
+    },
+    {
+      "model": "M4_anchor_intent",
+      "case": "matching",
+      "first_feed": "for-you",
+      "first_row_rule": "Основная лента интересов на первом месте"
+    },
+    {
+      "model": "M4_anchor_intent_percentile",
+      "case": "matching",
+      "first_feed": "for-you",
+      "first_row_rule": "Основная лента интересов на первом месте"
+    },
+    {
+      "model": "product_v1",
+      "case": "matching",
+      "first_feed": "for-you",
+      "first_row_rule": null
+    },
+    {
+      "model": "M3",
+      "case": "steering",
+      "first_feed": "for-you",
+      "first_row_rule": null
+    },
+    {
+      "model": "M4",
+      "case": "steering",
+      "first_feed": "for-you",
+      "first_row_rule": null
+    },
+    {
+      "model": "M4_item_coverage",
+      "case": "steering",
+      "first_feed": "for-you",
+      "first_row_rule": null
+    },
+    {
+      "model": "M4_anchor",
+      "case": "steering",
+      "first_feed": "for-you",
+      "first_row_rule": "Основная лента интересов на первом месте"
+    },
+    {
+      "model": "M4_anchor_intent",
+      "case": "steering",
+      "first_feed": "for-you",
+      "first_row_rule": "Основная лента интересов на первом месте"
+    },
+    {
+      "model": "M4_anchor_intent_percentile",
+      "case": "steering",
+      "first_feed": "for-you",
+      "first_row_rule": "Основная лента интересов на первом месте"
+    },
+    {
+      "model": "product_v1",
+      "case": "steering",
+      "first_feed": "for-you",
+      "first_row_rule": null
+    },
+    {
+      "model": "M3",
+      "case": "steering-to-build",
+      "first_feed": "for-you",
+      "first_row_rule": null
+    },
+    {
+      "model": "M4",
+      "case": "steering-to-build",
+      "first_feed": "today",
+      "first_row_rule": null
+    },
+    {
+      "model": "M4_item_coverage",
+      "case": "steering-to-build",
+      "first_feed": "today",
+      "first_row_rule": null
+    },
+    {
+      "model": "M4_anchor",
+      "case": "steering-to-build",
+      "first_feed": "for-you",
+      "first_row_rule": "Основная лента интересов на первом месте"
+    },
+    {
+      "model": "M4_anchor_intent",
+      "case": "steering-to-build",
+      "first_feed": "for-you",
+      "first_row_rule": "Основная лента интересов на первом месте"
+    },
+    {
+      "model": "M4_anchor_intent_percentile",
+      "case": "steering-to-build",
+      "first_feed": "for-you",
+      "first_row_rule": "Основная лента интересов на первом месте"
+    },
+    {
+      "model": "product_v1",
+      "case": "steering-to-build",
+      "first_feed": "today",
+      "first_row_rule": null
+    }
+  ],
+  "development_games": 61,
+  "ranking_latency_repeats": 10,
+  "frozen_cosine_batch_ms": 7288.122542,
+  "aspect_positive_counts": {
+    "mechanics.matching": {
+      "snapshot_positive": 0,
+      "frozen_cosine_positive": 0,
+      "expanded_cosine_positive": 2
+    },
+    "mechanics.resources": {
+      "snapshot_positive": 0,
+      "frozen_cosine_positive": 0,
+      "expanded_cosine_positive": 0
+    },
+    "mechanics.construction": {
+      "snapshot_positive": 0,
+      "frozen_cosine_positive": 0,
+      "expanded_cosine_positive": 4
+    },
+    "actions.driving": {
+      "snapshot_positive": 14,
+      "frozen_cosine_positive": 2,
+      "expanded_cosine_positive": 5
+    },
+    "skills.logic": {
+      "snapshot_positive": 2,
+      "frozen_cosine_positive": 2,
+      "expanded_cosine_positive": 2
+    },
+    "skills.timing": {
+      "snapshot_positive": 5,
+      "frozen_cosine_positive": 5,
+      "expanded_cosine_positive": 5
+    },
+    "motivation.collection": {
+      "snapshot_positive": 0,
+      "frozen_cosine_positive": 0,
+      "expanded_cosine_positive": 0
+    }
+  },
+  "taxonomy_patch_sha256": "ad802e7fd464db5cce728a920297edc733841a75e8a883e3bfa6a3c13d72196d"
+}

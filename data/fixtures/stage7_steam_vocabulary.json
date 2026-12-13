@@ -1,0 +1,23 @@
+{
+  "mechanics.matching": [
+    "match 3", "match three", "tile matching", "matching pairs", "три в ряд", "поиск пар"
+  ],
+  "mechanics.resources": [
+    "resource management", "manage resources", "limited resources", "управление ресурсами"
+  ],
+  "mechanics.construction": [
+    "base building", "city builder", "build your base", "строительство базы"
+  ],
+  "actions.driving": [
+    "driving", "driving simulator", "steer the car", "вождение", "управление машиной"
+  ],
+  "skills.logic": [
+    "deduction", "logic puzzles", "logical reasoning", "дедукция", "логический вывод"
+  ],
+  "skills.timing": [
+    "rhythm", "time your moves", "precise timing", "в такт", "точный тайминг"
+  ],
+  "motivation.collection": [
+    "creature collector", "complete the collection", "collect them all", "соберите коллекцию"
+  ]
+}
